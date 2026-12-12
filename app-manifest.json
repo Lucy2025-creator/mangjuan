@@ -3,7 +3,7 @@
   "published": "2026-12-12 21:48:00",
   "versionName": "3.9.1",
   "size": 41102582,
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.1/mangjuan-3.9.1.apk",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.1/mangjuan-3.9.1.apk?ts=20261212",
   "sha256": "52605A36DF831A7937E98002C953F0E3FF3B1584A68EB95B6C3453C5B8F71DE6",
   "changelog": "自更新检查改为优先读取 GitHub API 上的 app-manifest.json（避开 raw 缓存），装到手机后不用等重新打包也能收到下一版提醒；来源页新增 Legado 书源导入：逐条用真实关键词搜索验证，至少命中 2 条作品页才写入，拒绝 POST/JS/需登录源；新增包子漫画、K MANGA、CoroCoro、108Read 等实测可搜索来源（471 个已接入搜索 / 474 个来源节点）；来源页语种筛选刷新不再重复堆叠选项。"
 }
