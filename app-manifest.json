@@ -1,9 +1,9 @@
 {
   "versionCode": 390,
-  "published": "2026-12-12 20:47:37",
+  "published": "2026-12-12 20:51:38",
   "versionName": "3.9.0",
-  "size": 41095834,
+  "size": 41096118,
   "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.0/mangjuan-3.9.0.apk",
-  "sha256": "C5CDB312E0A828BAE7331C6894274BD13FA1C68A7158096618211A19F6B4DE2D",
+  "sha256": "EF9E65C1944D53C0EB84B2016B91CFAAB14F438885CCC361F62DCA30F0C0B499",
   "changelog": "移除重复原生底栏；修复书架页导航消失；Dock 发现改为跨源聚合；最近搜索去掉灰底；扩展液态玻璃、5 种内置字体、11 套配色、标题流动灯效；阅读专注/护眼/自动播放（页数、区域、速度）；统一收藏与书架；搜索置顶；新增全本小说网、一七小说、NovelGo 等实测来源（470 个）。"
 }
