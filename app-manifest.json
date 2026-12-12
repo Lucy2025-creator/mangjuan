@@ -1,9 +1,9 @@
 {
-  "versionCode": 390,
-  "published": "2026-12-12 20:55:52",
-  "versionName": "3.9.0",
-  "size": 41096110,
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.0/mangjuan-3.9.0.apk",
-  "sha256": "FBE14E210D93F3094AB8B7A9D3616A975AD21D3D4BD6CD1C62CF3A44B3CE72B1",
-  "changelog": "移除重复原生底栏；修复书架页导航消失；Dock 发现改为跨源聚合；最近搜索去掉灰底；扩展液态玻璃、5 种内置字体、11 套配色、标题流动灯效；阅读专注/护眼/自动播放（页数、区域、速度）；统一收藏与书架；搜索置顶；新增全本小说网、一七小说、NovelGo 等实测来源（470 个）。"
+  "versionCode": 391,
+  "published": "2026-12-12 21:30:00",
+  "versionName": "3.9.1",
+  "size": 41101678,
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.1/mangjuan-3.9.1.apk",
+  "sha256": "829FBE17E5071CF46DC058654E912498BCCDA79F5D8995088EB667156BFA2D3D",
+  "changelog": "来源页新增 Legado 书源导入：逐条用真实关键词搜索验证，至少命中 2 条作品页才写入，拒绝 POST/JS/需登录源；新增包子漫画、K MANGA、CoroCoro、108Read 等实测可搜索来源（471 个已接入搜索 / 474 个来源节点）；来源页语种筛选刷新不再重复堆叠选项。"
 }
