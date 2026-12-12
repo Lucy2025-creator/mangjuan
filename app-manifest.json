@@ -1,0 +1,9 @@
+{
+  "versionCode": 377,
+  "versionName": "3.7.7",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.7.7/mangjuan-3.7.7.apk",
+  "sha256": "fedd59cb6bfc19b4addac41173c0333da87d9625cd111c05fd9eca1a719d115b",
+  "size": 41053090,
+  "changelog": "接入 28 个 2026-12 Legado 全量书源中实测可搜索的小说/漫画站，注册来源从 436 增至 464；来源页改为已接入优先排序，并新增运行健康度（成功/连续失败/最近延迟），来源置信度会随实际搜索表现动态修正。",
+  "published": "2026-12-12 18:10:00"
+}
