@@ -1,9 +1,9 @@
 {
-  "published": "2026-12-12 19:26:00",
-  "changelog": "新增 Comic Walker 官方漫画源（实测「転生」可搜索）；AlphaPolis 小说/漫画双分类接入；WebNovel 搜索改为站内真搜索；15 种语言推荐分类、标签全量下拉、搜索联想自动收起、结果置顶与移动端 Dock 加固；新增 GitHub/GitLab/WebDAV 个人数据同步和自动同步。",
-  "sha256": "4428e57b3c3f0ecb120caf747ce64bff305a536e92cb2f9d8b124d66e622eca6",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.8.0/mangjuan-3.8.0.apk",
-  "versionName": "3.8.0",
-  "versionCode": 380,
-  "size": 41086690
+  "versionCode": 381,
+  "published": "2026-12-12 19:39:00",
+  "versionName": "3.8.1",
+  "size": 41089642,
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.8.1/mangjuan-3.8.1.apk",
+  "sha256": "8256c663a759280430f288bd5e39159405282d3969c684002e75961c4f8418a5",
+  "changelog": "新增封面代理（绕开防盗链/证书错误）；搜索宽搜上限 30 秒并提高并发；新增 Comic Walker 官方漫画源；AlphaPolis 双分类、WebNovel 真搜索；15 语言推荐、标签全量下拉、搜索联想收起、移动端 Dock 与首页闪退边界修复；GitHub/GitLab/WebDAV 同步。"
 }
