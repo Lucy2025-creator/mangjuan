@@ -1,11 +1,11 @@
 {
-  "versionCode": 399,
-  "versionName": "3.9.9",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.9/mangjuan-3.9.9.apk",
-  "sha256": "9468b7ad4c0137be1d59e921e3300b0e7f363a402f084a768d3a07a082889466",
-  "size": 41220702,
-  "changelog": "3.9.9：修复阅读器图页路由冲突与「无法解码」；章节即时打开、45s 超时和进度；DoH GET/重定向兼容与旧失败记录解冻；GBK/Shift-JIS/Big5 编码回退；新增并实测 Schale Scans，移除 2 个 404 重复源。",
-  "published": "2026-12-13 04:58:00",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.9/mangjuan-3.9.9.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.9"
+  "versionCode": 400,
+  "versionName": "3.9.10",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.10/mangjuan-3.9.10.apk",
+  "sha256": "2ec08d4b0828352f70ebe417bc687cee7b08515e70c6bf66717c00458debd684",
+  "size": 41222930,
+  "changelog": "3.9.10：修复日文/中文 Referer 导致整章图页 422 的 latin-1 编码错误；图页跟随 CDN 重定向并允许跨站；增加图片文件头嗅探；封面代理同步修复。来源增至 518，新增并实测 Asura Scans、MangaClub 全链路。",
+  "published": "2026-12-13 05:40:00",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.10/mangjuan-3.9.10.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.10"
 }
