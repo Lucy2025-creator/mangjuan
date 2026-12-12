@@ -1,9 +1,11 @@
 {
-  "versionCode": 392,
-  "published": "2026-12-13 01:03:00",
-  "versionName": "3.9.2",
-  "size": 41294553,
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.2/mangjuan-3.9.2.apk",
-  "sha256": "849C029BC5D715B53D77A181DCCCD3F00956164FB520DB447EC77D69720782F5",
-  "changelog": "3.9.2：透明液态玻璃、Three.js 启动动画、季度新番原作、每日打卡/隐藏成就/分享海报、搜索结果置顶与推荐化、推荐标签真实结果与启动刷新、设置页重做、Dock 统一、504 个可搜索来源（1000 目标持续接入中）。"
+  "versionCode": 393,
+  "published": "2026-12-13 00:14:22",
+  "versionName": "3.9.3",
+  "size": 41144166,
+  "apkUrl": "https://aka.doubaocdn.com/s/geJfxKj4HC",
+  "sha256": "8E573DF4F9B1A99CAA36FE3813F30012CFC97A0312CD08797C804BE50BBE9422",
+  "changelog": "3.9.3：性能优先，移除首页启动动画与不可见区域玻璃；打卡/成就/海报收进「我的」；全站更圆润透明的液态玻璃；控件对齐与移动端标签完整展示；修复两个新来源实测接入，506 个可搜索来源（1000 目标继续推进）。",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/geJfxKj4HC",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.3"
 }
