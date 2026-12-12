@@ -1,11 +1,11 @@
 {
   "versionCode": 396,
   "versionName": "3.9.6",
-  "apkUrl": "https://aka.doubaocdn.com/s/bcFJ981wDH",
-  "sha256": "94A6E94446CBD2FE50170BB6997E2122003AA4FA49E02993359F4F4FFE3931B3",
-  "size": 41173818,
-  "published": "2026-12-13 03:04:02",
+  "apkUrl": "https://aka.doubaocdn.com/s/AVfmUIRyAD",
+  "sha256": "76BF588E6C8C534A52AD55C2D5E132FA95C81B6AE9894868AA8E3684CBBC229D",
+  "size": 41174094,
+  "published": "2026-12-13 03:07:18",
   "changelog": "3.9.6：发布流程补齐 3.9.3/3.9.4/3.9.5 Release 与 APK 资产，旧版可检测到新版本；成就系统重做为 100 个隐藏成就（含时间、组合、探索类彩蛋）；新增积分奖励铺：补签卡、鎏金主题、手札字体；新增 KakaoPage 与 Bomtoon 官方搜索 API，可搜索来源增至 517；宽搜成就事件与奖励解锁状态接入。",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/bcFJ981wDH",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/AVfmUIRyAD",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases"
 }
