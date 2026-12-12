@@ -1,9 +1,9 @@
 {
-  "versionCode": 381,
-  "published": "2026-12-12 19:39:00",
-  "versionName": "3.8.1",
-  "size": 41089642,
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.8.1/mangjuan-3.8.1.apk",
-  "sha256": "8256c663a759280430f288bd5e39159405282d3969c684002e75961c4f8418a5",
-  "changelog": "新增封面代理（绕开防盗链/证书错误）；搜索宽搜上限 30 秒并提高并发；新增 Comic Walker 官方漫画源；AlphaPolis 双分类、WebNovel 真搜索；15 语言推荐、标签全量下拉、搜索联想收起、移动端 Dock 与首页闪退边界修复；GitHub/GitLab/WebDAV 同步。"
+  "versionCode": 390,
+  "published": "2026-12-12 20:47:37",
+  "versionName": "3.9.0",
+  "size": 41095834,
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.0/mangjuan-3.9.0.apk",
+  "sha256": "C5CDB312E0A828BAE7331C6894274BD13FA1C68A7158096618211A19F6B4DE2D",
+  "changelog": "移除重复原生底栏；修复书架页导航消失；Dock 发现改为跨源聚合；最近搜索去掉灰底；扩展液态玻璃、5 种内置字体、11 套配色、标题流动灯效；阅读专注/护眼/自动播放（页数、区域、速度）；统一收藏与书架；搜索置顶；新增全本小说网、一七小说、NovelGo 等实测来源（470 个）。"
 }
