@@ -1,11 +1,11 @@
 {
-  "versionCode": 401,
-  "versionName": "3.9.11",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.11/mangjuan-3.9.11.apk",
-  "sha256": "ff7a18793ff9283a28c9bc7292abb478e213c634dd9790aca5f614215a9a19a7",
-  "size": 41223826,
-  "changelog": "3.9.11：修复 reading.py 缺少 import time 导致章节缓存抛出 NameError、连接被关闭、WebView 显示 Failed to fetch 的回归；章节/目录/图页异常统一返回 JSON；阅读器增加网络重试与作品页转目录兜底。",
-  "published": "2026-12-13 05:55:00",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.11/mangjuan-3.9.11.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.11"
+  "versionCode": 30912,
+  "versionName": "3.9.12",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.12/mangjuan-3.9.12.apk",
+  "sha256": "597cb1649718d925d15cec390d15025bd9e8980d03cfba29c069b17393fc78b9",
+  "size": 41247051,
+  "changelog": "3.9.12：阅读可靠性优先。重写 DM5/极速漫画章节链路，改用 chapterfun.ashx 直接取全部分页，187 页卷约 16 秒打开；修复图片地址中文路径校验、作品页转目录、/api/chapter 的 jisu NameError；新增 ComicK 真实可读源（搜索/目录/章节/图片全链路）；V2Ray 支持动态端口与系统 VPN 识别；翻译增加 Google 批量润色、译文框按 OCR 区域定位；全站 Dock 共用 dock.css（APK 已打包），新增护眼主题、触控跟手、推荐缓存预热。",
+  "published": "2026-12-13 07:20:00",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.12/mangjuan-3.9.12.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.12"
 }
