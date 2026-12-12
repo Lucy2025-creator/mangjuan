@@ -1,11 +1,11 @@
 {
-  "versionCode": 396,
-  "versionName": "3.9.6",
-  "apkUrl": "https://aka.doubaocdn.com/s/AVfmUIRyAD",
-  "sha256": "76BF588E6C8C534A52AD55C2D5E132FA95C81B6AE9894868AA8E3684CBBC229D",
-  "size": 41174094,
-  "published": "2026-12-13 03:10:25",
-  "changelog": "3.9.6：发布流程补齐 3.9.3/3.9.4/3.9.5 Release 与 APK 资产，旧版可检测到新版本；成就系统重做为 100 个隐藏成就（含时间、组合、探索类彩蛋）；新增积分奖励铺：补签卡、鎏金主题、手札字体；新增 KakaoPage 与 Bomtoon 官方搜索 API，517 个注册来源 / 514 个实际参与搜索；宽搜成就事件与奖励解锁状态接入。",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/AVfmUIRyAD",
+  "versionCode": 397,
+  "versionName": "3.9.7",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.7/mangjuan-3.9.7.apk",
+  "sha256": "220a6be20196ae8fdaee8c1fa62d616e3da6b19ed38504733e62595858742204",
+  "size": 41211010,
+  "changelog": "3.9.7：修复设置页按钮溢出；Dock 全站统一并修复切页/软键盘跳动；V2Ray 真实节点出口/延迟测试 + 按来源域名地区建议；搜索封面补抓、高置信先跑、低置信延后，减少超时误报。517 注册 / 514 实际搜索。",
+  "published": "2026-12-13 03:44:13",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.7/mangjuan-3.9.7.apk",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases"
 }
