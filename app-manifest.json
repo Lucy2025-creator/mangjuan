@@ -1,11 +1,11 @@
 {
-  "versionCode": 395,
-  "published": "2026-12-13 03:32:00",
-  "versionName": "3.9.5",
-  "size": 41164710,
-  "apkUrl": "https://aka.doubaocdn.com/s/4VY7F3E2lo",
-  "sha256": "0AC0A975B01632C091D68CE4CE363AC7A29E69F381BAE1E5B320C1DFEC3FC5BF",
-  "changelog": "3.9.5：接入 BOOK☆WALKER 官方书城、Wattpad 故事 API 与 Lezhin 韩漫搜索 API，可搜索来源增至 515；搜索新增「优先来源」范围，只查用户 ★ 标记的站，偏好真正生效；优先源为空时给出明确引导；移动端筛选/排序控件重新对齐；刷新页面缓存。1000 个可用来源目标继续推进。",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/4VY7F3E2lo",
+  "versionCode": 396,
+  "versionName": "3.9.6",
+  "apkUrl": "https://aka.doubaocdn.com/s/bcFJ981wDH",
+  "sha256": "94A6E94446CBD2FE50170BB6997E2122003AA4FA49E02993359F4F4FFE3931B3",
+  "size": 41173818,
+  "published": "2026-12-13 03:04:02",
+  "changelog": "3.9.6：发布流程补齐 3.9.3/3.9.4/3.9.5 Release 与 APK 资产，旧版可检测到新版本；成就系统重做为 100 个隐藏成就（含时间、组合、探索类彩蛋）；新增积分奖励铺：补签卡、鎏金主题、手札字体；新增 KakaoPage 与 Bomtoon 官方搜索 API，可搜索来源增至 517；宽搜成就事件与奖励解锁状态接入。",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/bcFJ981wDH",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases"
 }
