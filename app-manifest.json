@@ -2,10 +2,10 @@
   "versionCode": 398,
   "versionName": "3.9.8",
   "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.8/mangjuan-3.9.8.apk",
-  "sha256": "c8b9b04a1fb11008e0c46e91f777eff231ce4c31bfaa0db351bf8a088edc4296",
-  "size": 41214662,
+  "sha256": "bdbf7088d0acdf60c2ba6d64dcd16cf70b41476615d2482fbada3d0b340267af",
+  "size": 41214594,
   "changelog": "3.9.8：按钮/Dock 稳定性修复；V2Ray 真实节点出口+直连 VPN 出口识别；失效本地代理自动回退直连；搜索封面补抓、连续失败源暂停、0 超时（实测 388 源 / 531 条 / 30 秒级）。",
-  "published": "2026-12-13 04:08:45",
+  "published": "2026-12-13 04:14:57",
   "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.8/mangjuan-3.9.8.apk",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.8"
 }
