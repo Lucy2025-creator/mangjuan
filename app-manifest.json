@@ -1,11 +1,11 @@
 {
-  "versionCode": 30918,
-  "versionName": "3.9.18",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
-  "sha256": "8a25a387e42daba0475dab88e0b68c5165409184c33c5202225bbbe1cea28246",
-  "size": 41274123,
-  "changelog": "3.9.18：来源清淤与能力校准。剔除 33 个逐源扫描 0 成功且不可读的来源；WEBTOON 六个语言站恢复站内搜索；NAVER 保留并确认整链可读；来源页显示可搜索/书目/已剔除与真实内读数量；搜索只统计真正能返回作品的源。",
-  "published": "2026-12-13",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.17"
+  "versionCode": 30919,
+  "versionName": "3.9.19",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.19/mangjuan-3.9.19.apk",
+  "sha256": "85965710812a03cc20d0aeaf57e9f60f0c6513083a759d3adfe7bb93ea9f0f45",
+  "size": 41282451,
+  "changelog": "3.9.19：来源页四段实测（搜索→目录→首话→首图）与实测词；过滤登录/购买占位伪章节；修复 DoH 直连直接响应对象的 JSON 解析；来源卡片显示动态内读状态；更新清单下载地址与版本号自动对齐。指定 10 部作品 10/10 可读。",
+  "published": "2026-12-14",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.19/mangjuan-3.9.19.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.19"
 }
