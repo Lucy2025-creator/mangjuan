@@ -1,11 +1,11 @@
 {
-  "versionCode": 30915,
-  "versionName": "3.9.15",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.15/mangjuan-3.9.15.apk",
-  "sha256": "f38d75c71100ded73b82f545b47511db9b6adc954bb82abfde6287cfd59f6e20",
-  "size": 41267467,
-  "changelog": "3.9.15：阅读链路收口。通用阅读器支持 http 章节、跨站跳转、脚本内图页、懒加载属性和 CDN Referer 重试；章节页不再返回目录；过滤登录/找回密码假章节；Kakuyomu 完整目录 8→91 话；搜索补全相对 URL、过滤根路径假作品页；死源降权/搜索跳过；10 部指定作品按“搜索→目录→首话→首图”验收 10/10。",
-  "published": "2026-12-13 17:55:00",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.15/mangjuan-3.9.15.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.15"
+  "versionCode": 30916,
+  "versionName": "3.9.16",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.16/mangjuan-3.9.16.apk",
+  "sha256": "5e3ce17e8ef2156cffdfb750aa80dc9cf4c268d16aec5a0820214b54651ab18e",
+  "size": 41268767,
+  "changelog": "3.9.16：V2Ray/系统 VPN 真实联动修正。Android 遍历全部网络识别 TRANSPORT_VPN，并用 tun/utun/ppp/wg 接口兜底；节点体检把系统 VPN 出口当作真实节点出口，按来源域名给出地区建议；来源主页体检返回地区标签，本轮 90 个来源 72 个连通。10 部指定作品搜索→目录→首话→首图验收 10/10。",
+  "published": "2026-12-13 20:12:00",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.16/mangjuan-3.9.16.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.16"
 }
