@@ -1,11 +1,11 @@
 {
-  "versionCode": 30912,
-  "versionName": "3.9.12",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.12/mangjuan-3.9.12.apk",
-  "sha256": "597cb1649718d925d15cec390d15025bd9e8980d03cfba29c069b17393fc78b9",
-  "size": 41247051,
-  "changelog": "3.9.12：阅读可靠性优先。重写 DM5/极速漫画章节链路，改用 chapterfun.ashx 直接取全部分页，187 页卷约 16 秒打开；修复图片地址中文路径校验、作品页转目录、/api/chapter 的 jisu NameError；新增 ComicK 真实可读源（搜索/目录/章节/图片全链路）；V2Ray 支持动态端口与系统 VPN 识别；翻译增加 Google 批量润色、译文框按 OCR 区域定位；全站 Dock 共用 dock.css（APK 已打包），新增护眼主题、触控跟手、推荐缓存预热。",
-  "published": "2026-12-13 07:20:00",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.12/mangjuan-3.9.12.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.12"
+  "versionCode": 30913,
+  "versionName": "3.9.13",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.13/mangjuan-3.9.13.apk",
+  "sha256": "69c507a8f34ff32418797e1c1064421a711613185d749447eb8015f2faa19be4",
+  "size": 41252559,
+  "changelog": "3.9.13：阅读链路优先。修复 mangapill/weebcentral/mangaread/toonily/novelfull 等大量来源“作品页可搜到但目录不支持链接格式”的问题；补齐 10 部指定作品的日中英别名与可读入口，逐部跑通搜索→目录→章节→首图（10/10）；MangaDex 扩展越南语等章节语言并修复 includeExternalUrl 导致目录为空；Weeb Central 目录/章节改直连、补 official.lowee.us 图页 host；MangaPill 图页跳过三重超时。",
+  "published": "2026-12-13 15:35:00",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.13/mangjuan-3.9.13.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.13"
 }
