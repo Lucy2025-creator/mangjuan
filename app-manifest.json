@@ -1,11 +1,11 @@
 {
-  "versionCode": 30917,
-  "versionName": "3.9.17",
+  "versionCode": 30918,
+  "versionName": "3.9.18",
   "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
-  "sha256": "512db834522dd7908719de4c5b984bf02eae04a12f5d47348dc0cbc07820526b",
-  "size": 41272075,
-  "changelog": "3.9.17：修复 dock.css 静态路由缺失导致的液态玻璃失效/Dock 不统一；通用阅读器增加 Android WebView 兜底、目录缓存，未登记来源按真实 URL 动态接入；封面补抓改为候选打分并优先真实尺寸封面；搜索结果精确标题优先排序；10 部指定作品验收 10/10。",
-  "published": "2026-12-13 20:55:00",
+  "sha256": "8a25a387e42daba0475dab88e0b68c5165409184c33c5202225bbbe1cea28246",
+  "size": 41274123,
+  "changelog": "3.9.18：来源清淤与能力校准。剔除 33 个逐源扫描 0 成功且不可读的来源；WEBTOON 六个语言站恢复站内搜索；NAVER 保留并确认整链可读；来源页显示可搜索/书目/已剔除与真实内读数量；搜索只统计真正能返回作品的源。",
+  "published": "2026-12-13",
   "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.17"
 }
