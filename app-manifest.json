@@ -1,11 +1,11 @@
 {
-  "versionCode": 30919,
-  "versionName": "3.9.19",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.19/mangjuan-3.9.19.apk",
-  "sha256": "b7fdb2aaa00e315bda5fb5254de8a2631ac136939e8629c55553fe963b169da9",
-  "size": 41282471,
-  "changelog": "3.9.19：来源页四段实测（搜索→目录→首话→首图）与实测词；过滤登录/购买占位伪章节；修复 DoH 直连直接响应对象的 JSON 解析；来源卡片显示动态内读状态；更新清单下载地址与版本号自动对齐。指定 10 部作品 10/10 可读。",
+  "versionCode": 30920,
+  "versionName": "3.9.20",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.20/mangjuan-3.9.20.apk",
+  "sha256": "b1441e39cec312132c0ba7ce3f6962d94eb240ab105db285e306152f8033d934",
+  "size": 41299825,
+  "changelog": "3.9.20：来源页批量四段实测（前 120 个优先源），按来源语种/索引题名选题并自动换词重试；实测结果写入 source-audit-latest.json；来源卡片显示最近实测状态；批量实测不再污染运行健康度。",
   "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.19/mangjuan-3.9.19.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.19"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.20/mangjuan-3.9.20.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.20"
 }
