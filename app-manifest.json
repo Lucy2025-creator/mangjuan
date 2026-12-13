@@ -1,11 +1,11 @@
 {
-  "versionCode": 30913,
-  "versionName": "3.9.13",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.13/mangjuan-3.9.13.apk",
-  "sha256": "69c507a8f34ff32418797e1c1064421a711613185d749447eb8015f2faa19be4",
-  "size": 41252559,
-  "changelog": "3.9.13：阅读链路优先。修复 mangapill/weebcentral/mangaread/toonily/novelfull 等大量来源“作品页可搜到但目录不支持链接格式”的问题；补齐 10 部指定作品的日中英别名与可读入口，逐部跑通搜索→目录→章节→首图（10/10）；MangaDex 扩展越南语等章节语言并修复 includeExternalUrl 导致目录为空；Weeb Central 目录/章节改直连、补 official.lowee.us 图页 host；MangaPill 图页跳过三重超时。",
-  "published": "2026-12-13 15:35:00",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.13/mangjuan-3.9.13.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.13"
+  "versionCode": 30914,
+  "versionName": "3.9.14",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.14/mangjuan-3.9.14.apk",
+  "sha256": "54344c5adc8f6895e10a4e204453566b5747458869329e3ccfe13d3fa726e0c3",
+  "size": 41263859,
+  "changelog": "3.9.14：把所有来源统一接入通用网页阅读器，退役“此链接的格式不受内置阅读器支持”；修复作品页/子域/query 入口被手写章节正则误判；补齐 519 来源的目录/章节兜底；修复 Webtoon、SF 菠萝包、estar 目录入口；10 部指定作品重新跑通首图，10/10。",
+  "published": "2026-12-13 16:25:00",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.14/mangjuan-3.9.14.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.14"
 }
