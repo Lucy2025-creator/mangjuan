@@ -2,9 +2,9 @@
   "versionCode": 30917,
   "versionName": "3.9.17",
   "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
-  "sha256": "f703f17a72a3999249c2e657dcf1377b1f2aadaba4a130b0f88cb1d552d46a40",
-  "size": 41271851,
-  "changelog": "3.9.17：修复 dock.css 静态路由缺失导致的液态玻璃失效/Dock 不统一；通用阅读器增加 Android WebView 兜底、目录缓存，未登记来源按真实 URL 动态接入；封面补抓改为候选打分，排除 readhistory-empty/logo 等占位图并优先 180x240/450x600 真封面；10 部指定作品验收 10/10。",
+  "sha256": "512db834522dd7908719de4c5b984bf02eae04a12f5d47348dc0cbc07820526b",
+  "size": 41272075,
+  "changelog": "3.9.17：修复 dock.css 静态路由缺失导致的液态玻璃失效/Dock 不统一；通用阅读器增加 Android WebView 兜底、目录缓存，未登记来源按真实 URL 动态接入；封面补抓改为候选打分并优先真实尺寸封面；搜索结果精确标题优先排序；10 部指定作品验收 10/10。",
   "published": "2026-12-13 20:55:00",
   "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.17/mangjuan-3.9.17.apk",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.17"
