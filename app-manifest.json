@@ -1,11 +1,11 @@
 {
-  "versionCode": 30925,
-  "versionName": "3.9.25",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.25/mangjuan-3.9.25.apk",
-  "sha256": "c99384e76a69d68370c9938c87008295fe61c7bea7029798220fea09ff3b3522",
-  "size": 41348805,
-  "changelog": "3.9.25：搜索无结果不再判定来源失败，改为站点首页自取作品复核；29 个来源首次被证实可读，可读总数 125→154；来源页新增「✓ 可读（站点自取）」徽标；10 部作品验收 10/10。",
+  "versionCode": 30926,
+  "versionName": "3.9.26",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.26/mangjuan-3.9.26.apk",
+  "sha256": "cd890af149db7e2d23dd85e590b1b8f4034211b04d4fdf7d1747b87e04736496",
+  "size": 41352597,
+  "changelog": "3.9.26：剔除 4 个“只读到简介”的假可读来源（154→152，数字变小但都能打开）；新增 sitemap 自取与内嵌 JSON 目录解析两条路径，新确认 magapoke、furyosociety 可读；章节打开超过 10 秒直接给「换源打开」；10 部作品验收 10/10。",
   "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.25/mangjuan-3.9.25.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.25"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.26/mangjuan-3.9.26.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.26"
 }
