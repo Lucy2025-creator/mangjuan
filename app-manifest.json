@@ -1,11 +1,11 @@
 {
-  "versionCode": 30927,
-  "versionName": "3.9.27",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.27/mangjuan-3.9.27.apk",
-  "sha256": "7c65c655bca161fe0099875593b0d39efff9588146b1cba4910b69b7d9f7a320",
-  "size": 41356177,
-  "changelog": "3.9.27：WordPress 主题站改用 ajax/chapters 与 manga_get_chapters 取章节目录，数字尾章节也认；sitemap 自取优先作品路径，不再拿博客文章当作品；全量重跑 381 个来源，可读 156（站点自取确认 40 个）；章节打开 10 秒给「换源打开」；10 部作品验收 10/10。",
+  "versionCode": 30928,
+  "versionName": "3.9.28",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.28/mangjuan-3.9.28.apk",
+  "sha256": "369bb757e70d2c76a25c4d0b1d6a629fc6c0a5294296c47f66419d365aabc41f",
+  "size": 41356469,
+  "changelog": "3.9.28：按阅读器链路（目录→首话→首图）复跑全部可读来源，155/156 通过，ws-komikpoi 降级；来源页新增「✓ 阅读器实测」徽标；当前 381 个来源中可读 155 个，其中 40 个为站点自取确认；10 部作品验收 10/10。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.27/mangjuan-3.9.27.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.27"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.28/mangjuan-3.9.28.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.28"
 }
