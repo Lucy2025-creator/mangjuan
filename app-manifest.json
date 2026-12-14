@@ -1,11 +1,11 @@
 {
-  "versionCode": 30929,
-  "versionName": "3.9.29",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.29/mangjuan-3.9.29.apk",
-  "sha256": "56423e9101dc490e6c6a2aabba53c5e39cd94e9a45abac6806b481b46fe679f8",
-  "size": 41358213,
-  "changelog": "3.9.29：失败原因改成真实原因——以前被 Cloudflare 403 拦掉、超时、DNS 失败的来源统统显示「站内搜索没有匹配作品」，现在会写明反爬拦截（徽标 ⚠ 需代理）/连接超时/站点 5xx/域名解析失败，并标出到底是搜索、目录、首话还是首图断的。换语种探测词救回 3 个真可读站（mkzhan、novelfull、ws-areakomik），可读 155→158，全部按阅读器链路复跑通过；另纠正 94 条假失败。10 部作品验收 10/10。",
+  "versionCode": 30930,
+  "versionName": "3.9.30",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.30/mangjuan-3.9.30.apk",
+  "sha256": "673c6b9c57936e1225e8a0a01c5dd999895d4eb8b4f8083d610609a24c944f56",
+  "size": 41365489,
+  "changelog": "3.9.30：国内小说站修复。三层判据把这些站全挡在门外——镜像跳转（yetianlian→xyetianlian、biquge7→biquge7.xyz）被当跨站拒绝、只放行 https 导致纯 http 站目录永远空、章节链接既无 chapter 字样也非纯数字尾认不出；现在都修了，并新增小说正文抽取（图页≤2 且正文≥600 字判为小说）。可读来源 158→171，全量回归 169/172 通过，坏图站 ws-pizzariacomics 降级。10 部作品验收 10/10。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.29/mangjuan-3.9.29.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.29"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.30/mangjuan-3.9.30.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.30"
 }
