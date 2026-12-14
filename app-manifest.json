@@ -1,11 +1,11 @@
 {
-  "versionCode": 30931,
-  "versionName": "3.9.31",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.31/mangjuan-3.9.31.apk",
-  "sha256": "73fbae638111f72d89902fe2ca27eb7d0a02dc6076e2e11c180000c1e8d32418",
-  "size": 41371237,
-  "changelog": "3.9.31：换多种抓法去抓——请求头换成真浏览器、搜索多开 wp-json 通道、403 后先拿 cookie 再请求、DoH 通道补状态码校验、超大响应改截断；首话不再把作品页当第一章；可读来源 171→184，10 部作品验收 10/10。",
+  "versionCode": 30932,
+  "versionName": "3.9.32",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.32/mangjuan-3.9.32.apk",
+  "sha256": "1e58ffa4cb07b1e3b4fc5b838d9ef0457a2b332a698ba4462bcb6662efd3fad3",
+  "size": 41382693,
+  "changelog": "3.9.32：只看正片——按广告网络域名 / gif 降权 / 文件名序号 / 可疑图床排后四层过滤章节图页，取回后再拦横幅与图标；修掉广告图挤满整话（如《孤高之人》）与 ads 误吃 uploads 的问题；剧场版搜「游戏人生零」自动落到系列；广告横幅来源 8→0，十部指定作品 10/10 可读。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.31/mangjuan-3.9.31.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.31"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.32/mangjuan-3.9.32.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.32"
 }
