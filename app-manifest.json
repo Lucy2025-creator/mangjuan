@@ -1,11 +1,11 @@
 {
-  "versionCode": 30928,
-  "versionName": "3.9.28",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.28/mangjuan-3.9.28.apk",
-  "sha256": "369bb757e70d2c76a25c4d0b1d6a629fc6c0a5294296c47f66419d365aabc41f",
-  "size": 41356469,
-  "changelog": "3.9.28：按阅读器链路（目录→首话→首图）复跑全部可读来源，155/156 通过，ws-komikpoi 降级；来源页新增「✓ 阅读器实测」徽标；当前 381 个来源中可读 155 个，其中 40 个为站点自取确认；10 部作品验收 10/10。",
+  "versionCode": 30929,
+  "versionName": "3.9.29",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.29/mangjuan-3.9.29.apk",
+  "sha256": "56423e9101dc490e6c6a2aabba53c5e39cd94e9a45abac6806b481b46fe679f8",
+  "size": 41358213,
+  "changelog": "3.9.29：失败原因改成真实原因——以前被 Cloudflare 403 拦掉、超时、DNS 失败的来源统统显示「站内搜索没有匹配作品」，现在会写明反爬拦截（徽标 ⚠ 需代理）/连接超时/站点 5xx/域名解析失败，并标出到底是搜索、目录、首话还是首图断的。换语种探测词救回 3 个真可读站（mkzhan、novelfull、ws-areakomik），可读 155→158，全部按阅读器链路复跑通过；另纠正 94 条假失败。10 部作品验收 10/10。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.28/mangjuan-3.9.28.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.28"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.29/mangjuan-3.9.29.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.29"
 }
