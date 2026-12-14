@@ -1,11 +1,11 @@
 {
-  "versionCode": 30932,
-  "versionName": "3.9.32",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.32/mangjuan-3.9.32.apk",
-  "sha256": "1e58ffa4cb07b1e3b4fc5b838d9ef0457a2b332a698ba4462bcb6662efd3fad3",
-  "size": 41382693,
-  "changelog": "3.9.32：只看正片——按广告网络域名 / gif 降权 / 文件名序号 / 可疑图床排后四层过滤章节图页，取回后再拦横幅与图标；修掉广告图挤满整话（如《孤高之人》）与 ads 误吃 uploads 的问题；剧场版搜「游戏人生零」自动落到系列；广告横幅来源 8→0，十部指定作品 10/10 可读。",
+  "versionCode": 30933,
+  "versionName": "3.9.33",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.33/mangjuan-3.9.33.apk",
+  "sha256": "cac61667b468405530147806b56733eeb2f4110c8b6545126e6548ce6390eda8",
+  "size": 41383461,
+  "changelog": "3.9.33：正片优先收尾——章节页不再被当作品页（8 个 yetianlian 镜像恢复正文）、修掉 is_chapter_like 多拼问号导致判断全失效、图床 403 时按根域名/无 Referer/直连三档重试、剧场版标题自动回落系列名；广告横幅来源 0/163，读者口径 172/184，十部指定作品 10/10 可读。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.32/mangjuan-3.9.32.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.32"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.33/mangjuan-3.9.33.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.33"
 }
