@@ -1,11 +1,11 @@
 {
-  "versionCode": 30922,
-  "versionName": "3.9.22",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.22/mangjuan-3.9.22.apk",
-  "sha256": "72e81dc4b0f00110f52a13b1757131aabbeedcc55747452a5e08dc778b75da59",
-  "size": 41330025,
-  "changelog": "3.9.22：自动隔离可恢复；来源页显示自动隔离数量；全量巡检后仍可一键回退误隔离。",
+  "versionCode": 30923,
+  "versionName": "3.9.23",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.23/mangjuan-3.9.23.apk",
+  "sha256": "d79091dab67d1f4a51eddee9c4ec6a2d4ab6dc3bdca41d1641ca66553959b659",
+  "size": 41340753,
+  "changelog": "3.9.23：修复并发巡检误杀来源（回路重试+超时不算故障+隔离前串行确认）；阅读器过滤统计像素与列表页缩略图；串行复核救回 9 个来源；自动隔离 82 个经确认的死源。",
   "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.22/mangjuan-3.9.22.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.22"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.23/mangjuan-3.9.23.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.23"
 }
