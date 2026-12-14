@@ -1,11 +1,11 @@
 {
-  "versionCode": 30921,
-  "versionName": "3.9.21",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.21/mangjuan-3.9.21.apk",
-  "sha256": "92ec9b5b3647ef83dc49eaad5c14371455fb222a8f19703104a0deb691185a82",
-  "size": 41329117,
-  "changelog": "3.9.21：全量来源巡检与自动隔离；V2Ray 系统代理/TUN 真联动；通用源封面提取；翻译框去重与端侧 Google 重译；来源页新增全量巡检。",
+  "versionCode": 30922,
+  "versionName": "3.9.22",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.22/mangjuan-3.9.22.apk",
+  "sha256": "72e81dc4b0f00110f52a13b1757131aabbeedcc55747452a5e08dc778b75da59",
+  "size": 41330025,
+  "changelog": "3.9.22：自动隔离可恢复；来源页显示自动隔离数量；全量巡检后仍可一键回退误隔离。",
   "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.21/mangjuan-3.9.21.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.21"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.22/mangjuan-3.9.22.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.22"
 }
