@@ -1,11 +1,11 @@
 {
-  "versionCode": 30923,
-  "versionName": "3.9.23",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.23/mangjuan-3.9.23.apk",
-  "sha256": "d79091dab67d1f4a51eddee9c4ec6a2d4ab6dc3bdca41d1641ca66553959b659",
-  "size": 41340753,
-  "changelog": "3.9.23：修复并发巡检误杀来源（回路重试+超时不算故障+隔离前串行确认）；阅读器过滤统计像素与列表页缩略图；串行复核救回 9 个来源；自动隔离 82 个经确认的死源。",
+  "versionCode": 30924,
+  "versionName": "3.9.24",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.24/mangjuan-3.9.24.apk",
+  "sha256": "e526af846547fa543bb34238ff9442d27d941f9948f486b2977bf9cce3e80c4e",
+  "size": 41342501,
+  "changelog": "3.9.24：图页失败自动重试 2 次；章节打不开或连续 3 页失败时自动换源（最多 2 次）；服务端图页瞬时故障自动重取；10 部作品验收 10/10。",
   "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.23/mangjuan-3.9.23.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.23"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.24/mangjuan-3.9.24.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.24"
 }
