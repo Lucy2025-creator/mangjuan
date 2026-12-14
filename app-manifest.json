@@ -1,11 +1,11 @@
 {
-  "versionCode": 30926,
-  "versionName": "3.9.26",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.26/mangjuan-3.9.26.apk",
-  "sha256": "cd890af149db7e2d23dd85e590b1b8f4034211b04d4fdf7d1747b87e04736496",
-  "size": 41352597,
-  "changelog": "3.9.26：剔除 4 个“只读到简介”的假可读来源（154→152，数字变小但都能打开）；新增 sitemap 自取与内嵌 JSON 目录解析两条路径，新确认 magapoke、furyosociety 可读；章节打开超过 10 秒直接给「换源打开」；10 部作品验收 10/10。",
-  "published": "2026-12-14",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.26/mangjuan-3.9.26.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.26"
+  "versionCode": 30927,
+  "versionName": "3.9.27",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.27/mangjuan-3.9.27.apk",
+  "sha256": "7c65c655bca161fe0099875593b0d39efff9588146b1cba4910b69b7d9f7a320",
+  "size": 41356177,
+  "changelog": "3.9.27：WordPress 主题站改用 ajax/chapters 与 manga_get_chapters 取章节目录，数字尾章节也认；sitemap 自取优先作品路径，不再拿博客文章当作品；全量重跑 381 个来源，可读 156（站点自取确认 40 个）；章节打开 10 秒给「换源打开」；10 部作品验收 10/10。",
+  "published": "2026-12-15",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.27/mangjuan-3.9.27.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.27"
 }
