@@ -1,11 +1,11 @@
 {
-  "versionCode": 30930,
-  "versionName": "3.9.30",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.30/mangjuan-3.9.30.apk",
-  "sha256": "673c6b9c57936e1225e8a0a01c5dd999895d4eb8b4f8083d610609a24c944f56",
-  "size": 41365489,
-  "changelog": "3.9.30：国内小说站修复。三层判据把这些站全挡在门外——镜像跳转（yetianlian→xyetianlian、biquge7→biquge7.xyz）被当跨站拒绝、只放行 https 导致纯 http 站目录永远空、章节链接既无 chapter 字样也非纯数字尾认不出；现在都修了，并新增小说正文抽取（图页≤2 且正文≥600 字判为小说）。可读来源 158→171，全量回归 169/172 通过，坏图站 ws-pizzariacomics 降级。10 部作品验收 10/10。",
+  "versionCode": 30931,
+  "versionName": "3.9.31",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.31/mangjuan-3.9.31.apk",
+  "sha256": "73fbae638111f72d89902fe2ca27eb7d0a02dc6076e2e11c180000c1e8d32418",
+  "size": 41371237,
+  "changelog": "3.9.31：换多种抓法去抓——请求头换成真浏览器、搜索多开 wp-json 通道、403 后先拿 cookie 再请求、DoH 通道补状态码校验、超大响应改截断；首话不再把作品页当第一章；可读来源 171→184，10 部作品验收 10/10。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.30/mangjuan-3.9.30.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.30"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.31/mangjuan-3.9.31.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.31"
 }
