@@ -1,11 +1,11 @@
 {
-  "versionCode": 30940,
-  "versionName": "3.9.40",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.40/mangjuan-3.9.40.apk",
-  "sha256": "c7d3030d88cdaa26f668e5d4790f70504b17d5e9f52b71c8702e7b5ace39bab7",
-  "size": 41393547,
-  "changelog": "3.9.40：章节页里的「上一章/目录/下一章」彻底不再被当成目录，打开就是正文或明确提示；缩略图判定收紧到短边 200。搜索「剑来」实测 botaodz、booksky、auwxw、xinbqg 都是 8000+ 字真正文；全量 219/381 可读，11 部验收 11/11。",
+  "versionCode": 30941,
+  "versionName": "3.9.41",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.41/mangjuan-3.9.41.apk",
+  "sha256": "c5df49d3337a26190a452c3c0c4ff7c5ca9c11d23a26a92089ee025a33df2e54",
+  "size": 41395143,
+  "changelog": "3.9.41：目录里混进「上一章/推荐作品」时自动改用通用解析；备份站的分段目录会展开（《剑来》目录 22 条→1008 条）；缩略图阈值回到 160 避免误杀。11 部验收 11/11，211 个来源回归 203 通过。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.40/mangjuan-3.9.40.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.40"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.41/mangjuan-3.9.41.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.41"
 }
