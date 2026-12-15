@@ -1,11 +1,11 @@
 {
-  "versionCode": 30939,
-  "versionName": "3.9.39",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.39/mangjuan-3.9.39.apk",
-  "sha256": "525f95b695b7c6b47e33719b875fb5d2b9308e479c8d2d37edc40efb65644ffc",
-  "size": 41393131,
-  "changelog": "3.9.39：修国内小说源章节页被当成空目录的问题（上一章/目录/下一章不再算章节），botaodz、booksky、auwxw、xinbqg、gdscans 等 7 个来源实测可读；全量巡检 219/381 可读，11 部指定作品 11/11 通过。",
+  "versionCode": 30940,
+  "versionName": "3.9.40",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.40/mangjuan-3.9.40.apk",
+  "sha256": "c7d3030d88cdaa26f668e5d4790f70504b17d5e9f52b71c8702e7b5ace39bab7",
+  "size": 41393547,
+  "changelog": "3.9.40：章节页里的「上一章/目录/下一章」彻底不再被当成目录，打开就是正文或明确提示；缩略图判定收紧到短边 200。搜索「剑来」实测 botaodz、booksky、auwxw、xinbqg 都是 8000+ 字真正文；全量 219/381 可读，11 部验收 11/11。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.39/mangjuan-3.9.39.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.39"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.40/mangjuan-3.9.40.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.40"
 }
