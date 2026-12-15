@@ -1,11 +1,11 @@
 {
-  "versionCode": 30941,
-  "versionName": "3.9.41",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.41/mangjuan-3.9.41.apk",
-  "sha256": "c5df49d3337a26190a452c3c0c4ff7c5ca9c11d23a26a92089ee025a33df2e54",
-  "size": 41395143,
-  "changelog": "3.9.41：目录里混进「上一章/推荐作品」时自动改用通用解析；备份站的分段目录会展开（《剑来》目录 22 条→1008 条）；缩略图阈值回到 160 避免误杀。11 部验收 11/11，211 个来源回归 203 通过。",
+  "versionCode": 30942,
+  "versionName": "3.9.42",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.42/mangjuan-3.9.42.apk",
+  "sha256": "54a1cb1de6ffcf2d2eb91bd3b384842e82bbf7b6bc21ebec9c6d6a1e6e279a38",
+  "size": 41395031,
+  "changelog": "3.9.42：工具页/帮助页不再被当成章节，封面占位图不再算可读；按新口径全量复检 381 个来源，156 个全链路通过并抽查稳定。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.41/mangjuan-3.9.41.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.41"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.42/mangjuan-3.9.42.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.42"
 }
