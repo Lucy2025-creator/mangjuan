@@ -1,11 +1,11 @@
 {
-  "versionCode": 30937,
-  "versionName": "3.9.37",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.37/mangjuan-3.9.37.apk",
-  "sha256": "2e02ec3c17493d1e4d42724476656f310eb9760502e5f4d754d2de40b468f7b2",
-  "size": 41394071,
-  "changelog": "3.9.37：验收标准加入《脑洞学生会》（生徒会にも穴はある！），四个来源实测可读（kaobei 165 话、mh160 235 话、manwa 18 页、tapas 英文版）；补上日文名别名，日文名与中文名都能直接搜到。11 部指定作品 11/11 可读。",
+  "versionCode": 30938,
+  "versionName": "3.9.38",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.38/mangjuan-3.9.38.apk",
+  "sha256": "8c8cddee6bedc6266a84c6e3208ead31844da3bea9d3fd2e506d5bd6b79c3ef4",
+  "size": 41395511,
+  "changelog": "3.9.38：修章节页/作品页地址识别（/c1978 这类章节地址不再被当作品页），图页遇到防盗链或 200 网页时走图片代理兜底。11 部指定作品 11/11 实测可读，199 个已验证来源回归 198 通过。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.37/mangjuan-3.9.37.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.37"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.38/mangjuan-3.9.38.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.38"
 }
