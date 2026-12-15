@@ -1,11 +1,11 @@
 {
-  "versionCode": 30934,
-  "versionName": "3.9.34",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.34/mangjuan-3.9.34.apk",
-  "sha256": "a2941713a43dcf4358b9298c06915c0a8cd459fb987065074444413d7e2bc9b5",
-  "size": 41390345,
-  "changelog": "3.9.34：全量复检 381 个来源（211 个真实可读，上一版 184），23 个掉线来源复测救回 13 个；日文原名作品接入「机翻+书名池对齐」，季度新番原作不再搜不到；别名词库 44→105 条，修掉别名空字段导致整条来源搜不到、链锯人查不到正片的坑。十部指定作品 10/10 可读。",
+  "versionCode": 30935,
+  "versionName": "3.9.35",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.35/mangjuan-3.9.35.apk",
+  "sha256": "246016319c9109aa216f74f78c077a8be8c256664687f77e118448c536ebcfd0",
+  "size": 41391241,
+  "changelog": "3.9.35：来源页顶部新增「全量实测 211/381 可读」口径，不再只报已接入源数；季度新番原作卡片显示中文名并按中文名搜索；AniList 限流时不再反复重试。十部指定作品 10/10 可读。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.34/mangjuan-3.9.34.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.34"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.35/mangjuan-3.9.35.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.35"
 }
