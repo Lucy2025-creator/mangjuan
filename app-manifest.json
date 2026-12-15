@@ -1,11 +1,11 @@
 {
-  "versionCode": 30936,
-  "versionName": "3.9.36",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.36/mangjuan-3.9.36.apk",
-  "sha256": "d6f1695dcf02e30064dfb68993b264a820236746f26f6711ca6a43a021270df0",
-  "size": 41393731,
-  "changelog": "3.9.36：超时来源补搜一轮，搜索不再「刚才能搜到现在一条没有」；新增索引种子与逐站探测词表（咚漫、Webtoon 德语站从搜不到变成可读）；来源巡检 381 源 / 213 个真实可读。十部指定作品 10/10 可读。",
+  "versionCode": 30937,
+  "versionName": "3.9.37",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.37/mangjuan-3.9.37.apk",
+  "sha256": "2e02ec3c17493d1e4d42724476656f310eb9760502e5f4d754d2de40b468f7b2",
+  "size": 41394071,
+  "changelog": "3.9.37：验收标准加入《脑洞学生会》（生徒会にも穴はある！），四个来源实测可读（kaobei 165 话、mh160 235 话、manwa 18 页、tapas 英文版）；补上日文名别名，日文名与中文名都能直接搜到。11 部指定作品 11/11 可读。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.36/mangjuan-3.9.36.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.36"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.37/mangjuan-3.9.37.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.37"
 }
