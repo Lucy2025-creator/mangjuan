@@ -1,11 +1,11 @@
 {
-  "versionCode": 30942,
-  "versionName": "3.9.42",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.42/mangjuan-3.9.42.apk",
-  "sha256": "54a1cb1de6ffcf2d2eb91bd3b384842e82bbf7b6bc21ebec9c6d6a1e6e279a38",
-  "size": 41395031,
-  "changelog": "3.9.42：工具页/帮助页不再被当成章节，封面占位图不再算可读；按新口径全量复检 381 个来源，156 个全链路通过并抽查稳定。",
+  "versionCode": 30943,
+  "versionName": "3.9.43",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.43/mangjuan-3.9.43.apk",
+  "sha256": "3ecbf84141207f175ad8bda60c97ca1bdb889c96adbb39c13433c12d1e7493d9",
+  "size": 41398403,
+  "changelog": "3.9.43：修好「一话只有一张图」——reader 站的 JSON 图页表、page/1..N 分页、001.jpg 连续编号三种结构都能完整还原（实测 1 页→23/30/32 页）；主题占位图不再当正文。验收 11 部 11/11。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.42/mangjuan-3.9.42.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.42"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.43/mangjuan-3.9.43.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.43"
 }
