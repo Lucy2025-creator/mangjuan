@@ -1,11 +1,11 @@
 {
-  "versionCode": 30938,
-  "versionName": "3.9.38",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.38/mangjuan-3.9.38.apk",
-  "sha256": "8c8cddee6bedc6266a84c6e3208ead31844da3bea9d3fd2e506d5bd6b79c3ef4",
-  "size": 41395511,
-  "changelog": "3.9.38：修章节页/作品页地址识别（/c1978 这类章节地址不再被当作品页），图页遇到防盗链或 200 网页时走图片代理兜底。11 部指定作品 11/11 实测可读，199 个已验证来源回归 198 通过。",
+  "versionCode": 30939,
+  "versionName": "3.9.39",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.39/mangjuan-3.9.39.apk",
+  "sha256": "525f95b695b7c6b47e33719b875fb5d2b9308e479c8d2d37edc40efb65644ffc",
+  "size": 41393131,
+  "changelog": "3.9.39：修国内小说源章节页被当成空目录的问题（上一章/目录/下一章不再算章节），botaodz、booksky、auwxw、xinbqg、gdscans 等 7 个来源实测可读；全量巡检 219/381 可读，11 部指定作品 11/11 通过。",
   "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.38/mangjuan-3.9.38.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.38"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.39/mangjuan-3.9.39.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.39"
 }
