@@ -1,11 +1,11 @@
 {
-  "versionCode": 31000,
-  "versionName": "3.10.0",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.10.0/mangjuan-3.10.0.apk",
-  "sha256": "a6af6c37fa3db1e76b5180ade43b4a8265b9296b5c08e1dee1aca7f4e4ce196b",
-  "size": 41269744,
-  "changelog": "3.10.0：来源平台 v2——来源包可导入/导出/启停与 S/A/B/C 分层，契约测试与发布闸门；注册来源 653、可搜索 334、可读 246、轻小说 65。网络层真代理校验（修好 8080 误判，V2Ray 7897 真联动）；隔离来源重测恢复 5 个，新增 36 个通过严格四段的来源。",
+  "versionCode": 31100,
+  "versionName": "3.11.0",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.11.0/mangjuan-3.11.0.apk",
+  "sha256": "cae0768548e00c456d77c472356f9e22f48cb538b7647172beeeb817f83ac725",
+  "size": 41295912,
+  "changelog": "3.11.0：阅读器 2.0——新增阅读状态机（读取目录/解析章节/加载图页/已就绪/出错，可取消可重试）、图页并发预取 2 页与坏图重试定位；离线下载队列/存储配额/LRU 清理，离线章节断网可读；小说批注/高亮/书签与选中文字工具条；阅读外观升级（5 种字体、行距、字重、对比度、自定义背景色、一键护眼模式）。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.10.0/mangjuan-3.10.0.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.10.0"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.11.0/mangjuan-3.11.0.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.11.0"
 }
