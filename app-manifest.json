@@ -1,11 +1,11 @@
 {
-  "versionCode": 30943,
-  "versionName": "3.9.43",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.43/mangjuan-3.9.43.apk",
-  "sha256": "3ecbf84141207f175ad8bda60c97ca1bdb889c96adbb39c13433c12d1e7493d9",
-  "size": 41398403,
-  "changelog": "3.9.43：修好「一话只有一张图」——reader 站的 JSON 图页表、page/1..N 分页、001.jpg 连续编号三种结构都能完整还原（实测 1 页→23/30/32 页）；主题占位图不再当正文。验收 11 部 11/11。",
-  "published": "2026-12-15",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.9.43/mangjuan-3.9.43.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.9.43"
+  "versionCode": 31000,
+  "versionName": "3.10.0",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.10.0/mangjuan-3.10.0.apk",
+  "sha256": "a6af6c37fa3db1e76b5180ade43b4a8265b9296b5c08e1dee1aca7f4e4ce196b",
+  "size": 41269744,
+  "changelog": "3.10.0：来源平台 v2——来源包可导入/导出/启停与 S/A/B/C 分层，契约测试与发布闸门；注册来源 653、可搜索 334、可读 246、轻小说 65。网络层真代理校验（修好 8080 误判，V2Ray 7897 真联动）；隔离来源重测恢复 5 个，新增 36 个通过严格四段的来源。",
+  "published": "2026-12-18",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.10.0/mangjuan-3.10.0.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.10.0"
 }
