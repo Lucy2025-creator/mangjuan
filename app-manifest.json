@@ -1,11 +1,11 @@
 {
-  "versionCode": 31100,
-  "versionName": "3.11.0",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.11.0/mangjuan-3.11.0.apk",
-  "sha256": "cae0768548e00c456d77c472356f9e22f48cb538b7647172beeeb817f83ac725",
-  "size": 41295912,
-  "changelog": "3.11.0：阅读器 2.0——新增阅读状态机（读取目录/解析章节/加载图页/已就绪/出错，可取消可重试）、图页并发预取 2 页与坏图重试定位；离线下载队列/存储配额/LRU 清理，离线章节断网可读；小说批注/高亮/书签与选中文字工具条；阅读外观升级（5 种字体、行距、字重、对比度、自定义背景色、一键护眼模式）。",
+  "versionCode": 31200,
+  "versionName": "3.12.0",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.12.0/mangjuan-3.12.0.apk",
+  "sha256": "c6965d916c46dd65c7d9cef42cd930c3b78d10414cadf746a87fd3f10ce89163",
+  "size": 41373864,
+  "changelog": "3.12.0：网络与同步 2.0——五种代理模式（直连/系统/HTTP/SOCKS5/自动）且保存前真实请求验证；20+ 代表域名直连与代理双测并记录 DNS/TCP/TLS/HTTP/首字节，四类归因与 JP/US/HK/SG 节点建议；GitHub/GitLab/WebDAV 同步全程加密（256 位密钥 + HMAC，密钥只存设备），同步前自动备份并支持恢复；同步覆盖书架、进度、书签、批注、成就、打卡与设置，冲突逐条手动裁决且不丢数据；局域网二维码配对与直连同步。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.11.0/mangjuan-3.11.0.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.11.0"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.12.0/mangjuan-3.12.0.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.12.0"
 }
