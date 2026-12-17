@@ -1,11 +1,11 @@
 {
-  "versionCode": 40000,
-  "versionName": "4.0.0",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.0.0/mangjuan-4.0.0.apk",
-  "sha256": "8f1a94f2f35ab9b432963ecdba318438838bc1b426843e78f263d076c076123a",
-  "size": 41420080,
-  "changelog": "4.0.0：内容中枢——SQLite 本地数据层（迁移前自动 zip 备份、可回滚）、设置页数据中枢面板（状态/统计/迁移/回滚）、作品身份归一与章节号解析、跨源章节对齐与失败换源链、来源目录扩容至注册 1041（严格审计可搜索 412 / 可读 276 / 轻小说可读 77）。",
+  "versionCode": 40100,
+  "versionName": "4.1.0",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.0/mangjuan-4.1.0.apk",
+  "sha256": "c2e5efd09fca365e36998d13b9e2c3a771864d3c81484941073d9d7f52b4b3f3",
+  "size": 41425661,
+  "changelog": "4.1.0：设计系统与移动端 2.0——全站外观与无障碍（任意自定义主题色、字体、界面字号 100%-130%、圆角风格、高对比、减少动效）；全局护眼模式与暖度；44px 触控区域与手势优化；平板双列布局；Dock 跟随主题色；390×844 截图回归脚本。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.0.0/mangjuan-4.0.0.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.0.0"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.0/mangjuan-4.1.0.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.1.0"
 }
