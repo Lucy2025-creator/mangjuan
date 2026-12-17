@@ -1,11 +1,11 @@
 {
-  "versionCode": 31200,
-  "versionName": "3.12.0",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.12.0/mangjuan-3.12.0.apk",
-  "sha256": "c6965d916c46dd65c7d9cef42cd930c3b78d10414cadf746a87fd3f10ce89163",
-  "size": 41373864,
-  "changelog": "3.12.0：网络与同步 2.0——五种代理模式（直连/系统/HTTP/SOCKS5/自动）且保存前真实请求验证；20+ 代表域名直连与代理双测并记录 DNS/TCP/TLS/HTTP/首字节，四类归因与 JP/US/HK/SG 节点建议；GitHub/GitLab/WebDAV 同步全程加密（256 位密钥 + HMAC，密钥只存设备），同步前自动备份并支持恢复；同步覆盖书架、进度、书签、批注、成就、打卡与设置，冲突逐条手动裁决且不丢数据；局域网二维码配对与直连同步。",
+  "versionCode": 40000,
+  "versionName": "4.0.0",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.0.0/mangjuan-4.0.0.apk",
+  "sha256": "8f1a94f2f35ab9b432963ecdba318438838bc1b426843e78f263d076c076123a",
+  "size": 41420080,
+  "changelog": "4.0.0：内容中枢——SQLite 本地数据层（迁移前自动 zip 备份、可回滚）、设置页数据中枢面板（状态/统计/迁移/回滚）、作品身份归一与章节号解析、跨源章节对齐与失败换源链、来源目录扩容至注册 1041（严格审计可搜索 412 / 可读 276 / 轻小说可读 77）。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v3.12.0/mangjuan-3.12.0.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v3.12.0"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.0.0/mangjuan-4.0.0.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.0.0"
 }
