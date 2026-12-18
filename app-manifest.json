@@ -1,11 +1,11 @@
 {
-  "versionCode": 40200,
-  "versionName": "4.2.0",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.0/mangjuan-4.2.0.apk",
-  "sha256": "6318c6c95778d0b3d971a19f0cf4090ab1efed647a99f8f3143402a9ccd4ef05",
-  "size": 41437837,
-  "changelog": "4.2.0：新增严格四段来源包子漫画（新）（bzmh，纯 Python 解码章节图页）；修复图页过滤误删单数字页（1.webp~9.webp）导致缺页；固定 12 部验收 12/12、来源闸门 1049/420/285/77 通过、全量 38 项单测与 UI 回归通过。",
+  "versionCode": 40210,
+  "versionName": "4.2.1",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.1/mangjuan-4.2.1.apk",
+  "sha256": "0069817cc93fab1e2db3f037410aae5cf168855658cd7ab189b4b7be1e0c145d",
+  "size": 41447217,
+  "changelog": "4.2.1：修复中文小说扩展来源正文提取（嵌套 div 截断、base64 脚本正文解码、短章/公告章节自动换下一章复测、数字章节页不再误当作品页）；严格四段可读来源提升到 300 个（小说 92 个），固定 12 部验收 12/12，全量 44 项单测与 UI 回归通过。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.0/mangjuan-4.2.0.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.0"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.1/mangjuan-4.2.1.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.1"
 }
