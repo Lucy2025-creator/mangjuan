@@ -1,11 +1,11 @@
 {
-  "versionCode": 40220,
-  "versionName": "4.2.2",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.2/mangjuan-4.2.2.apk",
-  "sha256": "e3ae9707e4933c3519a9f6db57f1a888e073ebe6293449efc21f54e9353a3c8d",
-  "size": 41447505,
-  "changelog": "4.2.2：修复「作品路径 + 本地化话号」目录解析（如 /manga/xxx/bolum-1198/、/manga/xxx/ตอนที่-839/），这类站点不再被判成没有章节；is_chapter 同步支持话号尾段，章节页不会被误当作品页重解析；重测全部隔离来源并刷新失败原因；严格可读来源 301 个（小说 92 个），固定 12 部验收 12/12，全量 47 项单测与 UI 回归通过。",
+  "versionCode": 40230,
+  "versionName": "4.2.3",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.3/mangjuan-4.2.3.apk",
+  "sha256": "7530197f18c445b46917e06437c5cea46cc84da70546556b55e775e45780f23d",
+  "size": 41448825,
+  "changelog": "4.2.3：修复小说站目录页只挂「全文阅读」入口导致目录为空；新增 GBK/GB2312 页面自动编码识别（meta charset / Content-Type / GB18030 回退），老中文小说站不再乱码；新增可用来源「笔趣阁365」（严格四段通过）；3yt、沙魔小说等国内小说源恢复严格可读；严格可读来源 304 个（小说 95 个），固定 12 部验收 12/12，全量 50 项单测与 UI 回归通过。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.2/mangjuan-4.2.2.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.2"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.3/mangjuan-4.2.3.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.3"
 }
