@@ -1,11 +1,11 @@
 {
-  "versionCode": 40230,
-  "versionName": "4.2.3",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.3/mangjuan-4.2.3.apk",
-  "sha256": "7530197f18c445b46917e06437c5cea46cc84da70546556b55e775e45780f23d",
-  "size": 41448825,
-  "changelog": "4.2.3：修复小说站目录页只挂「全文阅读」入口导致目录为空；新增 GBK/GB2312 页面自动编码识别（meta charset / Content-Type / GB18030 回退），老中文小说站不再乱码；新增可用来源「笔趣阁365」（严格四段通过）；3yt、沙魔小说等国内小说源恢复严格可读；严格可读来源 304 个（小说 95 个），固定 12 部验收 12/12，全量 50 项单测与 UI 回归通过。",
-  "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.3/mangjuan-4.2.3.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.3"
+  "versionCode": 40240,
+  "versionName": "4.2.4",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.4/mangjuan-4.2.4.apk",
+  "sha256": "e546b870194bef98a39fdbfe7be5be18f2e9465e83ad7f390762354a088f677a",
+  "size": 41751785,
+  "changelog": "4.2.4：全量分组复核 666 个来源并人工剔除封面/缩略图/列表页假阳性；新增可用来源「Lagoon Scans」，恢复 kakupublished、nebulosascan、beyondtheatara、raw1001、euphoriascan、utsukushii-bg 共 6 个严格可读来源；修复来源包 fixture 查询词偏差；严格可读 311 个（小说 96 个），固定 12 部验收 12/12，50 项单测、UI 回归与来源闸门通过。",
+  "published": "2026-12-19",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.2.4/mangjuan-4.2.4.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.2.4"
 }
