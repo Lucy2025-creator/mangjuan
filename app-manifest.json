@@ -1,11 +1,11 @@
 {
-  "versionCode": 40103,
-  "versionName": "4.1.3",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.3/mangjuan-4.1.3.apk",
-  "sha256": "9ae04bf9d4f346092d050b169260265faebb149b56f24ac378e3ac6f8782484b",
-  "size": 41428417,
-  "changelog": "4.1.3：新增 3 个严格四段可用来源 ManhuaPlus、KomaScans、MangaMoka（搜索→目录→章节→首图全部真实通过）；固定 12 部验收作品 PASS 12/12，来源闸门 1047/418/282/77 全部通过，全量 31 项单测 OK。",
+  "versionCode": 40104,
+  "versionName": "4.1.4",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.4/mangjuan-4.1.4.apk",
+  "sha256": "cdb11118142a69db559eecf641656f2f0901563f22dffe12a1c3255c34bca8e4",
+  "size": 41429313,
+  "changelog": "4.1.4：修复 MangaDex API 被 Anubis 验证页拦截（严格四段恢复通过）；新增严格四段来源 AzuraScans；固定 12 部验收作品 PASS 12/12，来源闸门 1048/419/284/77 全部通过，全量 33 项单测 OK；新增 5.0.0 大版本规划文档。",
   "published": "2026-12-18",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.3/mangjuan-4.1.3.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.1.3"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v4.1.4/mangjuan-4.1.4.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v4.1.4"
 }
