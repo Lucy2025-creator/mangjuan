@@ -1,11 +1,11 @@
 {
-  "versionCode": 50004,
-  "versionName": "5.0.0-alpha.4",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.4/mangjuan-5.0.0-alpha.4.apk",
-  "sha256": "9e4cb4c2f7248e51887a4029b908076f38d5eb0367d737d5b1d5001ffc18bf85",
-  "size": 61062552,
-  "changelog": "5.0.0-alpha.4：修复安卓本机 Python 引擎启动（升级官方 Chaquopy 17.2.0 / Python 3.12.15，恢复官方 Gradle 标准构建，首启动异常链落盘与失败页加固）+ 来源解析修复并恢复 15 个中文小说源（readable 379 / novel 133，回到并高于 alpha.2 基线）+ 同步包 HMAC-SHA256 签名/口令校验/冲突策略 + 来源偏好账本回写 + 离线网络模式/删除任务/文字章哈希续传。Android：alpha.3 真机报 Chaquopy 二次包装 IllegalStateException；17.2.0 按官方 #1444 在加载前将抽取 .so 置只读，针对旧版可写 .so 在严格 W^X 兼容层被拒的 H1；新增 EngineError 完整异常链落盘与可复制失败页、进程重启重试不吞首异常，设置页版本显示 versionName；官方 Gradle assembleRelease 产出（非手工组装），arm64-v8a+x86_64 各 11 个 .so，含 libpython3.so，APK v2 签名验证通过，47 个 webroot/data 资产与同步源 SHA-256 一致；API34 与 API36 x86_64 模拟器干净重装首启+二次冷启均 PASS，签名导出/错口令拒绝/网络模式/删除任务/翻译策略/术语表/来源开关往返全部通过。来源：wpsites 归一化 href 属性号前空格，恢复 yetianlian/优四/新笔趣阁/望书阁/饿狼等 15 个严格四段小说源；闸门 pass=true：1084/498/379/133（目标 1000/400/200/60 达标）。同步/离线：带口令导出 manifest 增加 hmac-sha256，导入验签拒绝错口令/篡改，冲突策略 last_write_wins/prefer_local/prefer_remote；来源偏好回写来源账本；离线 network-mode（wifi/cellular/offline/any）、delete-job 彻底清理、文字章 SHA-256 续传校验；server 新增对应 GET/POST 路由。验收：全量单测 231 OK；固定 12 部验收 12/12 PASS；UI 回归 pass；JS 检查通过；来源闸门 pass。限制：真机 HUAWEI SGT-AL10 复测尚未完成（H1 未获真机 logcat 实锤，需装 alpha.4 验证；若仍失败新失败页会显示/可复制首个真实堆栈）；42 个瞬态源与 SPA/登录壳目录未纳入可读；同步口令不托管、冲突为条目级、文字章无分段续传、网络模式为注入态未接 Android 回调、前端未暴露新入口；APK 仍为既有 debug 签名。",
+  "versionCode": 50005,
+  "versionName": "5.0.0-alpha.5",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.5/mangjuan-5.0.0-alpha.5.apk",
+  "sha256": "4ed2e77d54bf77ef9039582ae7d8096f0883371e306199b23c35114b6a56c961",
+  "size": 61065620,
+  "changelog": "5.0.0-alpha.5：Android 系统网络回调联动离线队列（NetworkMonitor）；前端暴露同步口令/冲突策略、离线网络模式与移除任务；账户同步/LAN 同步透传 conflict_policy；修复浏览器下载导出包后校验和误拒（整数值浮点归一，兼容 alpha.4 旧包）；来源复测 42 条瞬态与 29 条失败小说源并修正 3 条假阳性，指标维持 1084/498/379/133。Android：新增 NetworkMonitor 注册 ConnectivityManager 默认网络回调，Wi-Fi/以太网→wifi、蜂窝→cellular、断网→offline、其他→any，自动 POST 本机 /api/offline/network-mode（6 次重试 + onResume 补发）；API34/API36 模拟器飞行模式往返验证 network wifi→offline→wifi。前端：设置页新增同步包口令（不保存）与导入冲突策略（last_write_wins/prefer_local/prefer_remote）、账户同步冲突策略；阅读器离线面板新增网络模式选择（wifi/cellular/offline/any，显示等待计数）和“移除记录”（delete-job）。后端：账户云端拉取/LAN 同步/接收透传并回显 conflict_policy（接收端用 X-Mangjuan-Conflict-Policy，默认 LWW）。同步包修复：浏览器 JSON.parse/stringify 会把 0.0 变成 0，导致下载再导入报“数据包校验和不一致（userdata）”；现对整数值浮点归一后计算校验和，同时兼容 alpha.4 旧清单算法，签名口令包往返通过。来源：复测 42 条瞬态（41 仍超时/403/502、1 漫画占位）与 29 条失败小说源，复核剔除 ireader/ihuaben/baozimh 等假阳性并维持成人源剔除；本轮未接入新域名，novel 133 未达 140 目标，如实保留。验收：全量单测 240 OK；固定 12 部验收 12/12 PASS；来源闸门 pass=true（1084/498/379/133）；标准 UI 回归 pass；新增前端交互回归 20 项 PASS（签名导出→下载→口令导入策略、账户策略请求、离线网络模式与移除任务）；APK v2 签名通过、47 个资源与源逐项 SHA-256 一致、build.json 33 项；API34+API36 双模拟器干净重装首启+二次冷启 PASS 且无崩溃签名。限制：HUAWEI SGT-AL10 真机仍待安装复测（首异常失败页/落盘诊断保留）；来源新目标未达、42 瞬态与 SPA/登录壳站未纳入；同步口令不托管、冲突仅条目级、账户 push 未使用策略、离线单任务顺序、文字章无段落级续传、未接真实 MTU/OCR 全链路；APK 仍为既有 debug 签名。",
   "published": "2026-12-20",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.4/mangjuan-5.0.0-alpha.4.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.4"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.5/mangjuan-5.0.0-alpha.5.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.5"
 }
