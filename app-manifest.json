@@ -1,11 +1,11 @@
 {
-  "versionCode": 50002,
-  "versionName": "5.0.0-alpha.2",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.2/mangjuan-5.0.0-alpha.2.apk",
-  "sha256": "d143b9d6a2a8e3a5d2ccbcc8b1305925d87f76cf9dd29cd0c217c86f9c76327d",
-  "size": 42714533,
-  "changelog": "5.0.0-alpha.2：真实 MTU 管线联调与内容中枢导出导入。真实部署开源 manga-translator-ui（GPL-3.0，独立 sidecar 目录不混入仓库/APK），在 127.0.0.1:8000 运行并接入 Ollama qwen3-vl:4b-instruct；mtu_bridge 增强认证探测（未初始化/缺令牌/无效/有效）与默认配置（非流式、attempts=2、blur/default），清理 [BR]；用真实 MTU 对 13 部原版生肉（日文 6/英文 6/韩文 1）完成搜索→目录→章节→真实 OCR/翻译→阅读器渲染端到端实测 13/13 OK、62 行真实译文、全部保存前后截图，DOM 实测 0 重叠/0 裁切（修复译文框 NaN 宽度、裁切估算与越界槽位截短；07/11 密集页少量行回退到底部编号列表）；Android 不可直接嵌入（venv≈1.99GB+模型 489MB+GPL），APK 作为客户端连接桌面/服务器 MTU sidecar，失败保留原文并可切回本地/其他后端。内容中枢 2.0：SQLite 默认启用、迁移一致性复核与自动回退、一键 rollback、zip/JSON 导出导入（SHA-256 分节+整体清单，坏包/校验失败安全拒绝，条目级合并与冲突裁决），设置页导出/导入已接线。来源平台：新增 10 个严格四段可读漫画源（Vortex Scans、Ghostoon、Hatsu、House of Otakus、KlikManga、LumosKomik、MangaWow、Natsu One、Rocks Manga、Say Manhwa），注册 1084/可搜索 453/可读 371/小说 131，闸门 pass。验收：全量单测 161 项通过；固定 12 部验收 12/12 PASS；UI 回归通过；来源闸门通过。限制：MTU 仅桌面/服务器 sidecar，不含在 APK；真实 CPU 推理串行 E2E 约 60–100 秒/页；OCR 对艺术字/小字有误读；JSON 模式来源偏好不持久化；校验和不抗恶意重建；无跨端同步；APK 使用既有 debug 签名，经 zipalign 与 apksigner v2/v3 校验。",
+  "versionCode": 50003,
+  "versionName": "5.0.0-alpha.3",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.3/mangjuan-5.0.0-alpha.3.apk",
+  "sha256": "efa69b8129250088dd959edd1dce1dafdb3b463295615918848660230dbd25e8",
+  "size": 61895783,
+  "changelog": "5.0.0-alpha.3：来源回退修复与小说源恢复 + 跨端同步/来源偏好持久化 + 离线批量与断点续传 + 翻译质量策略/术语表 + 推荐缓存首屏。来源：全量复测 75 个回退源，wpsites 修复纯数字尾/两段式章节识别、目录作用域书 ID 前缀、nr* 正文容器与两级公开目录发现；16 个中文小说源恢复严格四段（红叶书斋、rulianshi/夜天连看、奇书网簇、顶点中文/qb5、iinbqg、23uswx、auwxw、话本小说等），剔除假阳性 1 个；账本 736 条（通过 368、文字源 120、瞬态保留 45），自动隔离 66；闸门 pass=true：注册 1084/可搜 498/可读 368/小说 122（高于目标 1000/400/200/60；相对 alpha.2 的 453/371/131 为复测去伪与瞬态不可达后的真实值，未虚报）。同步/离线：source-prefs.json 镜像落盘合并迁移，同步包新增 sources 段与坏包拒绝，来源开关/导入/删除同步内容中枢；离线支持 bulk-enqueue、pause/resume、retry-all、队列持久化、逐页续传、LRU 保护与状态聚合，reader 增加队列汇总/暂停恢复/重试/续传跳过显示。翻译/推荐：新增术语表 JSON、规则化质量评分/有限严格重试、auto/device_first/remote_first 策略链与 MTU/端侧译后校验回退；设置页增加策略/阈值/重试/术语表；推荐缓存 SWR 自动刷新与 warm/prime，内存命中 P95 0.0010ms、冷加载 8.152ms。Android：arm64-v8a+x86_64 universal APK，Android14 模拟器真实安装、冷启动首页、设置翻译策略/术语表、来源开关持久化、存储导出/离线/推荐接口通过，无崩溃；仍为手工组装+既有 debug 签名。验收：全量单测 210 OK；固定 12 部验收 12/12 PASS；UI 回归 pass；JS 检查通过。限制：novel 122 较 alpha.2 的 131 少 9（45 个瞬态不可达仅保留 last-known-pass 不入账，部分 JS/SPA 目录未打通）；翻译质量为规则启发式、回退结果仍缓存在配置键下；同步无签名且 LWW、离线单任务顺序、wifi_only 仅标记、文字章无逐页续传；未在真实 arm64 手机安装，模拟器未覆盖真实 MTU/OCR/外网搜索；设置页当前版本标签显示 versionCode 而非 versionName。",
   "published": "2026-12-20",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.2/mangjuan-5.0.0-alpha.2.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.2"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.3/mangjuan-5.0.0-alpha.3.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.3"
 }
