@@ -1,11 +1,11 @@
 {
-  "versionCode": 50008,
-  "versionName": "5.0.0-alpha.8",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.8/mangjuan-5.0.0-alpha.8.apk",
-  "sha256": "6b232479db12b5106edc3ee2e66a90bf4691181d052dad469870bf4d301408ad",
-  "size": 61098308,
-  "changelog": "5.0.0-alpha.8：新增严格四段中文小说镜像源 蚂蚁文学（ws-mingzw-net），registered 1086 / searchable 501 / readable 382 / novel 135；新增安全 SPA/JS 桥 spa_bridge.py（域名白名单、固定只读提取器、超时与凭据隔离），实测 SPA 壳仍取不到正文并如实标注；qwen2.5vl:7b 已真实下载并完成六样本实测，质量分最高但最慢/显存高/多项 box=null，列为上一代备选质量档，默认仍为 qwen3-vl:4b-instruct；同步/导入显式 apply_sources 三开关（默认保留本机来源偏好），账号冲突策略持久化修复，读完断点清理，推荐缓存磁盘上限淘汰与 500 条基准；模拟器 WebView 复跑文字章断点续读（API36/API34），阅读器断点去重与滚动链隔离，新增来源契约/同步/离线/缓存/阅读器 alpha.8 单测；新增发布构建包装脚本 build_release_apk.ps1 与产物校验脚本 verify_release_artifacts.py；全量 448 单测 OK、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20、API34+API36 双模拟器验证 PASS。",
+  "versionCode": 50009,
+  "versionName": "5.0.0-alpha.9",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.9/mangjuan-5.0.0-alpha.9.apk",
+  "sha256": "b4c0a4a1fc6f65256e4a42b70f3bacd6a66e30b9f555c024fcc7fba270c925e8",
+  "size": 61111664,
+  "changelog": "5.0.0-alpha.9：Android 安全 WebView/SPA 桥真正落地（MainActivity/WebBridge 白名单、固定只读提取器、凭据隔离、导航守卫与桥接探针，桌面 spa_bridge/webview_bridge 同源加固）；来源修复 mingzw 章首前缀清洗、数组拼包 base64 正文解码、Legado 自定义 POST（表单/GBK）与乱码正文闸，闸门保持 registered 1086 / searchable 501 / readable 382 / novel 135；后端新增已读完断点清理路由、来源变更自动失效推荐缓存、vram_free_mb 显存门槛接入设置页/服务端与翻译推荐回退；阅读器安全区/字号抑制/44px 触控/图片占位/返回顶部与 Android 兼容加固；发布链内嵌 app-manifest 构建期快照同步（sha256/size 占位 null）、verify 修复 apksigner JDK 注入与内嵌分级校验、签名流程文档化；新增 122 项测试（全量 570 OK）、新增适配器契约 40 项、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20；模拟器验证安全桥拒绝非白名单/未知提取器；两个 SPA 候选在 Android WebView 仍 38s 超时未取到正文，如实记录；未进入 beta.1。",
   "published": "2026-12-21",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.8/mangjuan-5.0.0-alpha.8.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.8"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.9/mangjuan-5.0.0-alpha.9.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.9"
 }
