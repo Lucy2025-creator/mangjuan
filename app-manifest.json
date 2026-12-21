@@ -1,11 +1,11 @@
 {
-  "versionCode": 50007,
-  "versionName": "5.0.0-alpha.7",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.7/mangjuan-5.0.0-alpha.7.apk",
-  "sha256": "36e81dfa06fe404e155002a3f16828d258bf9fa4005f024242ed90eae59a6b1e",
-  "size": 61087336,
-  "changelog": "5.0.0-alpha.7：来源新增 ReadNovelFull 严格四段小说源并强化英文译文站/漫画图页过滤（registered 1085 / searchable 500 / readable 381 / novel 134）；qwen3-vl:8b（6.19GB）已下载并完成 6 样本实测，新增速度/均衡/质量模型档位、设置页推荐偏好与自动回退，默认仍为 qwen3-vl:4b-instruct；跨端同步导入默认保留本机来源偏好并支持显式应用来源，离线新增按作品批量入队与队列优先级，文字章阅读断点支持跨端续读、防抖回写与读完/换章/退出清理；推荐缓存支持精确失效与来源戳；阅读器译文面板折叠/拖高在 API36 模拟器真实 WebView 实测，Android 兼容加固；全量 354 单测 OK、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20；API34+API36 双模拟器安装/首启/二次冷启与「我的」页跳转 PASS。",
+  "versionCode": 50008,
+  "versionName": "5.0.0-alpha.8",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.8/mangjuan-5.0.0-alpha.8.apk",
+  "sha256": "6b232479db12b5106edc3ee2e66a90bf4691181d052dad469870bf4d301408ad",
+  "size": 61098308,
+  "changelog": "5.0.0-alpha.8：新增严格四段中文小说镜像源 蚂蚁文学（ws-mingzw-net），registered 1086 / searchable 501 / readable 382 / novel 135；新增安全 SPA/JS 桥 spa_bridge.py（域名白名单、固定只读提取器、超时与凭据隔离），实测 SPA 壳仍取不到正文并如实标注；qwen2.5vl:7b 已真实下载并完成六样本实测，质量分最高但最慢/显存高/多项 box=null，列为上一代备选质量档，默认仍为 qwen3-vl:4b-instruct；同步/导入显式 apply_sources 三开关（默认保留本机来源偏好），账号冲突策略持久化修复，读完断点清理，推荐缓存磁盘上限淘汰与 500 条基准；模拟器 WebView 复跑文字章断点续读（API36/API34），阅读器断点去重与滚动链隔离，新增来源契约/同步/离线/缓存/阅读器 alpha.8 单测；新增发布构建包装脚本 build_release_apk.ps1 与产物校验脚本 verify_release_artifacts.py；全量 448 单测 OK、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20、API34+API36 双模拟器验证 PASS。",
   "published": "2026-12-21",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.7/mangjuan-5.0.0-alpha.7.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.7"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.8/mangjuan-5.0.0-alpha.8.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.8"
 }
