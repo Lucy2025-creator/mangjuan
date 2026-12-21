@@ -1,11 +1,11 @@
 {
-  "versionCode": 50005,
-  "versionName": "5.0.0-alpha.5",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.5/mangjuan-5.0.0-alpha.5.apk",
-  "sha256": "4ed2e77d54bf77ef9039582ae7d8096f0883371e306199b23c35114b6a56c961",
-  "size": 61065620,
-  "changelog": "5.0.0-alpha.5：Android 系统网络回调联动离线队列（NetworkMonitor）；前端暴露同步口令/冲突策略、离线网络模式与移除任务；账户同步/LAN 同步透传 conflict_policy；修复浏览器下载导出包后校验和误拒（整数值浮点归一，兼容 alpha.4 旧包）；来源复测 42 条瞬态与 29 条失败小说源并修正 3 条假阳性，指标维持 1084/498/379/133。Android：新增 NetworkMonitor 注册 ConnectivityManager 默认网络回调，Wi-Fi/以太网→wifi、蜂窝→cellular、断网→offline、其他→any，自动 POST 本机 /api/offline/network-mode（6 次重试 + onResume 补发）；API34/API36 模拟器飞行模式往返验证 network wifi→offline→wifi。前端：设置页新增同步包口令（不保存）与导入冲突策略（last_write_wins/prefer_local/prefer_remote）、账户同步冲突策略；阅读器离线面板新增网络模式选择（wifi/cellular/offline/any，显示等待计数）和“移除记录”（delete-job）。后端：账户云端拉取/LAN 同步/接收透传并回显 conflict_policy（接收端用 X-Mangjuan-Conflict-Policy，默认 LWW）。同步包修复：浏览器 JSON.parse/stringify 会把 0.0 变成 0，导致下载再导入报“数据包校验和不一致（userdata）”；现对整数值浮点归一后计算校验和，同时兼容 alpha.4 旧清单算法，签名口令包往返通过。来源：复测 42 条瞬态（41 仍超时/403/502、1 漫画占位）与 29 条失败小说源，复核剔除 ireader/ihuaben/baozimh 等假阳性并维持成人源剔除；本轮未接入新域名，novel 133 未达 140 目标，如实保留。验收：全量单测 240 OK；固定 12 部验收 12/12 PASS；来源闸门 pass=true（1084/498/379/133）；标准 UI 回归 pass；新增前端交互回归 20 项 PASS（签名导出→下载→口令导入策略、账户策略请求、离线网络模式与移除任务）；APK v2 签名通过、47 个资源与源逐项 SHA-256 一致、build.json 33 项；API34+API36 双模拟器干净重装首启+二次冷启 PASS 且无崩溃签名。限制：HUAWEI SGT-AL10 真机仍待安装复测（首异常失败页/落盘诊断保留）；来源新目标未达、42 瞬态与 SPA/登录壳站未纳入；同步口令不托管、冲突仅条目级、账户 push 未使用策略、离线单任务顺序、文字章无段落级续传、未接真实 MTU/OCR 全链路；APK 仍为既有 debug 签名。",
-  "published": "2026-12-20",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.5/mangjuan-5.0.0-alpha.5.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.5"
+  "versionCode": 50006,
+  "versionName": "5.0.0-alpha.6",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.6/mangjuan-5.0.0-alpha.6.apk",
+  "sha256": "3be93668b8a7d2b0f780cb90a58a79b74fe4d3f00a0990738828ad14a658f5c9",
+  "size": 61073244,
+  "changelog": "5.0.0-alpha.6：修复 Android WebView 上「我的」页大部分面积触摸/滚动失效（移除 body 非标准 CSS zoom，字号改用变量缩放）；阅读器新增边缘点按翻页、滑动主轴判定、滚动比例续读、前后邻居预取、加载骨架、离线缓存体积徽章、深色译文对比度、译文面板折叠/拖动调高；翻译模型升级：新增推荐模型目录与校验、缺省回退链，默认推荐改为 qwen3-vl:4b-instruct（OCR/对白覆盖更全），保留 qwen3-vl:4b 轻量快速回退；来源恢复 manhuagui 严格四段（1084/499/380/133），强化小说正文清洗与漫画广告/缩略图过滤；全量 278 单测 OK、固定 12 部 12/12、来源闸门 pass、标准 UI 回归 pass、交互回归 20/20；API34+API36 双模拟器安装/首启/二次冷启无崩溃，实测「我的」页中部滑动与坐标点击有效。",
+  "published": "2026-12-21",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.6/mangjuan-5.0.0-alpha.6.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.6"
 }
