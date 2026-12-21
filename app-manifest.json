@@ -1,11 +1,11 @@
 {
-  "versionCode": 50009,
-  "versionName": "5.0.0-alpha.9",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.9/mangjuan-5.0.0-alpha.9.apk",
-  "sha256": "b4c0a4a1fc6f65256e4a42b70f3bacd6a66e30b9f555c024fcc7fba270c925e8",
-  "size": 61111664,
-  "changelog": "5.0.0-alpha.9：Android 安全 WebView/SPA 桥真正落地（MainActivity/WebBridge 白名单、固定只读提取器、凭据隔离、导航守卫与桥接探针，桌面 spa_bridge/webview_bridge 同源加固）；来源修复 mingzw 章首前缀清洗、数组拼包 base64 正文解码、Legado 自定义 POST（表单/GBK）与乱码正文闸，闸门保持 registered 1086 / searchable 501 / readable 382 / novel 135；后端新增已读完断点清理路由、来源变更自动失效推荐缓存、vram_free_mb 显存门槛接入设置页/服务端与翻译推荐回退；阅读器安全区/字号抑制/44px 触控/图片占位/返回顶部与 Android 兼容加固；发布链内嵌 app-manifest 构建期快照同步（sha256/size 占位 null）、verify 修复 apksigner JDK 注入与内嵌分级校验、签名流程文档化；新增 122 项测试（全量 570 OK）、新增适配器契约 40 项、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20；模拟器验证安全桥拒绝非白名单/未知提取器；两个 SPA 候选在 Android WebView 仍 38s 超时未取到正文，如实记录；未进入 beta.1。",
-  "published": "2026-12-21",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.9/mangjuan-5.0.0-alpha.9.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.9"
+  "versionCode": 50010,
+  "versionName": "5.0.0-alpha.10",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.10/mangjuan-5.0.0-alpha.10.apk",
+  "sha256": "aaf08106f17fb073d7598c3309ca5759e58a522ad6271c10cd87648e776bdfdf",
+  "size": 61131360,
+  "changelog": "5.0.0-alpha.10：SPA/JS 安全桥闭环——定位并修复 alpha.9 超时三处根因（轮询未挂窗 Handler 不执行、空结果未按 value 内层判未就绪、detached 视图跨导航复用触发 Chromium dangling raw_ptr）；新增 spa_sources.py 把 spa_bridge/webview_bridge 的 fetch_fixed/eval_fixed 真正接线到 Android WebBridge Java 安全桥并接入来源四段链路；API36 模拟器设备端严格四段真实通过 spa-asura（搜索命中→20 章→12 图→首图 73,644 字节 WebP），桌面 Playwright 降级 1manga 四段通过，非白名单 host/未知提取器/file:// 拒绝均通过；mangafire/manhuamanhwa/1manga 设备端挑战/未就绪如实记录未绕过；来源平台：半开 57 条全量复测 alive 0（unreachable 49、blocked 4、ssl 4），账本刷新并诚实下调可读计数，新增严格四段中文小说源笔下文学 ws-www-bxwx9-org，wpsites 适配；闸门 registered 1089 / searchable 502 / readable 326 / novel 79 / audited 739，pass=true，固定 12 部 12/12；工程化：Gradle wrapper（本地 8.7 分发包）实测构建通过，可复现构建审计脚本与两轮 APK 差异分级（未宣称 bit-for-bit），正式签名脚本 signing_setup.py（生成/环境变量模板/指纹）与 docs/RELEASE_SIGNING.md 迁移方案，未更换 pinned 证书；翻译：核实 nvidia-smi memory.free 已排除驻留显存、不重复扣减，新增 ollama_resident_vram_mb/vram_state 并在 catalog 暴露驻留字段，真实补测韩文样本 1 页（qwen3-vl:4b-instruct，1653.7ms，质量分 100），翻译缓存脏条目容错；阅读器：dvh/底部安全区/嵌套滚动惯性/16px 输入防放大/面板历史栈返回键/MJReaderBack 钩子/纸色 theme-color；新增 142 项测试（全量 712 OK，新增契约 50、SPA 16、来源 9、发布 23、翻译/路线图 34、阅读器 10），UI/交互回归 pass，双模拟器通过；限制：真机未连接，SPA 仅 spa-asura 设备端四段通过，mangafire/manhuamanhwa/1manga 挑战未绕过，MTU 链路不可用，可复现构建未达成 bit-for-bit；未进入 beta.1。",
+  "published": "2026-12-22",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.10/mangjuan-5.0.0-alpha.10.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.10"
 }
