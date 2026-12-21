@@ -1,11 +1,11 @@
 {
-  "versionCode": 50006,
-  "versionName": "5.0.0-alpha.6",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.6/mangjuan-5.0.0-alpha.6.apk",
-  "sha256": "3be93668b8a7d2b0f780cb90a58a79b74fe4d3f00a0990738828ad14a658f5c9",
-  "size": 61073244,
-  "changelog": "5.0.0-alpha.6：修复 Android WebView 上「我的」页大部分面积触摸/滚动失效（移除 body 非标准 CSS zoom，字号改用变量缩放）；阅读器新增边缘点按翻页、滑动主轴判定、滚动比例续读、前后邻居预取、加载骨架、离线缓存体积徽章、深色译文对比度、译文面板折叠/拖动调高；翻译模型升级：新增推荐模型目录与校验、缺省回退链，默认推荐改为 qwen3-vl:4b-instruct（OCR/对白覆盖更全），保留 qwen3-vl:4b 轻量快速回退；来源恢复 manhuagui 严格四段（1084/499/380/133），强化小说正文清洗与漫画广告/缩略图过滤；全量 278 单测 OK、固定 12 部 12/12、来源闸门 pass、标准 UI 回归 pass、交互回归 20/20；API34+API36 双模拟器安装/首启/二次冷启无崩溃，实测「我的」页中部滑动与坐标点击有效。",
+  "versionCode": 50007,
+  "versionName": "5.0.0-alpha.7",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.7/mangjuan-5.0.0-alpha.7.apk",
+  "sha256": "36e81dfa06fe404e155002a3f16828d258bf9fa4005f024242ed90eae59a6b1e",
+  "size": 61087336,
+  "changelog": "5.0.0-alpha.7：来源新增 ReadNovelFull 严格四段小说源并强化英文译文站/漫画图页过滤（registered 1085 / searchable 500 / readable 381 / novel 134）；qwen3-vl:8b（6.19GB）已下载并完成 6 样本实测，新增速度/均衡/质量模型档位、设置页推荐偏好与自动回退，默认仍为 qwen3-vl:4b-instruct；跨端同步导入默认保留本机来源偏好并支持显式应用来源，离线新增按作品批量入队与队列优先级，文字章阅读断点支持跨端续读、防抖回写与读完/换章/退出清理；推荐缓存支持精确失效与来源戳；阅读器译文面板折叠/拖高在 API36 模拟器真实 WebView 实测，Android 兼容加固；全量 354 单测 OK、固定 12 部 12/12、来源闸门 pass、UI 回归 pass、交互回归 20/20；API34+API36 双模拟器安装/首启/二次冷启与「我的」页跳转 PASS。",
   "published": "2026-12-21",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.6/mangjuan-5.0.0-alpha.6.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.6"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.7/mangjuan-5.0.0-alpha.7.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.7"
 }
