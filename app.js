@@ -81,6 +81,7 @@ let networkProxy = '';
 let failedSources = [];
 let failedKeys = [];
 let lastSearchEnd = null;
+let lastOutcome = '';
 let preferredMissing = false;
 let skippedDown = 0;
 
@@ -242,8 +243,12 @@ function makeCard(item) {
   const body = element('div', 'rc-body search-body');
   const badges = element('div', 'search-badges');
   const badgeKind = item.kind === 'classic' ? 'novel' : item.kind;
-  badges.append(element('span', `badge badge-${badgeKind}`, kinds[item.kind]),
-    element('span', 'source-pill', source.name));
+  const sourcePill = element('span', 'source-pill', source.name);
+  const rankReasons = item.rank?.reasons;
+  if (Array.isArray(rankReasons) && rankReasons.length) {
+    sourcePill.title = `排序依据：${rankReasons.join(' · ')}`;
+  }
+  badges.append(element('span', `badge badge-${badgeKind}`, kinds[item.kind]), sourcePill);
   const confidence = source.confidence?.score;
   if (source.proxy && item.verified === false) {
     const proxy = element('span', 'source-proxy-card', '需代理');
@@ -405,12 +410,17 @@ function renderResults() {
     if (!visible.has(key)) card.remove();
   }
   if (!ordered.length) {
+    const netFailed = !pending && lastOutcome === 'network_failed';
     resultGrid.replaceChildren(pending
       ? empty('正在查询各来源…', '结果会随各来源响应逐步出现。')
-      : empty('没有匹配的作品', readerOnly.checked ? '可关闭「只看已验证」查看目录、试读和待验证入口。'
-        : filter === 'all'
-          ? `已在 ${active} 个来源里查过「${currentQuery}」。可换日文原名、英文名，或直接粘贴作品页链接。`
-          : '试试「全部」查看其他类型。'));
+      : netFailed
+        ? empty('来源暂时连不上', failedSources.length
+          ? `${failedSources.slice(0, 6).join('、')} 等来源本轮未返回，可稍后重试，或检查代理/网络。`
+          : '本轮各来源均未返回，可稍后重试，或检查代理/网络。')
+        : empty('没有匹配的作品', readerOnly.checked ? '可关闭「只看已验证」查看目录、试读和待验证入口。'
+          : filter === 'all'
+            ? `已在 ${active} 个来源里查过「${currentQuery}」。可换日文原名、英文名，或直接粘贴作品页链接。`
+            : '试试「全部」查看其他类型。'));
   }
 }
 
@@ -653,6 +663,7 @@ function handleEvent(event) {
     failedSources = [];
     failedKeys = [];
     lastSearchEnd = null;
+    lastOutcome = '';
     networkProxy = event.proxy ? 'auto' : '';
     if (searchProgress) searchProgress.hidden = false;
     if (searchCoverage) searchCoverage.hidden = true;
@@ -701,6 +712,7 @@ function handleEvent(event) {
     const previews = verified.filter(item => item.access === 'preview' || item.scope === 'preview').length;
     const extended = new Set(items.filter(item => item.source.startsWith('ws-')).map(item => item.source)).size;
     lastSearchEnd = { verified: verified.length, elapsed };
+    lastOutcome = event.outcome || lastOutcome;
     updateSearchProgress('done');
     setTimeout(() => { if (searchProgress) searchProgress.hidden = true; }, 1100);
     const queryNote = document.querySelector('#search-query');

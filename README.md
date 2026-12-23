@@ -9,17 +9,16 @@ python server.py --open
 
 [打开漫卷](http://127.0.0.1:8765/) · [我的书架](http://127.0.0.1:8765/reader) · [漫画来源清单](http://127.0.0.1:8765/sources) · [来源接口](http://127.0.0.1:8765/api/sources) · [书目核验](http://127.0.0.1:8765/api/coverage)
 
-## 当前版本：5.0.0-alpha.11（2026-12-23）
+## 当前版本：5.0.0-alpha.12（源码包 2026-12-24）
 
-- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.11.apk`（versionCode 50011，arm64/x86_64，调试证书可覆盖安装）  
-  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.11>  
+- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.12.apk`（versionCode 50012，arm64/x86_64，调试证书可覆盖安装，SHA-256 `d958e15746d5036252bc32f8ab3515f967ceda0736b920651ad2d5f91581860b`，61,157,320 bytes）  
+  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.12>  
   远端更新清单：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 - **完整源码包**：每个 Release 同时上传 `mangjuan-source-<version>.zip`（含源码、LICENSE、README、BUILDING 构建说明与 SOURCE_MANIFEST 校验清单）；仓库源码同步至 GitHub `main`。
-- **SPA/JS 安全桥**：白名单扩至 6 源（新增 `spa-orion`、`spa-magustoon`、轻小说 `spa-novelninja` 文本正文），设备端严格四段通过 asura / orion / magustoon / novelninja；封闭只读提取器新增 `body_text`，图片/链接假阳性过滤增强；`spa-1manga` CF 挑战与 `spa-mangafire` 未就绪如实保留未绕过。
-- **来源平台**：新增严格四段中文漫画源 `ws-mangabz-com`（MangaBZ）与中文小说源 `ws-yuanzun888-com`、`ws-biquguo-com`；修复 manhuaren（Re0）图页抽取链路；闸门 **registered 1093 / searchable 505 / readable 329 / novel 81 / audited 742，pass=true**，固定 12 部 **12/12 PASS**。全量 1128 条来源复检与失败根因统计见 `audit-loop/work-5.0.0-alpha.11/audit/full-audit-report.md`。
-- **Android/阅读器**：`MainActivity.onBackPressed()` 接入 `window.MJReaderBack.handleBack()`（面板打开时返回先关浮层不退章）；新增可复现冒烟脚本 `scripts/android_smoke.ps1`；API34 模拟器复测译文面板折叠/展开/返回键关面板；API36 模拟器 SPA 设备端四段。
-- **翻译/MTU**：本机 MTU 临时链路真实跑通（ja-1/ko-1，HTTP 200）；多模型 × 韩/日/英样本基准；`mtu_bridge.py` 上游 5xx 错误细节透传与回退保持不变。
-- **工程化**：新增 `scripts/package_source.py`（完整源码包）、`scripts/sync_source_to_github.py`（GitHub 源码同步）、`scripts/cleanup_old_apks.py`（发布后旧 APK 清理）；`scripts/signing_setup.py` 新增 `verify/check`；根目录新增 MIT `LICENSE`；构建/签名说明见 `docs/RELEASE_SIGNING.md`。
+- **阅读器/Android/签名**：修复译文面板拖高（显式 height/max-height、把手 32px 命中区与 touch-action:none、pointer capture 容错、touch 回落，空译文列表也可撑高）；`sync_app.ps1` 不再盲拷内嵌清单并做镜像哈希核对；`docs/RELEASE_SIGNING.md` 落档 2026-12-24 决策——alpha/beta 沿用现有 pinned 调试证书（`04b5c519…6eb8ed`），稳定版正式密钥生成/备份/恢复演练与迁移三路径排 stable 前；新增 `docs/DEVICE_COMPATIBILITY.md` 与真机冒烟脚本；API34/API36 双模拟器安装/冷启/更新提示/取消留存回归通过，0 FATAL（本机无真机，真机与厂商项如实未实测）。
+- **来源平台**：新增 iReader 自定义规则适配器 `irule.py`（字典协议统一、Xpath substring/regex/concat/_1/_list、GET/POST+`%@` 替换、正文阈值、站外 host 拒绝）及离线测试；100 条候选先做成人/谨慎/不可达前置筛除，定向四段 0 通过，不虚报新增；闸门 **registered 1093 / searchable 494 / readable 331 / novel 81 / audited 742，pass=true**，固定 12 部 **12/12 PASS**。
+- **5.0 路线图**：搜索结果可解释排序元数据与前端徽章 tooltip；搜索结局分类 `no_results`/`partial`/`network_failed`；翻译错误 `kind` 透传与 `/api/translate/quality` 术语/问题口径；推荐缓存 500 条基准预热 P95 0.0016ms、冷启动 P95 0.0018ms。
+- **测试/验收**：全量 **880 tests OK（skipped=6）**；固定 12 部 12/12；来源闸门 pass；UI 回归/交互回归 pass；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.12/`。
 - **构建**：桌面端 `pip install -r requirements.txt` 后 `python server.py --open`；Android 在 `mobile/pyapp/` 用 Gradle wrapper `gradlew.bat` 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。
 - **源码包结构**：
 

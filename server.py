@@ -2876,6 +2876,8 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
     seen = set()
     attempted = set()
     futures_by_source = {}
+    # 结局统计：用于区分「没搜到」与「来源都连不上」（alpha.12）。
+    stats = {"items": 0, "failed": 0, "skipped": 0}
 
     def submit(row):
         nonlocal submitted
@@ -2900,16 +2902,22 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
         if event.get("skipped"):
             event["status"] = "skipped"
             event["skip_reason"] = event.get("skip_reason") or "language"
+            stats["skipped"] += 1
         elif event.get("error"):
             source_health.record(source, False, event.get("ms") or 0, event.get("error") or "",
                                   stage=event.get("stage") or "search")
             event["status"] = "error"
+            stats["failed"] += 1
         else:
             source_health.record(source, True, event.get("ms") or 0)
             event["status"] = "ok" if event.get("items") else "empty"
         for row in event["items"]:
             row["related"] = bool(group and (row["source"].startswith("pixiv")
                                             or row["score"] < 100))
+        # 可解释排序元数据：只追加 rank（可读/置信度/完整度/语言匹配），不改原字段。
+        if event["items"]:
+            event["items"] = discovery.annotate_rank(event["items"], query, lang=scope)
+        stats["items"] += len(event["items"])
         add_audit_evidence(event["source"], event["items"])
         return {"type": "source", **event}
     # 极少数作品在站内搜索接口不可靠（例如 Weeb Central 的 86 / MyGO），
@@ -2929,6 +2937,7 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
                                     and source not in (METADATA | mghcomics.SOURCES.keys())):
             skipped.append(source)
             seen.add(source)
+            stats["skipped"] += 1
             yield {"type": "source", "source": source, "items": [], "skipped": True,
                    "status": "skipped", "skip_reason": "language", "ms": 0}
 
@@ -3059,8 +3068,12 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
                 schedule(event["items"])
         for future in waiting:
             future.cancel()
+    outcome = discovery.classify_search_outcome(
+        searched=len(active), items_total=stats["items"],
+        failed=stats["failed"], timed_out=len(timed_out),
+        skipped=stats["skipped"], deferred=len(deferred_sources))
     yield {"type": "end", "searched": len(active), "deferred": len(deferred_sources),
-           "timed_out": len(timed_out)}
+           "timed_out": len(timed_out), **outcome}
 
 
 def likely_language(query, lang):
@@ -3532,10 +3545,16 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/api/translate/quality":
             try:
                 import translation_policy  # noqa: PLC0415
+                import translation_quality  # noqa: PLC0415
+                import translation_glossary  # noqa: PLC0415
+                glossary = translation_glossary.load()
                 self.json({"ok": True, "policy": translation_policy.describe(),
                            "threshold": t._quality_threshold(),
                            "retries": t._quality_retries(),
-                           "strategy": t._provider_strategy()})
+                           "strategy": t._provider_strategy(),
+                           "glossary_entries": len(glossary.get("entries") or []),
+                           "issue_codes": list(translation_quality.ISSUE_CODES),
+                           "issue_labels": translation_quality.ISSUE_LABELS})
             except Exception as exc:  # noqa: BLE001
                 self.json({"ok": False, "error": str(exc)}, 200)
         elif url.path == "/api/translate/recommendation":
@@ -4566,13 +4585,15 @@ class Handler(BaseHTTPRequestHandler):
                                  language=language)
             return self.json(result)
         except (ValueError, TypeError, KeyError):
-            return self.json({"error": "翻译请求格式无效"}, 400)
+            return self.json({"error": "翻译请求格式无效", "kind": "invalid_request"}, 400)
         except t.Unavailable as exc:
-            return self.json({"error": str(exc)}, 503)
+            return self.json({"error": str(exc), "kind": "unavailable"}, 503)
         except t.QueueFull as exc:
-            return self.json({"error": str(exc)}, 429)
+            return self.json({"error": str(exc), "kind": "busy"}, 429)
+        except t.InvalidTranslation as exc:
+            return self.json({"error": str(exc), "kind": "invalid"}, 422)
         except (p.SourceError, OSError) as exc:
-            return self.json({"error": str(exc)}, 422)
+            return self.json({"error": str(exc), "kind": "upstream"}, 422)
 
     def chapter(self, args):
         source, target = args.get("source", ""), html.unescape(args.get("url", ""))

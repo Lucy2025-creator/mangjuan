@@ -69,6 +69,7 @@
       item.append(el('span', 'suggest-go', '↗'));
       rows.push(item);
     }
+    if (payload.degraded) rows.push(el('div', 'suggest-degraded', '联网联想暂不可用，仅本地纠错'));
     suggestItems = rows.map(row => row.dataset.value);
     activeIndex = -1;
     suggestList.replaceChildren(...rows);

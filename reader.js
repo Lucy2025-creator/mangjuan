@@ -2565,23 +2565,56 @@ $('close-translation').onclick = () => {
     panel.dataset.panelHeight = '1';
   }
 
+  // 5.0.0-alpha.12：把手命中/捕获加固；PointerEvent 不可用的旧 WebView 回落 touch 事件；
+  // 空列表下面板走显式高度，拖高与拖低都能观测到 offsetHeight 变化。
   let drag = null;
-  grip?.addEventListener('pointerdown', event => {
-    drag = { startY: event.clientY, height: panel.offsetHeight };
-    grip.setPointerCapture(event.pointerId);
-  });
-  grip?.addEventListener('pointermove', event => {
+  function startDrag(clientY, height) {
+    drag = { startY: clientY, height };
+  }
+  function moveDrag(clientY) {
     if (!drag) return;
-    const next = clampPanelHeight(drag.height + (drag.startY - event.clientY), window.innerHeight || 600);
+    const next = clampPanelHeight(drag.height + (drag.startY - clientY), window.innerHeight || 600);
     panel.style.setProperty('--panel-height', Math.round(next) + 'px');
     panel.dataset.panelHeight = '1';
-  });
-  grip?.addEventListener('pointerup', () => {
+  }
+  function endDrag() {
     if (!drag) return;
     drag = null;
     setting('translation-panel-height', String(panel.offsetHeight));
-  });
-  grip?.addEventListener('pointercancel', () => { drag = null; });
+  }
+  if (grip) {
+    if (typeof window.PointerEvent !== 'undefined') {
+      grip.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        startDrag(event.clientY, panel.offsetHeight);
+        try { grip.setPointerCapture(event.pointerId); } catch (_) { /* 旧 WebView 无捕获 */ }
+      });
+      grip.addEventListener('pointermove', event => {
+        if (!drag) return;
+        event.preventDefault();
+        moveDrag(event.clientY);
+      });
+      grip.addEventListener('pointerup', event => {
+        try { grip.releasePointerCapture(event.pointerId); } catch (_) { /* 未捕获 */ }
+        endDrag();
+      });
+      grip.addEventListener('pointercancel', () => { drag = null; });
+    } else {
+      grip.addEventListener('touchstart', event => {
+        event.preventDefault();
+        const t = event.touches[0];
+        startDrag(t.clientY, panel.offsetHeight);
+      }, { passive: false });
+      grip.addEventListener('touchmove', event => {
+        if (!drag) return;
+        event.preventDefault();
+        const t = event.touches[0];
+        moveDrag(t.clientY);
+      }, { passive: false });
+      grip.addEventListener('touchend', endDrag);
+      grip.addEventListener('touchcancel', () => { drag = null; });
+    }
+  }
 })();
 $('pick-region').onclick = () => {
   if (!picking && !activeSheet()?.querySelector('img')?.naturalWidth) {

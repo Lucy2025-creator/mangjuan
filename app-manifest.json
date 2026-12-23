@@ -1,11 +1,11 @@
 {
-  "versionCode": 50011,
-  "versionName": "5.0.0-alpha.11",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.11/mangjuan-5.0.0-alpha.11.apk",
-  "sha256": "0c9b180ea5ab30f8c473409fc1c88cc658ad146bcdcaa85f96ba182d964e32dc",
-  "size": 61144196,
-  "changelog": "5.0.0-alpha.11：SPA/JS 安全桥扩展至 6 源——新增 spa-orion、spa-magustoon、轻小说 spa-novelninja（封闭 body_text 提取器文本正文），API36 设备端严格四段通过 asura/orion/magustoon/novelninja，假阳性过滤增强；新增封闭只读 body_text 提取器（Java WebBridge + spa_bridge/webview_bridge），拒绝策略继续拦截未登记 host/提取器；spa-mangafire 未就绪与 spa-1manga CF Turnstile 如实记录未绕过；来源平台：新增严格四段中文漫画源 ws-mangabz-com（MangaBZ，299 章/11 页/JPEG 224093B）与中文小说源 ws-yuanzun888-com、ws-biquguo-com；修复 manhuaren（Re0）图页抽取（cookie/并行/就绪闸门/循环遮蔽），固定 12 部 12/12；半开 57 条复测 0 存活；漫画候选 64→7 通过、小说候选 420→4 通过（去重入账 2）；闸门 registered 1093 / searchable 505 / readable 329 / novel 81 / audited 742，pass=true；全量 1128 条来源复检：可达 785、不可达 343（超时 89、CF 59、JS 空壳 54、SSL 43、403 36、停放/404 23、5xx 19 等），输出逐源证据与修复优先级清单；Android/阅读器：MainActivity 返回键接入 MJReaderBack.handleBack()（面板打开先关浮层不退章）、260ms 超时兜底；API34 模拟器复测译文面板折叠/展开/返回键；新增 scripts/android_smoke.ps1 自动化冒烟（7 步 pass）；翻译/MTU：MTU 本机临时链路真实跑通 ja-1/ko-1（HTTP 200），定位 OLLAMA_CONTEXT_LENGTH 过大 OOM 并验证 8192 修复；四模型 × 三语样本基准；mtu_bridge 透传上游 5xx 错误详情；工程化：根目录新增 MIT LICENSE；scripts/package_source.py 完整源码包（含 LICENSE/README/BUILDING/SOURCE_MANIFEST）、scripts/sync_source_to_github.py（GitHub 源码同步）、scripts/cleanup_old_apks.py（发布后旧 APK 清理）、signing_setup.py verify/check；README 更新至 alpha.11；测试：新增 8 组测试并全量回归通过；限制：真机未连接（仅模拟器）、正式生产签名切换仍待用户决策、mangafire/1manga/vortex 等挑战/解析限制、可复现构建未宣称 bit-for-bit；未进入 beta.1。",
-  "published": "2026-12-23",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.11/mangjuan-5.0.0-alpha.11.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.11"
+  "versionCode": 50012,
+  "versionName": "5.0.0-alpha.12",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.12/mangjuan-5.0.0-alpha.12.apk",
+  "sha256": "d958e15746d5036252bc32f8ab3515f967ceda0736b920651ad2d5f91581860b",
+  "size": 61157320,
+  "changelog": "5.0.0-alpha.12：阅读器/Android：修复译文面板拖高——CSS 显式 height/max-height + 把手 32px 命中区/touch-action none/指针捕获容错，空译文列表也可被撑高，PointerEvent 缺失回落 touch 事件并落盘高度；MainActivity 返回键与安全桥保持；M10 签名决策落档：alpha/beta 沿用现有 pinned 调试证书，docs/RELEASE_SIGNING.md 新增稳定版正式密钥生成/备份/ACL/口令注入/恢复演练与三路径迁移方案；新增 docs/DEVICE_COMPATIBILITY.md 与真机枚举冒烟脚本（本机无真机，如实留未实测）；sync_app.ps1 不再盲拷内嵌 app-manifest.json（改由构建期 prepare 生成占位摘要快照）并增加同步后镜像哈希核对；来源平台：新增 iReader 自定义规则适配器 irule.py（统一 dict 协议、Xpath substring-after/before/@regex/concat/_1/_list、GET/POST+%@ 替换、正文阈值、站外 host 拒绝）及离线 fixture；100 条候选先做成人/谨慎/不可达前置筛除，18 个 iReader 站与 5 个 alive_clean 定向四段 0 通过（根因：不可达/SSL/停放/登录墙/成人/占位），novel 维持 81，不虚报新增；闸门 registered 1093 / searchable 494 / readable 331 / novel 81 / pass=true；固定 12 部 12/12；5.0 路线图：搜索结果可解释排序元数据（严格可读/置信度/完整度/语言匹配/理由）与前端徽章 tooltip；搜索结局分类 no_results/partial/network_failed 区分无结果与网络失败；翻译错误分类 kind 透传与 /api/translate/quality 术语条目/问题口径；推荐缓存 500 条基准预热 P95 0.0016ms、冷启动 P95 0.0018ms；测试：新增 tests/test_sources_alpha12.py、test_irule_alpha12.py、test_reader_alpha12.py、test_signing_alpha12.py、test_sync_alpha12.py、test_roadmap_alpha12.py 等，全量 880 tests OK（6 skipped）；限制：本机无真机（仅 API34/API36 模拟器），中文小说本轮 0 新增（候选池受不可达/WAF/登录/成人聚合限制），M8 应用内更新下载/安装与回滚、M9 真机/模拟器触摸拖高实证在构建后补测，可复现构建未宣称 bit-for-bit；未进入 beta.1。",
+  "published": "2026-12-24",
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.12/mangjuan-5.0.0-alpha.12.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.12"
 }

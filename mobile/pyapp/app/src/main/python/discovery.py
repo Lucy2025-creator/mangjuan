@@ -185,6 +185,7 @@ def suggest(query):
         return hit[1]
 
     external = []
+    external_errors = 0
     suggest_pool = ThreadPoolExecutor(max_workers=2)
     external_futures = [suggest_pool.submit(_baidu, query), suggest_pool.submit(_so360, query)]
 
@@ -232,9 +233,9 @@ def suggest(query):
             try:
                 external.extend(future.result())
             except Exception:  # noqa: BLE001
-                pass
+                external_errors += 1
     except TimeoutError:
-        pass
+        external_errors += len(external_futures)
     finally:
         suggest_pool.shutdown(wait=False, cancel_futures=True)
     if not corrected and external:
@@ -258,7 +259,9 @@ def suggest(query):
         items.append(value)
         if len(items) >= 10:
             break
-    payload = {"query": query, "items": items, "corrected": corrected if corrected.lower() != query.lower() else ""}
+    payload = {"query": query, "items": items,
+               "corrected": corrected if corrected.lower() != query.lower() else "",
+               "degraded": bool(external_errors)}
     _SUGGEST_CACHE[query] = (time.time(), payload)
     if len(_SUGGEST_CACHE) > 300:
         _SUGGEST_CACHE.clear()
@@ -651,8 +654,8 @@ def _detect_lang(title):
     return None
 
 
-def rank_search_results(items, query="", lang="all"):
-    """为搜索结果附可解释排序元数据，不改动原有返回字段。
+def annotate_rank(items, query="", lang="all"):
+    """为搜索结果附可解释排序元数据（保持原顺序，不排序）。
 
     返回新列表；每条追加 ``rank``：
     - ``readable``：严格四段可读（来自审计结果/可读账本）；
@@ -668,7 +671,7 @@ def rank_search_results(items, query="", lang="all"):
         confidence = dict(_SOURCE_SIGNALS["confidence"])
         readable = set(_SOURCE_SIGNALS["readable"])
 
-    ranked = []
+    annotated = []
     for item in items or []:
         row = dict(item)
         source = str(row.get("provider") or row.get("source") or "")
@@ -710,9 +713,47 @@ def rank_search_results(items, query="", lang="all"):
                        "confidence": conf, "completeness": {"chapters": n, "ratio": ratio},
                        "lang_match": lang_match, "rank_score": round(score, 2),
                        "reasons": reasons}
-        ranked.append(row)
+        annotated.append(row)
+    return annotated
+
+
+def rank_search_results(items, query="", lang="all"):
+    """为搜索结果附排序元数据并按综合分降序（行为与 alpha.1 起保持一致）。"""
+    ranked = annotate_rank(items, query, lang)
     ranked.sort(key=lambda r: r["rank"]["rank_score"], reverse=True)
     return ranked
+
+
+#: 搜索结局分类：无结果 / 部分命中 / 网络整体失败。
+SEARCH_OUTCOMES = ("no_results", "partial", "network_failed")
+
+
+def classify_search_outcome(*, searched, items_total, failed=0, timed_out=0,
+                            skipped=0, deferred=0):
+    """根据各来源结局统计，区分「没搜到」与「来源都连不上」。
+
+    - ``network_failed``：本轮有来源参与，但全部以错误/超时/延后结束，且一条结果都没有；
+    - ``no_results``：至少有来源正常返回，结果为空；
+    - ``partial``：拿到了结果（无论是否有部分失败）。
+
+    返回 ``{"outcome": ..., "counts": {...}}``，计数字段向后兼容、可直接进 NDJSON 事件。
+    """
+    failed = int(failed or 0)
+    timed_out = int(timed_out or 0)
+    skipped = int(skipped or 0)
+    deferred = int(deferred or 0)
+    items_total = int(items_total or 0)
+    searched = int(searched or 0)
+    hard_fail = failed + timed_out + deferred
+    counts = {"searched": searched, "items": items_total, "failed": failed,
+              "timed_out": timed_out, "skipped": skipped, "deferred": deferred}
+    if items_total == 0 and searched > 0 and hard_fail >= max(1, searched - skipped):
+        outcome = "network_failed"
+    elif items_total == 0:
+        outcome = "no_results"
+    else:
+        outcome = "partial"
+    return {"outcome": outcome, "counts": counts}
 
 
 def dedupe_search_results(items, query=""):

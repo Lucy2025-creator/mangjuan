@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-23 19:46:24",
+  "generated": "2026-12-24 00:38:47",
   "query": "auto",
   "total": 742,
   "done": 742,
-  "reverified": 83,
-  "passed": 329,
-  "failed": 413,
+  "reverified": 84,
+  "passed": 331,
+  "failed": 411,
   "duration_ms": 5029125,
   "results": [
     {
@@ -2168,10 +2168,10 @@
       "error": "正文为样式表/占位文本，非小说正文（假阳性剔除）",
       "stages": [
         {
-          "name": "search",
+          "name": "chapter",
           "ok": false,
-          "label": "假阳性剔除",
-          "detail": "正文为样式表/占位文本，非小说正文（假阳性剔除）"
+          "label": "未通过",
+          "detail": "正文字体加密/占位，次章仅 14 汉字；且与已可读 m.hongxiu.com 重复"
         }
       ],
       "work": "https://www.hongxiu.com/book/21577896601316404",
@@ -2180,7 +2180,8 @@
       "text_len": 0,
       "ms": 1360,
       "audited_at": "2026-12-20 15:02:26",
-      "transient": false
+      "transient": false,
+      "note": "第三轮复测：www 站与移动端镜像重复，正文混淆不可靠，不重复入账。"
     },
     {
       "ok": true,
@@ -2508,17 +2509,19 @@
       "source": "ws-inv-mangarama-com-ua",
       "stages": [
         {
-          "name": "search",
+          "name": "chapter",
           "ok": false,
-          "label": "站内无结果",
-          "detail": "0 条"
+          "label": "未通过",
+          "detail": "首图为封面，仅 2 张正文页，其余为阅读器 UI 资源"
         }
       ],
       "error": "站内搜索没有匹配作品",
       "stage": "search",
       "ms": 14766,
       "query": "Attack on Titan",
-      "corrected": ""
+      "corrected": "",
+      "mode": "image",
+      "note": "第三轮复测：可识别正文页不足，目录/抽取不达标。"
     },
     {
       "ok": true,
@@ -3375,21 +3378,9 @@
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "1 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "20 章"
-        },
-        {
-          "name": "chapter",
           "ok": false,
-          "label": "首话打不开",
-          "detail": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=60)"
+          "label": "未通过",
+          "detail": "uncensored 成人向，排除"
         }
       ],
       "error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=60)",
@@ -3398,7 +3389,9 @@
       "chapter": "https://cucumbermanga.com/manga/jinx-uncensor-38d2ed-octou/chapter-105-7-comeback-announcement/",
       "inconclusive": true,
       "ms": 145687,
-      "query": "Jujutsu Kaisen"
+      "query": "Jujutsu Kaisen",
+      "mode": "image",
+      "note": "第三轮复测：作品标题标注 uncensored 成人向。"
     },
     {
       "ok": true,
@@ -3439,44 +3432,88 @@
       "first_pass_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)"
     },
     {
-      "ok": false,
+      "ok": true,
       "source": "ws-inv-juinjutsureader-ovh",
       "stages": [
         {
           "name": "search",
-          "ok": false,
-          "label": "站内无结果",
-          "detail": "0 条"
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
         },
         {
-          "name": "seed",
-          "ok": false,
-          "label": "站点自取补测未通过",
-          "detail": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)"
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "296 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "23 图（20 实图）"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "90000 B image/jpeg"
         }
       ],
       "error": "站内搜索没有匹配作品",
       "stage": "search",
-      "ms": 113703,
-      "query": "Attack on Titan",
-      "corrected": ""
+      "ms": 0,
+      "query": "One Piece",
+      "corrected": "",
+      "mode": "image",
+      "work": "https://www.juinjutsureader.ovh/series/one-piece/",
+      "chapter": "https://www.juinjutsureader.ovh/read/one-piece/it/0/1202/",
+      "pages": 20,
+      "text_len": 0,
+      "reverified": true,
+      "note": "第三轮四段：搜索8条→目录296章→章节23图(20张实图)，次章19图(18实图)；意大利语 One Piece 汉化。"
     },
     {
-      "ok": false,
+      "ok": true,
       "source": "ws-kensscan",
       "stages": [
         {
           "name": "search",
-          "ok": false,
-          "label": "站内无结果",
-          "detail": "0 条"
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "1 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "68 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "3 图（3 实图）"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "90000 B image/webp"
         }
       ],
       "error": "站内搜索没有匹配作品",
       "stage": "search",
-      "ms": 30328,
-      "query": "Attack on Titan",
-      "corrected": ""
+      "ms": 0,
+      "query": "One Piece",
+      "corrected": "",
+      "mode": "image",
+      "work": "https://kensscan.com/manga/kajiya-de-hajimeru-isekai-slow-life/",
+      "chapter": "https://kensscan.com/manga/kajiya-de-hajimeru-isekai-slow-life/chapter-33/",
+      "pages": 3,
+      "text_len": 0,
+      "reverified": true,
+      "note": "第三轮四段：搜索1条→目录68章→章节3图(3实图 webp)，次章3图(3实图)；Cloudflare R2 图床。"
     },
     {
       "ok": true,
@@ -6209,21 +6246,17 @@
         {
           "name": "search",
           "ok": false,
-          "label": "站内无结果",
-          "detail": "0 条"
-        },
-        {
-          "name": "seed",
-          "ok": false,
-          "label": "站点自取补测未通过",
-          "detail": "这个站点的目录页没有可识别的章节链接"
+          "label": "未通过",
+          "detail": "站点含 /genre/hentai|smut|adult 分区，排除"
         }
       ],
       "error": "站内搜索没有匹配作品",
       "stage": "search",
       "ms": 90563,
       "query": "鬼滅の刃",
-      "corrected": ""
+      "corrected": "",
+      "mode": "image",
+      "note": "第三轮复测：成人分区聚合站，按规则不纳入。"
     },
     {
       "ok": false,
@@ -7456,27 +7489,15 @@
     {
       "source": "ws-superhq",
       "query": "One Piece",
-      "mode": "",
+      "mode": "image",
       "ok": false,
       "error": "这个站点的目录页没有可识别的章节链接",
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "8 条"
-        },
-        {
-          "name": "contents",
           "ok": false,
-          "label": "目录打不开",
-          "detail": "这个站点的目录页没有可识别的章节链接"
-        },
-        {
-          "name": "search",
-          "ok": true,
-          "label": "last-known-pass 作品页",
-          "detail": "https://www.superhq.net/2025/jay-marvel-one-piece.html"
+          "label": "未通过",
+          "detail": "成人同人 NPH 漫画，排除"
         }
       ],
       "work": "https://www.superhq.net/2025/jay-marvel-one-piece.html",
@@ -7485,7 +7506,8 @@
       "text_len": 0,
       "ms": 6531,
       "audited_at": "2026-12-20 15:45:17",
-      "transient": false
+      "transient": false,
+      "note": "第三轮复测：One Piece 角色成人同人，按规则不纳入。"
     },
     {
       "ok": true,
@@ -7799,28 +7821,10 @@
       "source": "ws-mangagg",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "8 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "16 章"
-        },
-        {
           "name": "chapter",
-          "ok": true,
-          "label": "首话可读",
-          "detail": "64 页"
-        },
-        {
-          "name": "image",
           "ok": false,
-          "label": "首图打不开",
-          "detail": "HTTP 404"
+          "label": "未通过",
+          "detail": "章节图床 HTTP 404"
         }
       ],
       "error": "HTTP 404",
@@ -7829,7 +7833,9 @@
       "chapter": "https://mangagg.com/comic/i-m-trapped-in-a-game-with-the-male-leads-who-hate-me/chapter-51/",
       "inconclusive": false,
       "ms": 67250,
-      "query": "One Piece"
+      "query": "One Piece",
+      "mode": "image",
+      "note": "第三轮复测：目录可达但首图 404，图页不可读。"
     },
     {
       "ok": false,
@@ -7851,39 +7857,15 @@
     {
       "source": "ws-inu-manga",
       "query": "One Piece",
-      "mode": "",
+      "mode": "image",
       "ok": false,
       "error": "这个站点的目录页没有可识别的章节链接",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "3 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "373 章"
-        },
-        {
           "name": "chapter",
-          "ok": true,
-          "label": "首话可读",
-          "detail": "7 页"
-        },
-        {
-          "name": "image",
           "ok": false,
-          "label": "首图打不开",
-          "detail": "这个站点的目录页没有可识别的章节链接"
-        },
-        {
-          "name": "search",
-          "ok": true,
-          "label": "last-known-pass 作品页",
-          "detail": "https://www.inu-manga.net/manga/one-piece/"
+          "label": "未通过",
+          "detail": "章节混入其他作品推荐图，内容不连贯"
         }
       ],
       "work": "https://www.inu-manga.net/manga/one-piece/",
@@ -7892,7 +7874,8 @@
       "text_len": 0,
       "ms": 6453,
       "audited_at": "2026-12-20 15:45:17",
-      "transient": false
+      "transient": false,
+      "note": "第三轮复测：目录/章节图片跨书混杂，非同一作品连贯章节。"
     },
     {
       "ok": true,
@@ -8208,28 +8191,10 @@
       "source": "ws-manhwatop",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "4 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "1 章"
-        },
-        {
           "name": "chapter",
-          "ok": true,
-          "label": "首话可读",
-          "detail": "1 页"
-        },
-        {
-          "name": "image",
           "ok": false,
-          "label": "首图打不开",
-          "detail": "原站只返回了缩略图，这一话需要浏览器渲染才能读"
+          "label": "未通过",
+          "detail": "图床源站 HTTP 521"
         }
       ],
       "error": "原站只返回了缩略图，这一话需要浏览器渲染才能读",
@@ -8240,7 +8205,9 @@
       "ms": 100781,
       "query": "One Piece",
       "reverified": true,
-      "first_pass_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=60)"
+      "first_pass_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=60)",
+      "mode": "image",
+      "note": "第三轮复测：章节图 CDN 521 源站不可达。"
     },
     {
       "ok": false,
@@ -8449,28 +8416,10 @@
       "source": "ws-niji-translati",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "1 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "24 章"
-        },
-        {
           "name": "chapter",
-          "ok": true,
-          "label": "首话可读",
-          "detail": "5 页"
-        },
-        {
-          "name": "image",
           "ok": false,
-          "label": "首图打不开",
-          "detail": "这一页只有站方广告图，请换源"
+          "label": "未通过",
+          "detail": "图片 URL 拼接错误导致 404"
         }
       ],
       "error": "这一页只有站方广告图，请换源",
@@ -8479,7 +8428,9 @@
       "chapter": "https://niji-translations.com/manga-release/2019/",
       "inconclusive": false,
       "ms": 94985,
-      "query": "One Piece"
+      "query": "One Piece",
+      "mode": "image",
+      "note": "第三轮复测：相对/绝对路径拼接失败，首图 404。"
     },
     {
       "source": "ws-legado-2026-biquge7-top",
@@ -16245,22 +16196,10 @@
       "error": "",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "6 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "112 章"
-        },
-        {
           "name": "chapter",
           "ok": false,
-          "label": "被 403/429 拦截",
-          "detail": "HTTP 403/429 (SourceError)"
+          "label": "未通过",
+          "detail": "成人聚合站（首页露骨高H/NP 书单），排除"
         }
       ],
       "work": "http://www.baoshus.com/book/56934/",
@@ -16271,7 +16210,7 @@
       "audited_at": "2026-12-20 15:02:26",
       "transient": true,
       "last_error": "HTTP 403/429 (SourceError)",
-      "note": "alpha.10 复测 被 403/429 拦截，不计可读；详见 retest-alpha10.json。",
+      "note": "第三轮复测：baoshus 正文清洗后虽可读，但站点为成人同人聚合，按规则不纳入。",
       "retest10": "blocked_403_429",
       "retest10_detail": "HTTP 403/429 (SourceError)"
     },
@@ -17413,21 +17352,9 @@
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "6 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "111 章"
-        },
-        {
-          "name": "chapter",
           "ok": false,
-          "label": "被 403/429 拦截",
-          "detail": "HTTP 403/429 (SourceError)"
+          "label": "未通过",
+          "detail": "SkyCDN openresty 403/502 拦截"
         }
       ],
       "work": "http://m.qqxcw.com/book/37305/",
@@ -17438,7 +17365,7 @@
       "audited_at": "2026-12-20 15:02:26",
       "transient": true,
       "last_error": "HTTP 403/429 (SourceError)",
-      "note": "alpha.10 复测 被 403/429 拦截，不计可读；详见 retest-alpha10.json。",
+      "note": "第三轮复测：qqxcw 表单 POST 端点正确，但整站 WAF 拦截当前出口，章节不可达。",
       "retest10": "blocked_403_429",
       "retest10_detail": "HTTP 403/429 (SourceError)"
     },
@@ -18466,21 +18393,9 @@
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "6 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "34 章"
-        },
-        {
-          "name": "chapter",
           "ok": false,
-          "label": "被 403/429 拦截",
-          "detail": "HTTP 403/429 (SourceError)"
+          "label": "未通过",
+          "detail": "成人题材（沙漠小说），排除"
         }
       ],
       "work": "http://www.shamoxs.com/book/44099.html",
@@ -18491,7 +18406,7 @@
       "audited_at": "2026-12-20 15:02:26",
       "transient": true,
       "last_error": "HTTP 403/429 (SourceError)",
-      "note": "alpha.10 复测 被 403/429 拦截，不计可读；详见 retest-alpha10.json。",
+      "note": "第三轮复测：站点标题/内容含成人向，按规则不纳入。",
       "retest10": "blocked_403_429",
       "retest10_detail": "HTTP 403/429 (SourceError)"
     },
@@ -19105,10 +19020,10 @@
       "error": "成人/擦边题材或占位封面假阳性，本轮不纳入。",
       "stages": [
         {
-          "name": "search",
+          "name": "contents",
           "ok": false,
-          "label": "人工剔除",
-          "detail": "ws-im-53169d7e63"
+          "label": "未通过",
+          "detail": "目录混入站外成人 NPH/高H 推荐书单，排除"
         }
       ],
       "work": "https://m.quanbenwo.com/book/131729.html",
@@ -19117,7 +19032,8 @@
       "text_len": 2166,
       "ms": 3812,
       "audited_at": "2026-12-20 15:45:17",
-      "transient": false
+      "transient": false,
+      "note": "第三轮复测：自身章节干净但目录推荐成人作品，管线会污染首章。"
     },
     {
       "ok": true,
@@ -19807,22 +19723,10 @@
       "source": "ws-wcxsw-com",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "1 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "112 章"
-        },
-        {
           "name": "chapter",
           "ok": false,
-          "label": "站点不可达",
-          "detail": "SourceError: ConnectionError"
+          "label": "未通过",
+          "detail": "目录/章节 ReadTimeout / HTTP 502"
         }
       ],
       "mode": "text",
@@ -19835,7 +19739,7 @@
       "retest10": "unreachable",
       "retest10_detail": "SourceError: ConnectionError",
       "last_error": "SourceError: ConnectionError",
-      "note": "alpha.10 复测 站点不可达，不计可读；详见 retest-alpha10.json。"
+      "note": "第三轮复测：搜索可达但目录与章节阶段反复超时，当前不可四段贯通。"
     },
     {
       "ok": false,
@@ -19843,21 +19747,9 @@
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "1 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "101 章"
-        },
-        {
-          "name": "chapter",
           "ok": false,
-          "label": "站点不可达",
-          "detail": "SourceError: ConnectionError"
+          "label": "未通过",
+          "detail": "搜索间歇返回 0 命中（不稳定）"
         }
       ],
       "mode": "text",
@@ -19870,7 +19762,7 @@
       "retest10": "unreachable",
       "retest10_detail": "SourceError: ConnectionError",
       "last_error": "SourceError: ConnectionError",
-      "note": "alpha.10 复测 站点不可达，不计可读；详见 retest-alpha10.json。"
+      "note": "第三轮复测：复测多次搜索 0 命中，搜索阶段不稳定。"
     },
     {
       "ok": false,
@@ -19947,22 +19839,10 @@
       "source": "ws-bqg70-com",
       "stages": [
         {
-          "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "4 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "108 章"
-        },
-        {
           "name": "chapter",
           "ok": false,
-          "label": "站点不可达",
-          "detail": "SourceError: ReadTimeout"
+          "label": "未通过",
+          "detail": "成人网络（首页露骨《女帝淫堕传》《调教手册》），排除"
         }
       ],
       "mode": "text",
@@ -19975,7 +19855,7 @@
       "retest10": "unreachable",
       "retest10_detail": "SourceError: ReadTimeout",
       "last_error": "SourceError: ReadTimeout",
-      "note": "alpha.10 复测 站点不可达，不计可读；详见 retest-alpha10.json。"
+      "note": "第三轮复测：bqg 系列为擦边/成人镜像网络，排除。"
     },
     {
       "ok": true,
@@ -20189,21 +20069,9 @@
       "stages": [
         {
           "name": "search",
-          "ok": true,
-          "label": "搜到作品",
-          "detail": "1 条"
-        },
-        {
-          "name": "contents",
-          "ok": true,
-          "label": "目录可读",
-          "detail": "63 章"
-        },
-        {
-          "name": "chapter",
           "ok": false,
-          "label": "被 403/429 拦截",
-          "detail": "HTTP 403/429 (SourceError)"
+          "label": "未通过",
+          "detail": "成人聚合（NP/高H/强制书单），排除"
         }
       ],
       "mode": "text",
@@ -20216,7 +20084,7 @@
       "retest10": "blocked_403_429",
       "retest10_detail": "HTTP 403/429 (SourceError)",
       "last_error": "HTTP 403/429 (SourceError)",
-      "note": "alpha.10 复测 被 403/429 拦截，不计可读；详见 retest-alpha10.json。"
+      "note": "第三轮复测：首页大量露骨 NP 高H 作品。"
     },
     {
       "source": "ws-vortexscans",

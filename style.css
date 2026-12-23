@@ -383,6 +383,7 @@ h1>span{color:transparent;background:linear-gradient(100deg,#7ef0c6,#a9b8ff);-we
 .suggest-fix{background:rgba(169,184,255,.07)}
 .suggest-fix-label{font:9px var(--mono);letter-spacing:.12em;color:#93a0ff;text-transform:uppercase}
 .suggest-fix strong{font-weight:600;color:#dfe6ff}
+.suggest-degraded{width:100%;padding:7px 12px;font-size:11px;color:#8fa39c;opacity:.85}
 .alias-chip,.quick-picks button{
   background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.09);color:#a9bcbc;
   transition:all .25s var(--ease);

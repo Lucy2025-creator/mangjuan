@@ -531,13 +531,17 @@ html[data-eye-mode="1"] body { background: #17130f; }
 }
 .translation-grip {
   display: none; align-items: center; justify-content: center;
-  height: 18px; cursor: row-resize; touch-action: none;
+  min-height: 32px; cursor: row-resize; touch-action: none;
+  position: relative; z-index: 4; pointer-events: auto;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .translation-grip span { width: 42px; height: 4px; border-radius: 999px; background: var(--line); }
 .translations[data-collapsed="1"] #translation-lines { display: none; }
 .translations[data-collapsed="1"] .translation-grip { display: none; }
-.translations[data-panel-height] { max-height: var(--panel-height, 46vh); }
-.translations[data-panel-height] #translation-lines { max-height: calc(var(--panel-height, 46vh) - 64px); }
+/* 显式高度：空译文列表（ol:empty 隐藏）时拖高也能把面板撑起来；max-height 只给上限，撑不大空面板。 */
+.translations[data-panel-height] { height: var(--panel-height, 46vh); max-height: var(--panel-height, 46vh); }
+.translations[data-panel-height] #translation-lines { max-height: calc(var(--panel-height, 46vh) - 64px); min-height: 0; }
+#translation-lines { flex: 1 1 auto; min-height: 0; }
 
 @media (max-width: 700px) {
   .translations ol { max-height: 40vh; }
@@ -562,7 +566,7 @@ html[data-eye-mode="1"] body { background: #17130f; }
 
 /* 译文面板：窄屏底部安全区不被系统导航条压住；把手保留足够热区高度 */
 .translations { scroll-padding-bottom: env(safe-area-inset-bottom, 0px); }
-.translation-grip { width: 100%; min-height: 28px; }
+.translation-grip { width: 100%; min-height: 32px; }
 
 /* ===== 5.0.0-alpha.10 真机 / Android WebView 兼容加固 ===== */
 

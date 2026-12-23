@@ -1,1 +1,8 @@
-{"disabled": [], "tiers": {}, "versions": {}, "updated": 1798026468}
+{
+  "disabled": [
+    "jisu"
+  ],
+  "tiers": {},
+  "versions": {},
+  "updated": 1798057575
+}

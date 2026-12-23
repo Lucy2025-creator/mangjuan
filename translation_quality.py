@@ -41,6 +41,19 @@ _PENALTY = {
     "placeholder": 10.0,
 }
 
+#: 质量评分可检测的问题代码（供接口/设置页回显口径，顺序与 _PENALTY 一致）。
+ISSUE_CODES = tuple(_PENALTY.keys())
+
+ISSUE_LABELS = {
+    "empty_zh": "译文为空",
+    "untranslated": "未翻译（译文与原文相同）",
+    "source_residue": "残留源文字",
+    "script_mismatch": "缺少简体汉字",
+    "too_long": "译文过长",
+    "duplicate": "跨行重复",
+    "placeholder": "残留占位符",
+}
+
 
 def _is_source_script(language: str, zh: str) -> Optional[str]:
     """返回译文残留的源文字代码；无残留返回 None。"""
