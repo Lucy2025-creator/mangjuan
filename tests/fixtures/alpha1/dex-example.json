@@ -1,0 +1,24 @@
+{
+  "id": "dex-example",
+  "category": "provider-json-api",
+  "module": "providers",
+  "search": {"func": "mangadex", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "dex_json", "kind": "json"},
+  "payload": {
+    "data": [
+      {
+        "id": "abc123def456",
+        "attributes": {
+          "title": {"en": "One Piece"},
+          "altTitles": [{"ja": "ワンピース"}],
+          "availableTranslatedLanguages": ["en"]
+        },
+        "relationships": [
+          {"type": "cover_art", "attributes": {"fileName": "cover-01"}}
+        ]
+      }
+    ]
+  },
+  "expect": {"min_rows": 1, "home": "https://mangadex.org", "title_contains": "One Piece", "url_contains": "/title/abc123def456"},
+  "notes": "providers 内置 JSON API（MangaDex）：解析 data 数组、标题别名与封面关系。"
+}

@@ -1,0 +1,107 @@
+plugins {
+    id 'com.android.application'
+}
+
+apply plugin: 'com.chaquo.python'
+
+android {
+    namespace 'com.mangjuan.reader'
+    compileSdk 34
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId "com.mangjuan.reader"
+        minSdk 24
+        targetSdk 34
+        versionCode 50011
+        versionName "5.0.0-alpha.11"
+
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+
+    // 签名配置必须先于 buildTypes 注册：buildTypes 内引用 signingConfigs.* 时
+    // 容器里要有对应条目，否则 AGP 报 MissingPropertyException（顺序调整，未改签名/版本）。
+    signingConfigs {
+        debug {
+            storeFile file("../../tools/debug.keystore")
+            storePassword "mangjuan"
+            keyAlias "mangjuan"
+            keyPassword "mangjuan"
+        }
+        release {
+            // 正式签名优先取外部 keystore（环境变量注入，生产口令不进仓库）：
+            //   MANGJUAN_KEYSTORE_PATH / MANGJUAN_STORE_PASSWORD /
+            //   MANGJUAN_KEY_ALIAS / MANGJUAN_KEY_PASSWORD
+            // 未配置时回退既有调试证书，保证 alpha 周期签名连续、可覆盖升级。
+            // 注意：更换发布证书会导致已安装旧版无法覆盖升级，迁移前必须看
+            // docs/RELEASE_SIGNING.md 的前置条件。
+            def ksPath = System.getenv("MANGJUAN_KEYSTORE_PATH")
+            if (ksPath && new File(ksPath).exists()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("MANGJUAN_STORE_PASSWORD")
+                keyAlias System.getenv("MANGJUAN_KEY_ALIAS") ?: "mangjuan"
+                keyPassword System.getenv("MANGJUAN_KEY_PASSWORD")
+            } else {
+                storeFile file("../../tools/debug.keystore")
+                storePassword "mangjuan"
+                keyAlias "mangjuan"
+                keyPassword "mangjuan"
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            // 复用旧包同一张调试证书，安装时可直接覆盖 v1.1，不用先卸载
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            // 兼容层（卓易通/鸿蒙）对 debuggable 包有额外管控，正式包也签同一张证书
+            signingConfig signingConfigs.release
+        }
+    }
+
+    // 容器环境常常无法从 APK 直接 mmap 未压缩的 .so；改为安装时解压，
+    // 代价是安装体积略大，换来 dlopen 更稳。
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version "3.12"
+        buildPython (System.getenv("MANGJUAN_BUILD_PYTHON") ?: "C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe")
+        pip {
+            // 只装纯 Python 的 requests；lxml 没有 Android wheel、源码编译必失败，
+            // 项目自带纯 Python 兼容层（app/src/main/python/lxml、PIL）顶替。
+            // 纯 Python 依赖走本地 wheel 缓存，避免构建时受远端索引波动影响
+            options "--no-index"
+            options "--find-links", file("../../python-wheels").absolutePath
+            install "requests"
+            install "PySocks"
+        }
+    }
+}
+
+dependencies {
+    // 端侧翻译：文字识别（离线）+ 神经机器翻译（离线语言包），全部在手机上跑
+    implementation 'com.google.mlkit:text-recognition-japanese:16.0.1'
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-korean:16.0.1'
+    implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'com.google.android.gms:play-services-tasks:18.2.0'
+    // 自更新：FileProvider 共享下载好的 APK 给系统安装器
+    implementation 'androidx.core:core:1.9.0'
+}

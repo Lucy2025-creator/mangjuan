@@ -1,0 +1,8354 @@
+{
+ "generated": "2026-12-19 00:49:54",
+ "total": 666,
+ "sources": [
+  {
+   "id": "local",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "qq",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "comick",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dongman",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sf",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（180×180，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kaku",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "narou",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：HTTP 503",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "pixivcomic",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "pixivnovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "linovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "jump",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sunday",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "days",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "tonari",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "zenon",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kurage",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "trail",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "action",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "magcomi",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gardo",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "earthstar",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ogyaaa",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "border",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "boost",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：ReadTimeout",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "yawa",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "magapoke",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kado",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gangan",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：该章节页没有可识别的漫画图页或正文",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "jnc",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-tw",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-es",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-fr",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-de",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 98 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-id",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webtoon-th",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "wuxia",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "globalcomix",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 26349,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "naver",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 180 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "tapas",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "nami",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "aozora",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dex",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 9 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "nico",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dm5",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 180 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "jisu",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 46 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "zaimanhua",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kanman",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dongmanla",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：动漫啦的整话图页编号不连续",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dingmanhua",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 7139,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "wmanhua",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "aisamanhua",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@contents：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "manben",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "manwa",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：漫蛙网页图页加载超时，请重试或打开原站",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "wmh1234",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 57 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "hipmh",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@chapter：嬉皮漫画没有加载公开图页，请重试或打开原站",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "baozi",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 4519,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "bzmh",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "manhuagui",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：ConnectTimeout",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dogemanga",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 96 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mangashe",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "terra",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "talos",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 9 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "bh3",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-en",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-ja",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-zh-tw",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-ko",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 73 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-fr",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 73 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-de",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-es",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-pt",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 73 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-ru",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-id",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-th",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "genshin-vi",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 74 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "peppercarrot-cn",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "peppercarrot-ja",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "peppercarrot-en",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gshe",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 1207,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mh160",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 77 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ganma",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 24 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "lackadaisy",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "oots",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "questionablecontent",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "xkcd",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sandraandwoo",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "awkwardzombie",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "qwantz",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gunnerkrigg",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "existentialcomics",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "broccolisoup",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "swordscomic",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ksbd",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kaobei",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "manhuaren",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 180 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sfcomic",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：该来源页面没有可识别的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "standard",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gutenberg",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kadokawa",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gagaga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kodlanove",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dash",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "youngace",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 138,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "shonenace",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 102,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "comicnewtype",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 181,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "drenovels",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "drecomics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 83,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "overlapbunko",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "overlapnovels",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 37 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "overlapnovelsf",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "overlapcomics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 1024,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "estar",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 488,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kirapo",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 390,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kakupublished",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "tobooks",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 755,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "essay",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "iris",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "irisneo",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gcnovels",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "gcnbunko",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 13 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sqexnovel",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 52 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "esnovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "saizensen",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 40 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "shincho-nex",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "aliveplus",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "aliveplus-releases",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sevenseas",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 773,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kodansha-us",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 6307,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "yenpress-novels",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mfbunkoj",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dengeki",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "fantasia",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sneaker",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mfbooks",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "famitsu",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "beans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ruby",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "bslog",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dengeki-novels",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dragon-novels",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kadokawa-ace",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 5191,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kadokawa-ace-extra",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 114,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dengeki-comics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 1302,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dengeki-comics-ex",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 662,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dengeki-comics-next",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 2248,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mf-alive",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 992,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mf-gene",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 571,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mf-flapper",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 736,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "harta",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 782,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "beam-comics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 1125,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "dragon-age",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 1902,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "asuka-dx",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 964,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "asuka",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 844,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "asuka-cldx",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 655,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "sylph",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 509,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "fleur",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 518,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "hu-comics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 181,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "vamp-comics",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 76,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "aokishi",
+   "score": 35,
+   "tier": "low",
+   "verified": false,
+   "checks": 225,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "anilist",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@contents：该来源页面没有可识别的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kitsu",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@contents：该来源页面没有可识别的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "updates",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@contents：HTTP 429",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "openlibrary",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：该来源页面没有可识别的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "internetarchive",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "shikimori",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "bookwalker",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "wattpad",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "lezhin",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "kakao_page",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "bomtoon",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangakakalot",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-1manga",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangaworld",
+   "score": 97,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 14 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangataro",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-weebcentral",
+   "score": 91,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 57 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mkzhan",
+   "score": 93,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mangapill",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "novelfull",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "biquge365",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "wysc",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mangaread",
+   "score": 91,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "toonily",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mangatown",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "mangahere",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "fanfox",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-aquamanga",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 54 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-arabmanhwa",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-furyosociety",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-heavenmanga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komiknextgonli",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangack",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangafox",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangahere",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangahub",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangareader",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangatoday",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwaddict",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 17 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwatop",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站只返回了缩略图，这一话需要浏览器渲染才能读",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-onemanga",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rawkuma",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rdscans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 24 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-read",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-reader",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-roliascan",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-thegirlfromran",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-transfusionsco",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-02",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 73 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-108read",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 13 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-4khd",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-aethonwebcomic",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-akazascans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-anikiga",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-animexnovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-anzmanga25",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-arabtaku",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-areakomik",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（238×350，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-arenascan",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 31 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-arthurscan",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-artlapsa",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-asterscans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-astralscans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-athreascans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-bacakomik",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 23 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-baramangaonlin",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-beyondtheatara",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-bunmanga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-bymichiby",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ciao",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-cocomic",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-comicaurora",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-comichubfree",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-comicsvalley",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-commitstrip",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-cucumbermanga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-dassouscan",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 14 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-dojing",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-dresdencodak",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-es",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-eternalmangas",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-existentialcom",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-fr",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 100 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-gdscans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-grabber",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-grrlpowercomic",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-hanamiheaven",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ilikecomix",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-incase",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：这一页只有站方广告图，请换源",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inu-manga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-it",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ithinkilikeyou",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kaliscan",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kanzenin",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 31 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kazokuden",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kemono",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：原站只返回登录/购买占位页，没有公开的章节目录",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kensscan",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-killsixbillion",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kingofshojo",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kitsunedawn",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikindo",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 23 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikmu",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikpoi",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikstation",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 19 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lapkzone",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-laviniafansub",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lector",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lectorhub",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lectortmo",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lelmanga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lermangaonline",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lilymanga",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 31 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-luminaretransl",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m1",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangablackcat",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangacrazy",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 24 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadraft",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadrama",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangafree",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangagg",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangaisekaitha",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangakatana",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangakawaii",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（250×350，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangalivre",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangamac",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 21 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangamukai",
+   "score": 63,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@contents：HTTP 403",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangamura",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manganel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangaplexe",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangarawjp",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangastep",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangasushi",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 17 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangatime-squa",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangatv",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuahot",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuanext",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 16 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuascans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwaden",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 75 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwagalaxy",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 43 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwanex",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwareads",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 42 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwaz",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 45 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-megabanana",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mehgazone",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-melapelacomics",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-merlinmanga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-metarthunter",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mgread",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mikagogo",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mindafansub",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mirrorkomik",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-monopolymanhua",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-moondaisyscans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mynimeku",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（222×350，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nabicix",
+   "score": 63,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nebulosascan",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nekoproject",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-niji-translati",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这一页只有站方广告图，请换源",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ninjacomics",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nonafansub",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-noromax02",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（210×300，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ocecomic",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-online",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-pianmanga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-piescans",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-pizzariacomics",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-pmatehunter",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-politeandgood",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-r1",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rackusreads",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rakuentranslat",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rawbaka",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rawlazy",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-read-horimiya",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-revistasequadr",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ritharscans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rokaricomics",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 23 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rosyscans",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（281×400，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rubycomics",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ruhmanga",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-sasangeyou",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-scantrad-union",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-scythescans",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-seraphic-devil",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-siyahmelek",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-spanish",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-speed-manga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-spiderscans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-squadxfbs",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-superhq",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-susunova",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-swordmangas",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-swordscomic",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-tanuki-manga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-thedrawplay",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-tioscomic",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-toomtam-manga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-toonhunter",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-toonlook",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-topmanhua",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（180×261，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-trmangaoku",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 20 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-truyentvn",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这一页只有站方广告图，请换源",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-uchuujinmangas",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-undertranslati",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-up-manga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-utsukushii-bg",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 23 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-visormanga",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w14",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w21",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 9 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w85",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w9",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-webtoonoku",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 7 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww13",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 32 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww3",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 57 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww6",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 49 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww7",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 66 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww8",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww9",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-xn-l3c0azab5a2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-xoxocomic",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-xyzcomics",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 24 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-yakshacomics",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 10 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ycscan",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-01",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 16 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-gedecomix",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 47 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikindo-2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lxmanga",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manga-lc",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadistrict",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 18 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangahot",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangatop",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangasusuku",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 8,
+   "evidence": "3.10 严格四段通过 · 54 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwahub",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nettruyen17s",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nhaduong",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-oriyami",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-reader-2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-reader-3",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-webtoonscan",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ww2-2",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 49 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangahub-2",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-manga-io-vn",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-asialotuss-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-bookwalker-jp",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-euphoriascan-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 16 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-flowermangas-net",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-hotcabaretscan-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-izanamiscans-my-id",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-lavascans-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 8,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-lector-pzykosis666hfansub-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-leitor-borutoexplorer-com-br",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangalivre-to",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-reader-decadencescans-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-crotpedia-net",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-elvosque-es",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-fareeqx-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-amangaplanet-com-tr",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-flash-manga-net",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：封面获取失败（SourceError）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-holyscans-com-tr",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-juinjutsureader-ovh",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-lelscanfr-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-latazamediollena-es",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-leer-lectovela-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-maid-my-id",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 18 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-legionscans-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangadusleri-mom",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangamulti-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 17 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangaonline-fun",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangapanda-onl",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangaclub-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-mangarama-com-ua",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-onma-me",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-nelomanga-net",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：HTTP 403",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-raw1001-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-rawkuro-net",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-razure-org",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站只返回了缩略图，这一话需要浏览器渲染才能读",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-tongli-com-tw",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-webnovel-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-ykmh-net",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-yuri-online-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-yurionair-top",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（175×238，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-zazamanga-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：HTTP 403",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-xiaoaitoon-org-tr",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-inv-zonatmo-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-aixiawx-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-aixiaxsw-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-auwxw-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-biquge7-top",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-biquge7-xyz",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-booksky-cc",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-botaodz-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-cn-webmota-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-guoman8-cc",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-hongxiu-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-kenshuwx-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（300×400，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-m-aixiawx-com",
+   "score": 91,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-m-rulianshi-la",
+   "score": 91,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-m-xinbqg-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-m-yetianlian-org",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-m-zhongtianwen-cn",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read time",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-mfirst-yeduxiaoshuoo-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-tadu-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站只返回了缩略图，这一话需要浏览器渲染才能读",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-uidzhx-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-wap-ddsk-la",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-wap-dingdiansk-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-xqishuta-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-xyusk-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-yetianlian-com",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-yetianlian-info",
+   "score": 91,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-yetianlian-la",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-legado-2026-yetianlian-org",
+   "score": 89,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-alpha-novel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-alpha-manga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-comicwalker",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-novgo",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（221×324，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-qb5",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-1qxs",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 5,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kmanga",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-corocoro",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-novelstreams",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-baozimh",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（320×426，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-botaodz-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-yetianlian-info",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-uidzhx-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-xqishuta-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-biquge7-xyz",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-biquge7-top",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m-myxzm-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-xyusk-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-guoman8-cc",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-yetianlian-org",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-yetianlian-la",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://www.yetianlian.la/s.php?ie=utf-8&q=%E6%B5%B7%",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-book-sina-cn",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-kenshuwx-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（300×400，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-booksky-cc",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-diyitxt-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-yetianlian-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-webmota",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-freewebnovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-sevenseas",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-jingzhi5-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-noveless-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-jiqinw-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-auwxw-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m-zhulang-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m-9191net-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站返回的不是图片",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-daizhige-org",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-aixiawx-com",
+   "score": 87,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m-hongxiu-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 7,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-tadu-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：原站只返回了缩略图，这一话需要浏览器渲染才能读",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-m-zhangyue-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（176×176，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-www-gaysay-com",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-b-faloo",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-webnovel",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：该来源已在隔离名单中",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-wuxiaworld-eu",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 7,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-schalescans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 29 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-asurascans",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 24 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangaclub-verified",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 17 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-419ccb884d",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-4f13f3d958",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-456994d990",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-d2dc777fd9",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-3d0e8b20d0",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-b33441022d",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-80b01b11c3",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-3cd5bcfdce",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-7280a568b5",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-bbc70dd77e",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-4b06fed18f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-f4d09d6707",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ReadTimeout @ https://www.mayiwxw.com/modules/article/search.php?searc",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-4d173ae494",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-5b0d50e1e8",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-1755b1cee5",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-392209179e",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-08e9abf9aa",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-06113ed8b4",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-310fc75f4d",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-5c3ea8458f",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-56fb77c9f0",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-c63b88464b",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-67cdddb058",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-ebf5a051a4",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（180×240，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-1fa3cebe9e",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-de4d818175",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e74b24b3b1",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ReadTimeout @ https://m.xiaxs.la/search.php?keyword=%E8%AF%A1%E7%A7%98",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-2c8e23c358",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-eb27f6339c",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-d956d4e5c1",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-8b7f760d10",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-5bcf031853",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-bb417e691f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e32047bf19",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-ac6a8fd883",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-966cc32628",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-7487bcd0f2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-56f884dfe1",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-f0facd71d5",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-806f0cfd8f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-d0852cc36f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e9712ca1f3",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-73b0cb8c7f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-93c8b7e474",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-fce651b34f",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ReadTimeout @ http://www.umiwx.com/modules/article/search.php?searchke",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e5540283fe",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-d41287fa6f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-c3dcb9fe39",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-ccb713fc0f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 48 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-0ec95c2164",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-06bfe5a97f",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-7b6b28b6d3",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-b0472bb510",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：原站只返回了缩略图，这一话需要浏览器渲染才能读",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-55597b2966",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-67b49e6ef0",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectTimeout @ http://www.aixiatxt.com/search.php?s=&searchkey=%E5%8",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-cf8c53c152",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-1d1f5d7e27",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-f1e2880ccb",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-65cf87838f",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-044ebe1150",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的章节页没有可识别的正文图",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-a26d55ad22",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-06e22c5265",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-7028648472",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-c4363732f4",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@chapter：正文内容过短（疑似作品简介）",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-d758331f66",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-7fa84823aa",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-70c8ec411d",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-6916a3aae0",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ReadTimeout @ https://www.22pq.com/modules/article/search.php?searchke",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-72d386115f",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@image：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-32a0530d45",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-9d6b32c40c",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-dfccc3a440",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 6,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-f9fbbb280b",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 4,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（176×176，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e95e9d8151",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 4,
+   "evidence": "3.10 严格四段失败@contents：这个站点的目录页没有可识别的章节链接",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-003c5a2ca2",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://www.xinbqg.org/modules/article/search.php?s=0",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-51253c373d",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ https://www.yeshuyuan.com/modules/article/search.php",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-310d7d5319",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://www.23us.tw/modules/article/search.php?q=%E8%",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-4b283b36da",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 2,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-53169d7e63",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ https://m.quanbenwo.com/modules/article/search.php",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-9ee884aadc",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://m.xiaobanzhu.com/s.php",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-0212a6e888",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://www.qudushu.org/modules/article/search.php?q=",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-a1890b9555",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：书源搜索失败: SourceError ConnectionError @ http://m.111bz.cc/s.php",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-2abe546326",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 2,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-193fb982c6",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-749faead92",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：0 条",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-im-e1da410b38",
+   "score": 58,
+   "tier": "low",
+   "verified": false,
+   "checks": 2,
+   "evidence": "3.10 严格四段失败@search：能搜到作品，但没有可用的阅读入口",
+   "last_audit": {
+    "ok": false,
+    "stage": "search",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-extra-biquge365",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "urasunday",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 52 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "webmangahot",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 6,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-comics-inkr-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（200×160，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-v7-kiryuu-to",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-yaoiscan-me",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangaomega-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-funktoon-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-magustoon-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 18 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-orion-scans-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 32 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-apcomics-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 29 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-divascans-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-sacachispa-site",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 1 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangamachina-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 13 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-olympustaff-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-topmanga-world",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadass-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 52 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-leercapitulo-co",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@chapter：HTTP 404",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadenizi-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lgbtoon-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-wurmz-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 57 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-frieren-online",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 2 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-toongod-cc",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-qimanga-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 14 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwaonline-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-erisscans-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@chapter：这一话的漫画页数量或图片地址不受支持",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-rinkocomics-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manga-honkaiimpact3-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 12 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-toon-hub-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 13 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-qtoon-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 9 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-demonicscans-org",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@chapter：ReadTimeout",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ezmanga-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 32 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhwabuddy-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@chapter：ReadTimeout",
+   "last_audit": {
+    "ok": false,
+    "stage": "chapter",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangakimi-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 6 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-valirscans-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-ariatoon-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 4 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuaplus-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 9 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangakoma01-top",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 16 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komikav-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 42 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-fsicomics-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 28 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-drakecomic-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 3 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-en-thunderscans-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 10 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-w22-thebeginningaftertheendmanga-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 81 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-voratoon-co",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuaplus-org",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-saycomic-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 10 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangadna-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 29 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangafreak-io",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@contents：HTTP 403",
+   "last_audit": {
+    "ok": false,
+    "stage": "contents",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-asianhobbyist-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-kaystls-site",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lightnovelstranslations-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 文字正文",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-nobadnovel-com",
+   "score": 70,
+   "tier": "medium",
+   "verified": false,
+   "checks": 1,
+   "evidence": "3.10 严格四段失败@image：首图分辨率过低（225×300，疑似封面或占位图）",
+   "last_audit": {
+    "ok": false,
+    "stage": "image",
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-flamecomics-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 13 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mgeko-cc",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 84 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-roliascansmanga-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 15 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-manhuaplus-direct",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 8 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-komascans-direct",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 22 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-mangamoka-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 5 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-azurascans-com",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 11 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  },
+  {
+   "id": "ws-lagoonscans-net",
+   "score": 86,
+   "tier": "high",
+   "verified": true,
+   "checks": 1,
+   "evidence": "3.10 严格四段通过 · 22 页",
+   "last_audit": {
+    "ok": true,
+    "at": "2026-12-19 00:49:53"
+   }
+  }
+ ],
+ "method": "3.10 严格四段审计结果覆盖 verified"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mangafamily-example",
+  "category": "comic-html-module",
+  "module": "mangafamily",
+  "search": {"func": "search", "kwargs": {"source": "mangatown", "query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "page", "kind": "html-tree"},
+  "payload": "<html><body><a href=\"/manga/onepiece/\"><h3>One Piece</h3></a></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.mangatown.com", "title_contains": "One Piece", "url_contains": "/manga/onepiece/"},
+  "notes": "MangaFamily 多站适配器（MangaTown/MangaHere/MangaFox）：锚点文本取标题，作品链接按站名校验。"
+}

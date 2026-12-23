@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="mj-version" content="3.9.8">
+  <title>漫卷 · 漫画与轻小说聚合搜索</title>
+  <link rel="stylesheet" href="/style.css?v=20261221b">
+  <link rel="stylesheet" href="/dock.css?v=20261221b">
+  <link rel="stylesheet" href="/appearance.css?v=20261221b">
+  <script src="/appearance.js?v=20261221b"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="漫卷首页"><span class="mark" aria-hidden="true">漫</span><span>漫卷</span></a>
+    <div class="topbar-right"><a class="action-link" href="/merge">跨源聚合</a><a class="action-link" href="/sources">漫画来源</a><a class="action-link" href="/settings#account">账号</a><a class="action-link" href="/settings">设置</a><a class="action-link" href="/reader">书架与收藏 ↗</a></div>
+  </header>
+  <main class="page-shell">
+    <section class="hero">
+      <h1>漫画与<span>轻小说</span></h1>
+      <form id="search-form" class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div class="suggest-wrap">
+          <input id="query" type="search" maxlength="2048" autocomplete="off" placeholder="书名、译名或链接" required aria-label="搜索漫画或轻小说，或打开作品链接" aria-autocomplete="list" aria-controls="suggest-list">
+          <div id="suggest-list" class="suggest-list" role="listbox" hidden></div>
+        </div>
+        <button id="search-button" type="submit">开始搜索 <span aria-hidden="true">↗</span></button>
+      </form>
+      <div id="alias-row" class="alias-row" hidden></div>
+      <div id="recent-row" class="alias-row" hidden></div>
+      <div class="quick-picks"><span>试着搜索</span><button type="button" data-query="废柴风纪委员和迷你裙JK">废柴风纪委员和迷你裙JK</button><button type="button" data-query="一拳超人">一拳超人</button><button type="button" data-query="神之塔">神之塔</button><button type="button" data-query="今天的魔女小姐也在努力活着">今天的魔女小姐也在努力活着</button></div>
+      <div class="profile-strip" id="profile-strip" hidden>
+        <span class="profile-kicker">YOUR TASTE</span>
+        <div id="profile-tags" class="profile-tags"></div>
+        <a class="profile-edit" href="/settings">调整口味 →</a>
+      </div>
+    </section>
+    <section class="app-update" id="app-update" hidden aria-live="polite">
+      <div class="app-update-mark" aria-hidden="true">↑</div>
+      <div class="app-update-copy">
+        <span class="app-update-kicker">NEW VERSION</span>
+        <strong id="app-update-name">发现新版本</strong>
+        <p id="app-update-note"></p>
+        <div class="app-update-track" id="app-update-track" hidden><span id="app-update-bar"></span></div>
+      </div>
+      <div class="app-update-actions">
+        <button type="button" class="app-update-install" id="app-update-install">下载更新</button>
+        <button type="button" class="app-update-later" id="app-update-later">稍后</button>
+      </div>
+      <span class="app-update-percent" id="app-update-percent"></span>
+    </section>
+    <section class="discover-panel" id="discover-panel">
+      <div class="discover-head">
+        <div><span class="section-kicker">DISCOVER</span><h2>按口味找书</h2></div>
+        <a class="season-link" href="/season">本季新番原作 <span>❄</span></a>
+      </div>
+      <div class="discover-tools"><div class="tag-row" id="tag-row" role="tablist" aria-label="推荐标签"></div><select id="tag-all" class="tag-more" aria-label="全部推荐标签"></select><div class="lang-row" id="lang-row" role="tablist" aria-label="推荐语言"></div></div>
+      <div id="recommend-grid" class="recommend-grid" aria-live="polite"></div>
+    </section>
+    <section class="updates-panel" id="updates-panel" hidden>
+      <div class="updates-head">
+        <div><span class="section-kicker">WATCHING</span><h2>追更提醒</h2></div>
+        <button type="button" id="updates-refresh" class="ghost-button">刷新</button>
+      </div>
+      <div id="updates-list" class="updates-list"></div>
+    </section>
+    <a class="resume-card" id="resume-reading" hidden><span>继续阅读</span><strong id="resume-title"></strong><small id="resume-position"></small><span aria-hidden="true">→</span></a>
+    <section class="explorer">
+      <div class="section-heading search-heading"><div class="search-heading-copy"><span class="section-kicker">RESULTS</span><h2 id="results-heading">搜索结果</h2><p id="search-query" class="search-query">输入书名后，结果会出现在这里</p></div><label class="catalog-toggle"><input type="checkbox" id="catalog-toggle"><span class="toggle-track"><span></span></span><span>也搜索作品目录</span></label><label class="catalog-toggle"><input type="checkbox" id="wide-toggle"><span class="toggle-track"><span></span></span><span>扩大搜索（含候选源）</span></label></div>
+      <div class="filters" role="group" aria-label="筛选结果"><button type="button" class="filter active" data-filter="all">全部 <span id="all-count">—</span></button><button type="button" class="filter" data-filter="comic">漫画 <span id="comic-count">—</span></button><button type="button" class="filter" data-filter="novel">小说 <span id="novel-count">—</span></button><label class="catalog-toggle"><input type="checkbox" id="reader-only"><span class="toggle-track"><span></span></span><span>只看已验证</span></label><label class="catalog-toggle turbo-toggle"><input type="checkbox" id="turbo-toggle"><span class="toggle-track"><span></span></span><span>极速</span></label><label class="sort-field">排序<select id="result-sort"><option value="relevance">综合</option><option value="confidence">置信度</option><option value="source">来源</option><option value="title">标题</option></select></label><label class="sort-field">范围<select id="source-scope"><option value="all">全部来源</option><option value="preferred">优先来源</option></select></label><span class="filters-spacer"></span><span class="sort-note" id="status" role="status"></span></div>
+      <div class="search-progress" id="search-progress" hidden>
+        <div class="progress-head">
+          <span class="progress-pulse" aria-hidden="true"></span>
+          <strong id="search-progress-label">准备搜索…</strong>
+          <span class="progress-percent" id="search-progress-percent">0%</span>
+          <span class="progress-count" id="search-progress-count">0 条结果</span>
+        </div>
+        <div class="progress-track"><span id="search-progress-bar"></span><i class="progress-sheen" aria-hidden="true"></i></div>
+        <div class="progress-detail" id="search-progress-detail">等待来源响应</div>
+      </div>
+      <div id="search-coverage" class="search-coverage" hidden></div>
+      <div id="network-tip" class="network-tip" hidden></div>
+      <div class="layout"><section class="results-column"><div id="results" class="results-grid"></div></section><aside class="side-column"><section class="side-card source-card"><div class="side-title"><span class="side-icon">◈</span><h3>接入来源</h3><button type="button" id="toggle-sources" aria-label="切换来源清单">↗</button></div><p><span id="source-total"></span> 个搜索来源 · <span id="reader-total"></span> 个支持内读</p><p class="source-extra" id="source-extra" hidden></p><p id="coverage-count" hidden><a href="/api/coverage" target="_blank" rel="noopener">查看书目核验</a><br><span id="coverage-counts"></span></p><div id="source-list" class="source-list"></div><button class="source-more" id="source-more" type="button">查看全部来源 <span>↓</span></button></section></aside></div>
+    </section>
+  </main>
+  <script src="/app.js?v=20261221b" defer></script>
+  <script src="/discover.js?v=20261221b" defer></script>
+  <script src="/dock.js?v=20261221b" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,666 @@
+{
+  "generated": "2026-12-20 18:21:53",
+  "method": "连续两轮同阶段失败；搜索阶段仅网络/HTTP错误；3.10 起定期重测",
+  "sources": [
+    {
+      "id": "aliveplus",
+      "auto": true,
+      "runs": 3,
+      "stage": "chapter",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 chapter 阶段失败：该章节页没有可识别的漫画图页或正文",
+      "last_error": "该章节页没有可识别的漫画图页或正文",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "aozora",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "beans",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "bomtoon",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "bookwalker",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 chapter 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "bslog",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dengeki",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dengeki-novels",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dragon-novels",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "esnovel",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "famitsu",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "fanfox",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：这一站没有公开这一话的图页",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "fantasia",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "gunnerkrigg",
+      "auto": true,
+      "runs": 2,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：这一话的漫画页数量或图片地址不受支持",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "gutenberg",
+      "auto": true,
+      "runs": 2,
+      "stage": "chapter",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：该来源页面没有可识别的漫画图页或正文",
+      "last_error": "该来源页面没有可识别的漫画图页或正文",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "internetarchive",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 chapter 阶段失败：该来源页面没有可识别的漫画图页或正文",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "iris",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：该来源页面没有可识别的章节目录",
+      "last_error": "该来源页面没有可识别的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "irisneo",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：该来源页面没有可识别的章节目录",
+      "last_error": "该来源页面没有可识别的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "jnc",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kakao_page",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kodlanove",
+      "auto": true,
+      "runs": 3,
+      "stage": "image",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "原站返回的不是图片",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mangahere",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：这一站没有公开这一话的图页",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mangatown",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：这一站没有公开这一话的图页",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mfbooks",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mfbunkoj",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "nami",
+      "auto": true,
+      "runs": 2,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "nico",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "overlapbunko",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "overlapnovelsf",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "原站只返回登录/购买占位页，没有公开的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "pixivcomic",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "qq",
+      "auto": true,
+      "runs": 2,
+      "stage": "image",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "原站返回的不是图片",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ruby",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "shikimori",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：HTTP 404",
+      "last_error": "HTTP 404",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "shincho-nex",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 chapter 阶段失败：来源章节格式变化（TypeError）",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "sneaker",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "wattpad",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_error": "ConnectTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "webtoon-tw",
+      "auto": true,
+      "runs": 2,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 chapter 阶段失败：HTTP 301",
+      "last_error": "原站未公开这一页的章节目录",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-anzmanga25",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-baramangaonlin",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "站点连接超时",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-comicsvalley",
+      "auto": true,
+      "runs": 2,
+      "stage": "image",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "首图分辨率过低（193×278，疑似封面或占位图）",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-dojing",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-es",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-freewebnovel",
+      "auto": true,
+      "runs": 7,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "alpha.3 复测在 search 阶段硬失败：书源搜索失败: SourceError HTTP 403 @ https://freewebnovel.com/search?keyword=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9",
+      "last_error": "书源搜索失败: SourceError HTTP 403 @ https://freewebnovel.com/search?keyword=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-heavenmanga",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "站点连接超时",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-inv-mangalivre-to",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-inv-onma-me",
+      "auto": true,
+      "runs": 2,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 2 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站点连接超时",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-inv-webnovel-com",
+      "auto": true,
+      "runs": 6,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 403",
+      "last_error": "HTTP 403",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-komikmu",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：首图返回内容过小",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-lapkzone",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-mangalivre",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站点反爬拦截（HTTP 403/429，需要代理或浏览器兜底）",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-melapelacomics",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-mikagogo",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-mindafansub",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-revistasequadr",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 contents 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-sasangeyou",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "站内搜索没有匹配作品",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-tanuki-manga",
+      "auto": true,
+      "runs": 3,
+      "stage": "contents",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：原站返回的不是图片",
+      "last_error": "本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-toomtam-manga",
+      "auto": true,
+      "runs": 3,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 image 阶段失败：这个站点的目录页没有可识别的章节链接",
+      "last_error": "站点连接超时",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-webnovel",
+      "auto": true,
+      "runs": 7,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 403",
+      "last_error": "HTTP 403",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-www-guoman8-cc",
+      "auto": true,
+      "runs": 7,
+      "stage": "search",
+      "since": "2026-12-14",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 520",
+      "last_error": "HTTP 520",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "yenpress-novels",
+      "auto": true,
+      "runs": 3,
+      "stage": "chapter",
+      "since": "2026-12-14",
+      "reason": "连续 3 轮在 chapter 阶段失败：这一话的漫画页数量或图片地址不受支持",
+      "last_error": "ReadTimeout",
+      "updated": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "ws-im-749faead92",
+      "auto": true,
+      "runs": 4,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：书源搜索失败: SourceError HTTP 403 @ https://m.wfxs.tw/s.html?submit=%E6%90%9C%E7%B4%A2&type=articlename&s=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9&page=1",
+      "last_error": "书源搜索失败: SourceError HTTP 403 @ https://m.wfxs.tw/s.html?submit=%E6%90%9C%E7%B4%A2&type=articlename&s=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9&page=1",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-legado-2026-guoman8-cc",
+      "auto": true,
+      "runs": 4,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 520",
+      "last_error": "HTTP 520",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-novgo",
+      "auto": true,
+      "runs": 4,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：书源搜索失败: SourceError HTTP 403 @ https://novgo.net/search?keyword=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9",
+      "last_error": "书源搜索失败: SourceError HTTP 403 @ https://novgo.net/search?keyword=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-japscan-foo",
+      "auto": true,
+      "runs": 1,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 403",
+      "last_error": "HTTP 403",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-suicaodex-com",
+      "auto": true,
+      "runs": 1,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：图片 HTTP 400",
+      "last_error": "图片 HTTP 400",
+      "updated": "2026-12-20 13:48:59"
+    },
+    {
+      "id": "ws-trmanga-com",
+      "auto": true,
+      "runs": 1,
+      "stage": "search",
+      "since": "2026-12-20",
+      "reason": "alpha.3 复测在 search 阶段硬失败：HTTP 410",
+      "last_error": "HTTP 410",
+      "updated": "2026-12-20 13:48:59"
+    }
+  ]
+}

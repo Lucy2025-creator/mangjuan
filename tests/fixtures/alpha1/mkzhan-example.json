@@ -1,0 +1,10 @@
+{
+  "id": "mkzhan-example",
+  "category": "comic-html-module",
+  "module": "mkzhan",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "page", "kind": "html-tree"},
+  "payload": "<html><body><div class=\"common-comic-item\" data-cid=\"123\"><p class=\"comic__title\"><a href=\"/123/\">One Piece</a></p></div></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.mkzhan.com", "title_contains": "One Piece", "url_contains": "/123/"},
+  "notes": "漫客栈：common-comic-item 卡片，data-cid 拼作品页。"
+}

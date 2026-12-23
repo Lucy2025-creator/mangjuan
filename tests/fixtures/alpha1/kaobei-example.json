@@ -1,0 +1,10 @@
+{
+  "id": "kaobei-example",
+  "category": "cn-comics",
+  "module": "chinese_comics",
+  "search": {"func": "kaobei_search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "page", "kind": "html-tree"},
+  "payload": "<html><body><div class=\"title\"><a href=\"/manhua/one-piece/\" title=\"One Piece\">One Piece</a></div></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.kaobei.org", "title_contains": "One Piece", "url_contains": "/manhua/one-piece/"},
+  "notes": "中文漫画族（拷贝漫画等）：title 锚点 + 站内作品链接正则。"
+}

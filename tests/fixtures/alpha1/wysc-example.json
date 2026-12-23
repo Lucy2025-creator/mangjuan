@@ -1,0 +1,10 @@
+{
+  "id": "wysc-example",
+  "category": "novel-html-module",
+  "module": "wysc",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "fetch", "kind": "response-html"},
+  "payload": "<html><body><article class=\"search-book\"><h3><a href=\"https://www.51shucheng.net/book/one-piece/\">One Piece</a></h3><div class=\"search-book-author\">作者: Author</div></article></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.51shucheng.net", "title_contains": "One Piece", "url_contains": "/book/one-piece/"},
+  "notes": "无忧书城：search-book 文章，h3 锚点取书名。"
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101819">
+  <title>漫卷 · 我的与设置</title>
+  <link rel="stylesheet" href="/style.css?v=20261221b">
+  <link rel="stylesheet" href="/settings.css?v=20261221b">
+  <link rel="stylesheet" href="/dock.css?v=20261221b">
+  <link rel="stylesheet" href="/appearance.css?v=20261221b">
+  <script src="/appearance.js?v=20261221b"></script>
+</head>
+<body class="settings-page">
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="漫卷首页"><span class="mark" aria-hidden="true">漫</span><span>漫卷</span><span class="divider"></span><span class="brand-subtitle">MY SPACE</span></a>
+    <div class="topbar-right"><a class="action-link" href="/season">新番原作</a><a class="action-link" href="/reader">书架 ↗</a></div>
+  </header>
+
+  <main class="page-shell settings-shell">
+    <section class="settings-hero" id="me">
+      <span class="section-kicker">MY SPACE</span>
+      <h1>我的，<span>阅读与设置。</span></h1>
+      <p>打卡、勋章、海报、书架和全部偏好都在这页。所有数据保存在本机，登录后可多端同步。</p>
+      <div class="settings-pills"><span>每日打卡</span><span>隐藏勋章</span><span>分享海报</span><span>多端同步</span></div>
+    </section>
+
+    <section class="my-hub glass-card" aria-labelledby="my-hub-title">
+      <div class="my-hub-head">
+        <div class="my-hub-copy">
+          <span class="section-kicker">MY READING</span>
+          <h2 id="my-hub-title">我的阅读</h2>
+          <p id="me-summary">正在读取阅读数据…</p>
+        </div>
+        <div class="my-hub-links">
+          <a class="action-link" href="/reader">书架与收藏 ↗</a>
+          <a class="action-link" href="/sources">来源与置信度 ↗</a>
+        </div>
+      </div>
+      <div class="engagement-strip" id="engagement-strip">
+        <div class="engagement-main">
+          <span class="engagement-kicker">DAILY STREAK</span>
+          <strong id="checkin-streak">连续 0 天</strong>
+          <span id="checkin-points">0 积分</span>
+        </div>
+        <div class="engagement-progress">
+          <div class="engagement-meter"><span id="checkin-pages-bar"></span></div>
+          <small id="checkin-pages">今日 0 / 30 页</small>
+          <div class="engagement-meter"><span id="checkin-time-bar"></span></div>
+          <small id="checkin-time">今日 0 / 15 分钟</small>
+        </div>
+        <div class="engagement-actions">
+          <button type="button" class="checkin-button" id="checkin-button">今日打卡</button>
+          <button type="button" class="checkin-button" id="share-checkin">生成打卡海报</button>
+          <button type="button" class="achievement-button" id="achievement-button">勋章墙 <span id="achievement-count">0</span><small>/100</small></button>
+        </div>
+      </div>
+      <div class="reward-shop" id="reward-shop">
+        <div class="reward-head">
+          <div><span class="section-kicker">POINTS SHOP</span><h3>积分奖励铺</h3></div>
+          <span class="reward-balance" id="reward-points">0 积分</span>
+        </div>
+        <div class="reward-list" id="reward-list"></div>
+      </div>
+    </section>
+
+    <div class="settings-quick">
+      <section class="settings-card quick-card glass-card">
+        <div class="settings-head"><h2>外观</h2><span class="settings-state">立即生效</span></div>
+        <label class="settings-field"><span>主题色</span><select id="personal-accent"><option value="mint">薄荷</option><option value="custom">自定义颜色</option><option value="aurora">极光</option><option value="violet">紫雾</option><option value="rose">玫瑰</option><option value="amber">琥珀</option><option value="ocean">海蓝</option><option value="forest">森林</option><option value="lavender">薰衣草</option><option value="sunset">晚霞</option><option value="copper">铜金</option><option value="mono">素白</option><option value="molten" disabled>鎏金（奖励解锁）</option></select></label>
+        <label class="settings-field"><span>自定义主题色</span><input id="personal-custom-accent" type="color" value="#6ef2c4"></label>
+        <label class="settings-field"><span>内置字体</span><select id="personal-font"><option value="sans">无衬线（默认）</option><option value="serif">宋体 / 衬线</option><option value="rounded">圆体</option><option value="kai">楷体</option><option value="mono">等宽</option><option value="hand" disabled>手札（奖励解锁）</option></select></label>
+        <label class="settings-field"><span>界面字号</span><select id="personal-font-scale"><option value="1">100%（默认）</option><option value="1.1">110% 稍大</option><option value="1.2">120% 大</option><option value="1.3">130% 特大</option></select></label>
+        <label class="settings-field"><span>圆角风格</span><select id="personal-radius"><option value="small">精简</option><option value="standard">标准</option><option value="large">圆润</option></select></label>
+        <label class="settings-field"><span>玻璃强度 <output id="personal-glass-value">72</output>%</span><input id="personal-glass" type="range" min="30" max="100" step="2"></label>
+        <label class="settings-field"><span>信息密度</span><select id="personal-density"><option value="comfortable">舒展</option><option value="compact">紧凑</option><option value="roomy">宽松</option></select></label>
+        <label class="settings-check settings-check-inline"><input id="personal-contrast" type="checkbox"> 高对比文字与边框</label>
+        <label class="settings-check settings-check-inline"><input id="personal-reduce-motion" type="checkbox"> 减少动画与滚动动效</label>
+      </section>
+
+      <section class="settings-card quick-card glass-card">
+        <div class="settings-head"><h2>护眼与触控</h2><span class="settings-state">全站生效</span></div>
+        <p class="settings-note">全局护眼会在所有页面叠加暖色滤层；阅读器内仍有独立的护眼暖度控制。</p>
+        <label class="settings-check settings-check-inline"><input id="personal-eye-care" type="checkbox"> 开启全局护眼模式</label>
+        <label class="settings-field"><span>护眼暖度 <output id="personal-eye-warmth-value">45</output>%</span><input id="personal-eye-warmth" type="range" min="0" max="100" step="5"></label>
+        <p class="settings-note">移动端触控区域已统一放大到至少 44px，并移除点击高亮与双击缩放延迟。</p>
+      </section>
+
+      <section class="settings-card quick-card glass-card">
+        <div class="settings-head"><h2>阅读</h2><span class="settings-state">立即生效</span></div>
+        <label class="settings-field"><span>图页适配</span><select id="reader-fit"><option value="page">适合整页</option><option value="width">适合宽度</option><option value="actual">原始尺寸</option></select></label>
+        <label class="settings-field"><span>阅读背景</span><select id="reader-theme"><option value="dark">深色</option><option value="sepia">暖色</option><option value="light">浅色</option><option value="eye">护眼</option></select></label>
+        <label class="settings-field"><span>亮度 <output id="read-brightness">100</output>%</span><input id="reader-brightness" type="range" min="40" max="160" step="5"></label>
+        <label class="settings-field"><span>图页间距 <output id="read-gap">6</output>px</span><input id="reader-gap" type="range" min="0" max="40" step="2"></label>
+        <label class="settings-field"><span>每日阅读目标 <small>（页）</small></span><input id="personal-goal" type="number" min="5" max="240" step="5"></label>
+        <div class="settings-actions"><button type="button" class="quiet" id="checkpoints-clear-finished">清理已读完断点</button><span class="settings-hint" id="checkpoints-clear-hint"></span></div>
+      </section>
+
+      <section class="settings-card quick-card glass-card">
+        <div class="settings-head"><h2>搜索</h2><span class="settings-state">下次搜索</span></div>
+        <label class="settings-field"><span>默认语种范围</span><select id="search-languages"><option value="all">全部来源</option><option value="zh-ja-en">中文 / 日文 / 英文</option><option value="zh">只看中文</option><option value="ja">只看日文</option><option value="en">只看英文</option></select></label>
+        <label class="settings-field settings-check"><span>默认同时搜索候选源 <small>（覆盖更全，慢一些）</small></span><input id="search-wide" type="checkbox" checked></label>
+        <a class="settings-inline-link" href="/sources">管理来源与置信度 →</a>
+        <a class="settings-inline-link" href="#account">账号与多端同步 →</a>
+      </section>
+    </div>
+
+    <details class="settings-group" id="taste">
+      <summary><span><b>口味与推荐</b><small>标签、语种、推荐偏好</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <label class="settings-field"><span>喜欢的标签 <small>（逗号分隔，最多 12 个）</small></span><input id="personal-tags" type="text" autocomplete="off" placeholder="热血, 悬疑, 恋爱"></label>
+        <div class="settings-field"><span>推荐语种 <small>（不选则跨语种混排）</small></span><div class="personal-langs" id="personal-langs">
+          <label><input type="checkbox" value="zh"> 中文</label><label><input type="checkbox" value="hant"> 繁中</label><label><input type="checkbox" value="ja"> 日语</label><label><input type="checkbox" value="ko"> 韩语</label><label><input type="checkbox" value="en"> 英语</label><label><input type="checkbox" value="es"> 西语</label><label><input type="checkbox" value="fr"> 法语</label><label><input type="checkbox" value="de"> 德语</label><label><input type="checkbox" value="it"> 意语</label><label><input type="checkbox" value="pt"> 葡语</label><label><input type="checkbox" value="ru"> 俄语</label><label><input type="checkbox" value="id"> 印尼</label><label><input type="checkbox" value="th"> 泰语</label><label><input type="checkbox" value="vi"> 越南</label>
+        </div></div>
+      </div>
+    </details>
+
+    <details class="settings-group" id="translation">
+      <summary><span><b>翻译</b><small>离线语言包 / Ollama / OpenAI 兼容接口 / Manga Translator UI</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>翻译后端</h2><span class="settings-state" id="translate-state">检测中 …</span></div>
+        <p class="settings-note">把整页漫画交给视觉模型或翻译服务识别对白再译。Ollama 免费、不出内网；OpenAI 兼容接口要填 Key；Manga Translator UI 填外部 Web 服务地址（默认 http://127.0.0.1:8000）与必填会话令牌（首次先在 MTU 页面创建管理员并登录获取 X-Session-Token），检测/OCR/翻译/消字/排版由对方完成；服务不可达时会明确报错，可随时切回其他后端。</p>
+        <label class="settings-field"><span>服务类型</span><select id="translate-provider"><option value="device">本机离线（ML Kit，手机自带）</option><option value="ollama">Ollama（自建，免费）</option><option value="openai">OpenAI 兼容接口（云端，需 Key）</option><option value="mtu">Manga Translator UI（外部 Web 服务 / 局域网）</option></select></label>
+        <div class="settings-field" id="device-row" hidden><span>离线语言包 <small>（首次约 30 MB）</small></span><button type="button" id="download-models" class="quiet">下载 日/英/韩 语言包</button></div>
+        <label class="settings-field"><span>服务地址</span><input id="translate-host" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.1.10:11434" spellcheck="false"></label>
+        <label class="settings-field"><span id="translate-model-label">模型名</span><input id="translate-model" type="text" autocomplete="off" placeholder="qwen3-vl:4b" spellcheck="false"><select id="translate-model-preset" hidden></select></label>
+        <label class="settings-field" id="translate-model-pref-field" hidden><span>模型推荐偏好</span><select id="translate-model-pref"><option value="auto">自动（均衡推荐）</option><option value="quality">质量优先（更大模型，慢但覆盖更全）</option><option value="speed">速度优先（最快出图）</option></select></label>
+        <p class="settings-note" id="translate-model-hint"></p>
+        <p class="settings-note" id="translate-vram-hint" hidden></p>
+        <label class="settings-field" id="translate-key-field" hidden><span id="translate-key-label">API Key <small>（只存在本机 settings.json）</small></span><input id="translate-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"></label>
+        <label class="settings-field"><span>默认原文语种</span><select id="translate-language"><option value="auto">自动判断</option><option value="ja">日语</option><option value="en">英语</option><option value="ko">韩语</option></select></label>
+        <label class="settings-field"><span>后端切换策略</span><select id="translate-strategy"><option value="auto">自动（跟随当前后端，失败时切换备用）</option><option value="device_first">端侧优先（离线 ML Kit → 远程）</option><option value="remote_first">远程优先（Ollama/OpenAI/MTU → 端侧）</option></select></label>
+        <div class="settings-row"><label class="settings-field"><span>译文质量阈值 <small>（0–100，低于阈值重试/回退）</small></span><input id="translate-quality" type="number" min="0" max="100" step="5" value="70"></label><label class="settings-field"><span>低分严格重试次数</span><select id="translate-retries"><option value="0">不重试</option><option value="1">1 次</option><option value="2">2 次</option></select></label></div>
+        <div class="settings-field"><span>术语表 <small>（每行「原文=译文」，可加「|别名1,别名2」；译后统一替换）</small></span><textarea id="translate-glossary" rows="3" placeholder="ルフィ=路飞&#10;麦わらの一味=草帽一伙|草帽海贼团" spellcheck="false"></textarea><div class="settings-actions"><button type="button" class="quiet" id="translate-glossary-save">保存术语表</button><span class="settings-hint" id="translate-glossary-hint"></span></div></div>
+        <div class="settings-actions"><button type="button" class="quiet" id="probe">测试连接</button><span class="settings-hint" id="probe-hint"></span></div>
+      </div>
+    </details>
+
+    <details class="settings-group" id="updates">
+      <summary><span><b>应用更新</b><small>自动检测 / GitHub Release / 发布</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>更新通道</h2><span class="settings-state" id="update-version"></span></div>
+        <p class="settings-note">打开 App 会自动检测新版并在首页提示；下载时显示进度条。GitHub Releases 最省事，也可以填自建清单地址。</p>
+        <label class="settings-field"><span>GitHub 仓库 <small>（owner/repo）</small></span><input id="update-repo" type="text" autocomplete="off" placeholder="yourname/mangjuan" spellcheck="false"></label>
+        <label class="settings-field"><span>更新清单地址 <small>（可选，优先于 GitHub）</small></span><input id="update-url" type="url" inputmode="url" autocomplete="off" placeholder="https://你的域名/manifest.json" spellcheck="false"></label>
+        <label class="settings-field settings-check"><span>启动时自动检查</span><input id="update-auto" type="checkbox" checked></label>
+        <div class="settings-actions"><button type="button" class="quiet" id="check-update">检查更新</button><button type="button" class="quiet" id="ask-notifications">开启更新提醒</button><span class="settings-hint" id="update-hint"></span></div>
+        <details class="settings-publish"><summary>把当前安装包发布到我的仓库</summary><p class="settings-note">GitHub Token 只在本次使用；填入版本标签后会把 APK 传成 Release 资产。</p><label class="settings-field"><span>GitHub Token</span><input id="publish-token" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false"></label><label class="settings-field"><span>版本标签</span><input id="publish-tag" type="text" autocomplete="off" placeholder="v3.9.2" spellcheck="false"></label><div class="settings-actions"><button type="button" class="quiet" id="publish-update">发布到仓库</button><span class="settings-hint" id="publish-hint"></span></div></details>
+      </div>
+    </details>
+
+    <details class="settings-group" id="account">
+      <summary><span><b>账号与多端同步</b><small>GitHub / GitLab / WebDAV</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>同步账号</h2><span class="settings-state" id="account-state">未绑定</span></div>
+        <p class="settings-note">同步阅读进度、收藏、搜索历史和白名单偏好。同步包不含 API Key、代理地址和账号令牌。</p>
+        <div class="account-hero">
+          <div class="account-avatar" id="account-avatar" aria-hidden="true">漫</div>
+          <div class="account-copy"><strong id="account-login">还没有绑定账号</strong><small id="account-detail">登录后可在手机、电脑之间合并进度</small></div>
+          <button type="button" class="quiet" id="account-github">GitHub 登录</button>
+        </div>
+        <div class="account-device" id="account-device" hidden>
+          <span>在 GitHub 打开下面的地址，输入设备码：</span>
+          <a id="account-device-link" href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device ↗</a>
+          <strong id="account-device-code" class="account-code">----</strong>
+          <div class="settings-actions"><button type="button" class="quiet" id="account-device-copy">复制设备码</button><button type="button" class="quiet" id="account-device-cancel">取消</button><span class="settings-hint" id="account-device-hint"></span></div>
+        </div>
+        <div class="account-sync-actions">
+          <button type="button" class="quiet" id="account-push">上传本机</button>
+          <button type="button" class="quiet" id="account-pull">拉取云端</button>
+          <label class="settings-check-inline"><input type="checkbox" id="account-auto"> 自动同步</label>
+          <label class="settings-field"><span>同步冲突策略</span><select id="account-conflict-policy"><option value="last_write_wins">最后写入优先（默认）</option><option value="prefer_local">优先保留本机</option><option value="prefer_remote">优先采用远端</option></select></label>
+          <label class="settings-check-inline"><input type="checkbox" id="account-apply-sources"> 拉取时应用同步包里的来源偏好（默认保留本机）</label>
+          <span class="settings-hint" id="account-sync-hint"></span>
+        </div>
+        <div class="account-meta" id="account-meta"></div>
+        <div class="account-conflicts" id="account-conflicts" hidden></div>
+        <details class="settings-publish pairing-panel" id="pairing-panel"><summary>局域网直连 · 二维码配对 / 加密同步</summary>
+          <p class="settings-note">两台设备在同一局域网时无需云盘：生成二维码或配对码，在另一台设备点「配对」即可；同步包用 256 位密钥加密，密钥只留在设备上，不随同步包上传。</p>
+          <div class="settings-actions"><button type="button" class="quiet" id="pairing-generate">生成配对二维码</button><button type="button" class="quiet" id="account-restore">恢复最近备份</button><span class="settings-hint" id="pairing-hint"></span></div>
+          <div class="pairing-box" id="pairing-box" hidden>
+            <div class="pairing-qr" id="pairing-qr" aria-label="配对二维码"></div>
+            <div class="pairing-copy"><strong id="pairing-code">—</strong><small id="pairing-fingerprint"></small><textarea id="pairing-payload" readonly rows="3" spellcheck="false"></textarea><button type="button" class="quiet" id="pairing-copy">复制配对码</button></div>
+          </div>
+          <label class="settings-field"><span>加入已有设备</span><input id="pair-join" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴配对码或 mjpair:// 载荷"></label>
+          <div class="settings-actions"><button type="button" class="quiet" id="pair-connect">配对 / 接入密钥</button><button type="button" class="quiet" id="lan-push">推送到配对设备</button><button type="button" class="quiet" id="lan-pull">从配对设备拉取</button><span class="settings-hint" id="pair-hint"></span></div>
+          <label class="settings-check-inline"><input type="checkbox" id="lan-apply-sources"> 从配对设备拉取时应用对端来源偏好（默认保留本机）</label>
+          <div class="account-peers" id="account-peers"></div>
+        </details>
+        <div class="settings-login-methods"><span>更多方式</span><b>GitHub 设备码</b><b>GitLab Token</b><b>WebDAV</b><b>本地账号</b></div>
+        <details class="settings-publish account-alt"><summary>使用访问令牌 / GitLab</summary><label class="settings-field"><span>平台</span><select id="account-token-provider"><option value="github">GitHub</option><option value="gitlab">GitLab</option></select></label><label class="settings-field"><span>访问令牌</span><input id="account-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_… / glpat-…"></label><div class="settings-actions"><button type="button" class="quiet" id="account-token-login">绑定令牌</button><span class="settings-hint" id="account-token-hint"></span></div></details>
+        <details class="settings-publish account-alt"><summary>WebDAV 同步</summary><p class="settings-note">文件会写到 <code>mangjuan-sync.json</code>；坚果云需要在第三方应用里生成应用密码。</p><label class="settings-field"><span>WebDAV 地址</span><input id="account-webdav-url" type="url" inputmode="url" autocomplete="off" placeholder="https://dav.jianguoyun.com/dav/"></label><label class="settings-field"><span>用户名</span><input id="account-webdav-user" type="text" autocomplete="username" spellcheck="false"></label><label class="settings-field"><span>密码 / 应用密码</span><input id="account-webdav-pass" type="password" autocomplete="new-password"></label><div class="settings-actions"><button type="button" class="quiet" id="account-webdav-save">绑定 WebDAV</button><span class="settings-hint" id="account-webdav-hint"></span></div></details>
+      </div>
+    </details>
+
+    <details class="settings-group" id="network">
+      <summary><span><b>网络出口</b><small>代理 / V2Ray / 站点体检</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>代理与加速</h2><span class="settings-state" id="network-state">检测中 …</span></div>
+        <p class="settings-note">五种模式：直连 / 系统代理 / HTTP / SOCKS5 / 自动。自动发现只给建议，每个候选都会发真实请求验证；HTTP 与 SOCKS5 模式保存前也必须真实连通。</p>
+        <label class="settings-field"><span>代理模式</span><select id="network-mode"><option value="auto">自动（先测本机端口，再系统代理）</option><option value="direct">直连（不使用代理）</option><option value="system">系统代理 / 环境变量</option><option value="http">HTTP 代理</option><option value="socks5">SOCKS5 代理</option></select></label>
+        <label class="settings-field"><span>代理地址</span><input id="network-proxy" type="url" inputmode="url" autocomplete="off" placeholder="http://127.0.0.1:7897" spellcheck="false"></label>
+        <label class="settings-field settings-check"><span>自动识别本机代理</span><input id="network-auto" type="checkbox" checked></label>
+        <div class="settings-actions"><button type="button" class="quiet" id="network-probe">测出口</button><button type="button" class="quiet" id="network-suggest">自动发现建议</button><button type="button" class="quiet" id="v2ray-diagnose">节点体检</button><button type="button" class="quiet" id="network-scan">站点体检</button><span class="settings-hint" id="network-hint"></span></div>
+        <div class="network-suggests" id="network-suggests" hidden></div>
+        <div class="v2ray-box" id="v2ray-box">
+          <div class="v2ray-head">
+            <span class="v2ray-orb" id="v2ray-orb" aria-hidden="true"></span>
+            <div class="v2ray-copy"><strong id="v2ray-state">V2Ray：未检测</strong><small id="v2ray-detail">扫描本地 HTTP / SOCKS 端口，并实测节点出口 IP、国家与延迟</small></div>
+            <button type="button" class="quiet" id="v2ray-detect">扫描并接入</button>
+          </div>
+          <div class="v2ray-presets"><span>常用端口</span><button type="button" data-v2ray-port="10809">10809 HTTP</button><button type="button" data-v2ray-port="10808">10808 SOCKS</button><button type="button" data-v2ray-port="7897">7897 Clash</button></div>
+          <div class="v2ray-report" id="v2ray-report" hidden></div>
+        </div>
+        <ul class="network-list" id="network-list" hidden></ul>
+      </div>
+    </details>
+
+    <details class="settings-group" id="storage">
+      <summary><span><b>内容中枢数据库</b><small>SQLite 迁移 · 书架图谱 · 备份回滚</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>本地数据中枢</h2><span class="settings-state" id="storage-state">读取中 …</span></div>
+        <p class="settings-note">首次使用自动备份并切换到 SQLite 内容中枢（失败自动回退，原始 JSON 保留）；随时可回滚，也可导出带 SHA-256 校验的数据包或从数据包导入/合并（不包含本机账号密钥）。</p>
+        <div class="storage-meta" id="storage-meta">读取中 …</div>
+        <label class="settings-field"><span>同步包口令（可选，不保存）</span><input id="storage-passphrase" type="password" autocomplete="new-password" spellcheck="false" placeholder="留空则导出无签名包；填写后导出 HMAC-SHA256 签名包"></label>
+        <label class="settings-field"><span>导入冲突处理</span><select id="storage-conflict-policy"><option value="last_write_wins">最后写入优先（默认）</option><option value="prefer_local">优先保留本机</option><option value="prefer_remote">优先采用数据包</option></select></label>
+        <label class="settings-check-inline"><input type="checkbox" id="storage-apply-sources"> 导入时应用数据包里的来源偏好（默认保留本机）</label>
+        <div class="settings-actions"><button type="button" class="quiet" id="storage-migrate">迁移到 SQLite</button><button type="button" class="quiet" id="storage-rollback">回滚到迁移前</button><button type="button" class="quiet" id="storage-export">导出数据包</button><button type="button" class="quiet" id="storage-import">导入数据包</button><input type="file" id="storage-import-file" accept=".json,application/json" hidden><button type="button" class="quiet" id="storage-refresh">刷新状态</button><span class="settings-hint" id="storage-hint"></span></div>
+        <div class="storage-counts" id="storage-counts"></div>
+      </div>
+    </details>
+
+    <details class="settings-group" id="diagnostics">
+      <summary><span><b>运行环境诊断</b><small>兼容层 / ABI / WebView</small></span><i aria-hidden="true"></i></summary>
+      <div class="settings-group-body">
+        <div class="settings-head"><h2>诊断</h2><span class="settings-state" id="diag-state">兼容层排查</span></div>
+        <p class="settings-note">如果在鸿蒙「卓易通」等兼容层闪退，先看设备 ABI、页大小和 WebView。</p>
+        <div class="settings-actions"><button type="button" class="quiet" id="diag-refresh">刷新诊断</button><span class="settings-hint" id="diag-hint"></span></div>
+        <pre class="settings-diag" id="diag-output">点击「刷新诊断」查看…</pre>
+      </div>
+    </details>
+
+    <div class="settings-footer" id="settings-footer" data-dirty="0">
+      <div class="settings-save-state">
+        <span class="save-indicator" aria-hidden="true"></span>
+        <div><strong id="save-state">设置已同步</strong><small>外观、阅读、搜索与更新偏好会一起保存</small></div>
+      </div>
+      <div class="settings-save-actions">
+        <button type="button" class="settings-reset" id="reset-settings">恢复默认</button>
+        <button type="button" id="save" class="settings-save"><span class="save-check" aria-hidden="true">✓</span><span id="save-label">保存更改</span></button>
+      </div>
+      <span class="settings-hint" id="save-hint"></span>
+    </div>
+  </main>
+  <script src="/achievements.js?v=20261221b" defer></script>
+  <script src="/engagement.js?v=20261221b" defer></script>
+  <script src="/share.js?v=20261221b" defer></script>
+  <script src="/settings.js?v=20261221b" defer></script>
+  <script src="/dock.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

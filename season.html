@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101819">
+<meta name="mj-version" content="3.9.8">
+<title>本季新番原作 · 漫卷</title>
+<link rel="stylesheet" href="/style.css?v=20261221b">
+<link rel="stylesheet" href="/season.css?v=20261221b">
+  <link rel="stylesheet" href="/dock.css?v=20261221b">
+  <link rel="stylesheet" href="/appearance.css?v=20261221b">
+  <script src="/appearance.js?v=20261221b"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="/"><span class="mark">漫</span><span>漫卷</span><span class="divider"></span><span class="brand-subtitle">MANJUAN / SEASON</span></a>
+  <div class="topbar-right"><a class="action-link" href="/">搜索</a><a class="action-link" href="/sources">来源</a><a class="action-link" href="/reader">书架 ↗</a></div>
+</header>
+
+<main class="page-shell season-shell">
+  <section class="season-hero">
+    <div class="season-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="season-hero-copy">
+      <span class="section-kicker">SEASONAL ADAPTATIONS</span>
+      <h1>本季新番，<span>原作先读</span></h1>
+      <p>把这一季动画背后的漫画与轻小说一次列出来。最多可回看 3 年内动画化过的作品原作。</p>
+      <div class="season-controls">
+        <label>季度<select id="season-select" aria-label="选择季度"></select></label>
+        <button type="button" id="season-refresh" class="season-refresh">刷新本季</button>
+        <a class="season-back" href="/">回首页搜索 →</a>
+      </div>
+      <div class="season-meta" id="season-meta">正在读取 AniList 季度表…</div>
+    </div>
+  </section>
+
+  <section class="season-body">
+    <div class="season-toolbar">
+      <div class="season-stats" id="season-stats"></div>
+      <div class="season-filter" role="group" aria-label="原作类型">
+        <button type="button" class="active" data-kind="all">全部</button>
+        <button type="button" data-kind="MANGA">漫画</button>
+        <button type="button" data-kind="NOVEL">轻小说</button>
+      </div>
+    </div>
+    <div id="season-grid" class="season-grid" aria-live="polite"></div>
+  </section>
+</main>
+
+
+<script src="/achievements.js?v=20261221b" defer></script>
+<script src="/season.js?v=20261221b" defer></script>
+<script src="/dock.js?v=20261221b" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

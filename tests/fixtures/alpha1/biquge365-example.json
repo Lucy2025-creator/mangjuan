@@ -1,0 +1,10 @@
+{
+  "id": "biquge365-example",
+  "category": "novel-html-module",
+  "module": "biquge365",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "fetch", "kind": "response-html"},
+  "payload": "<html><body><ul class=\"search\"><li><span class=\"name\"><a href=\"/book/123/\">One Piece</a></span><span class=\"zuo\">Author</span></li></ul></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.biquge365.net", "title_contains": "One Piece", "url_contains": "/book/123/"},
+  "notes": "笔趣阁365：search 列表项，name 锚点取书名，zuo 取作者。"
+}

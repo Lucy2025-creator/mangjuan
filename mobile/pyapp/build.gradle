@@ -1,0 +1,25 @@
+// 用 AGP + Chaquopy 把 Python 后端直接打进 APK，手机独立运行，不再依赖电脑。
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://chaquo.com/maven' }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+        classpath 'com.chaquo.python:gradle:17.2.0'
+    }
+}
+
+allprojects {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://chaquo.com/maven' }
+        google()
+        mavenCentral()
+    }
+}
+

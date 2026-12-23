@@ -1,0 +1,4142 @@
+[
+ {
+  "id": "dir-1kkk-com",
+  "name": "极速漫画",
+  "lang": "zh",
+  "home": "https://www.1kkk.com",
+  "host": "1kkk.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-311s-com",
+  "name": "漫画社",
+  "lang": "zh",
+  "home": "https://www.311s.com",
+  "host": "311s.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ac-qq-com",
+  "name": "腾讯动漫",
+  "lang": "zh",
+  "home": "https://ac.qq.com",
+  "host": "ac.qq.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-awkwardzombie-com",
+  "name": "Awkward Zombie",
+  "lang": "en",
+  "home": "https://www.awkwardzombie.com/awkward-zombie/archive",
+  "host": "awkwardzombie.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-action-com",
+  "name": "Comic Action",
+  "lang": "ja",
+  "home": "https://comic-action.com",
+  "host": "comic-action.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-boost-com",
+  "name": "Comic Boost",
+  "lang": "ja",
+  "home": "https://comic-boost.com",
+  "host": "comic-boost.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-days-com",
+  "name": "Comic Days",
+  "lang": "ja",
+  "home": "https://comic-days.com",
+  "host": "comic-days.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-earthstar-com",
+  "name": "Comic Earth Star",
+  "lang": "ja",
+  "home": "https://comic-earthstar.com",
+  "host": "comic-earthstar.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-essay-com",
+  "name": "角川 Comic Essay 剧场",
+  "lang": "ja",
+  "home": "https://www.comic-essay.com/comics",
+  "host": "comic-essay.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-gardo-com",
+  "name": "Comic Gardo",
+  "lang": "ja",
+  "home": "https://comic-gardo.com",
+  "host": "comic-gardo.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-ogyaaa-com",
+  "name": "Comic Ogyaaa",
+  "lang": "ja",
+  "home": "https://comic-ogyaaa.com",
+  "host": "comic-ogyaaa.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-trail-com",
+  "name": "Comic Trail",
+  "lang": "ja",
+  "home": "https://comic-trail.com",
+  "host": "comic-trail.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-zenon-com",
+  "name": "Zenon",
+  "lang": "ja",
+  "home": "https://comic-zenon.com",
+  "host": "comic-zenon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-bh3-com",
+  "name": "《崩坏3》IP站",
+  "lang": "zh",
+  "home": "https://comic.bh3.com/book",
+  "host": "comic.bh3.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-hypergryph-com",
+  "name": "泰拉记事社",
+  "lang": "zh",
+  "home": "https://comic.hypergryph.com/terra-historicus",
+  "host": "comic.hypergryph.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicborder-com",
+  "name": "Comic Border",
+  "lang": "ja",
+  "home": "https://comicborder.com",
+  "host": "comicborder.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dingmanhua-com",
+  "name": "顶漫画",
+  "lang": "zh",
+  "home": "https://www.dingmanhua.com",
+  "host": "dingmanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dm5-com",
+  "name": "动漫屋",
+  "lang": "zh",
+  "home": "https://www.dm5.com",
+  "host": "dm5.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dogemanga-com",
+  "name": "漫畫狗",
+  "lang": "zh",
+  "home": "https://dogemanga.com",
+  "host": "dogemanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dongman-la",
+  "name": "动漫啦",
+  "lang": "zh",
+  "home": "https://www.dongman.la",
+  "host": "dongman.la",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-drecom-media-jp",
+  "name": "DRE Comics",
+  "lang": "ja",
+  "home": "https://drecom-media.jp/drecomics/product",
+  "host": "drecom-media.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-estar-jp",
+  "name": "エブリスタ书籍化目录",
+  "lang": "ja",
+  "home": "https://estar.jp/publications",
+  "host": "estar.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ganganonline-com",
+  "name": "Gangan Online",
+  "lang": "ja",
+  "home": "https://www.ganganonline.com",
+  "host": "ganganonline.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ganma-jp",
+  "name": "GANMA!",
+  "lang": "ja",
+  "home": "https://ganma.jp/web",
+  "host": "ganma.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-genshin-hoyoverse-com",
+  "name": "原神官方漫画",
+  "lang": "hant",
+  "home": "https://genshin.hoyoverse.com/en/manga",
+  "host": "genshin.hoyoverse.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-giantitp-com",
+  "name": "The Order Of The Stick (OOTS)",
+  "lang": "en",
+  "home": "https://www.giantitp.com/comics/oots.html",
+  "host": "giantitp.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gunnerkrigg-com",
+  "name": "Gunnerkrigg Court",
+  "lang": "en",
+  "home": "https://www.gunnerkrigg.com/archives",
+  "host": "gunnerkrigg.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-j-novel-club",
+  "name": "J-Novel",
+  "lang": "en",
+  "home": "https://j-novel.club",
+  "host": "j-novel.club",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kadokawa-co-jp",
+  "name": "角川出版书目",
+  "lang": "ja",
+  "home": "https://www.kadokawa.co.jp/product/search",
+  "host": "kadokawa.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaimanhua-com",
+  "name": "爱飒漫画",
+  "lang": "zh",
+  "home": "https://www.kaimanhua.com",
+  "host": "kaimanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kanman-com",
+  "name": "看漫画",
+  "lang": "zh",
+  "home": "https://www.kanman.com/sort",
+  "host": "kanman.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaobei-org",
+  "name": "拷贝漫画",
+  "lang": "zh",
+  "home": "https://www.kaobei.org/tag/26",
+  "host": "kaobei.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kirapo-jp",
+  "name": "Kiraboshi",
+  "lang": "ja",
+  "home": "https://kirapo.jp/titles",
+  "host": "kirapo.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kodansha-us",
+  "name": "Kodansha",
+  "lang": "en",
+  "home": "https://kodansha.us/wp-sitemap.xml",
+  "host": "kodansha.us",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kuragebunch-com",
+  "name": "Kurage Bunch",
+  "lang": "ja",
+  "home": "https://kuragebunch.com",
+  "host": "kuragebunch.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lackadaisy-com",
+  "name": "Lackadaisy",
+  "lang": "en",
+  "home": "https://lackadaisy.com/archive.php",
+  "host": "lackadaisy.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-comic-naver-com",
+  "name": "NAVER WEBTOON",
+  "lang": "ko",
+  "home": "https://m.comic.naver.com",
+  "host": "m.comic.naver.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-g-mh-org",
+  "name": "G社漫画",
+  "lang": "zh",
+  "home": "https://m.g-mh.org/manga",
+  "host": "m.g-mh.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-hipmh-com",
+  "name": "嬉皮漫畫",
+  "lang": "zh",
+  "home": "https://m.hipmh.com",
+  "host": "m.hipmh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-wmh1234-com",
+  "name": "漫画1234",
+  "lang": "zh",
+  "home": "https://m.wmh1234.com",
+  "host": "m.wmh1234.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-magcomi-com",
+  "name": "MAGCOMI",
+  "lang": "ja",
+  "home": "https://magcomi.com",
+  "host": "magcomi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manben-com",
+  "name": "漫本",
+  "lang": "zh",
+  "home": "https://www.manben.com",
+  "host": "manben.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-nicovideo-jp",
+  "name": "ニコニコ漫画",
+  "lang": "ja",
+  "home": "https://manga.nicovideo.jp",
+  "host": "manga.nicovideo.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaupdates-com",
+  "name": "MangaUpdates",
+  "lang": "en",
+  "home": "https://www.mangaupdates.com",
+  "host": "mangaupdates.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manhua-sfacg-com",
+  "name": "菠萝包漫画",
+  "lang": "zh",
+  "home": "https://manhua.sfacg.com",
+  "host": "manhua.sfacg.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manhua-zaimanhua-com",
+  "name": "再漫画",
+  "lang": "zh",
+  "home": "https://manhua.zaimanhua.com",
+  "host": "manhua.zaimanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manhuagui-com",
+  "name": "漫画柜",
+  "lang": "zh",
+  "home": "https://www.manhuagui.com",
+  "host": "manhuagui.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manhuaren-com",
+  "name": "漫画人",
+  "lang": "zh",
+  "home": "https://www.manhuaren.com/search",
+  "host": "manhuaren.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manwa-me",
+  "name": "漫蛙",
+  "lang": "zh",
+  "home": "https://manwa.me",
+  "host": "manwa.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mh160mh-com",
+  "name": "漫画160",
+  "lang": "zh",
+  "home": "https://www.mh160mh.com/kanmanhua/all",
+  "host": "mh160mh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-namicomi-com",
+  "name": "NamiComi",
+  "lang": "en",
+  "home": "https://namicomi.com/en",
+  "host": "namicomi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-over-lap-co-jp",
+  "name": "Overlap 漫画书目",
+  "lang": "ja",
+  "home": "https://over-lap.co.jp/Form/Product/ProductList.aspx?cat=COM",
+  "host": "over-lap.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-pixiv-net",
+  "name": "Pixiv",
+  "lang": "en",
+  "home": "https://www.pixiv.net",
+  "host": "pixiv.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-pocket-shonenmagazine-com",
+  "name": "Magazine Pocket",
+  "lang": "ja",
+  "home": "https://pocket.shonenmagazine.com",
+  "host": "pocket.shonenmagazine.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-questionablecontent-net",
+  "name": "Questionable Content",
+  "lang": "en",
+  "home": "https://www.questionablecontent.net/archive.php",
+  "host": "questionablecontent.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-qwantz-com",
+  "name": "Dinosaur Comics",
+  "lang": "en",
+  "home": "https://www.qwantz.com/archive.php",
+  "host": "qwantz.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-sai-zen-sen-jp",
+  "name": "Twi4",
+  "lang": "ja",
+  "home": "https://sai-zen-sen.jp/comics/twi4",
+  "host": "sai-zen-sen.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-shonenjumpplus-com",
+  "name": "Shonen Jump+",
+  "lang": "ja",
+  "home": "https://shonenjumpplus.com",
+  "host": "shonenjumpplus.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-sunday-webry-com",
+  "name": "Sunday Web Every",
+  "lang": "ja",
+  "home": "https://www.sunday-webry.com",
+  "host": "sunday-webry.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-tapas-io",
+  "name": "Tapas",
+  "lang": "en",
+  "home": "https://tapas.io",
+  "host": "tapas.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-tobooks-jp",
+  "name": "TO Books",
+  "lang": "ja",
+  "home": "https://www.tobooks.jp/contents",
+  "host": "tobooks.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-tonarinoyj-jp",
+  "name": "Tonari no Young Jump",
+  "lang": "ja",
+  "home": "https://tonarinoyj.jp",
+  "host": "tonarinoyj.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-web-ace-jp",
+  "name": "Young Ace UP",
+  "lang": "ja",
+  "home": "https://web-ace.jp/youngaceup/lineup",
+  "host": "web-ace.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-webmota-com",
+  "name": "包子漫畫",
+  "lang": "zh",
+  "home": "https://www.webmota.com",
+  "host": "webmota.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-webtoons-com",
+  "name": "Webtoons.com",
+  "lang": "en",
+  "home": "https://www.webtoons.com/en",
+  "host": "webtoons.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-wmanhua-com",
+  "name": "W漫画",
+  "lang": "zh",
+  "home": "https://www.wmanhua.com",
+  "host": "wmanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-xkcd-com",
+  "name": "xkcd",
+  "lang": "en",
+  "home": "https://xkcd.com/archive",
+  "host": "xkcd.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-yawaspi-com",
+  "name": "柔软 Spirits",
+  "lang": "ja",
+  "home": "https://yawaspi.com",
+  "host": "yawaspi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-009-toonkor-net",
+  "name": "Toonkor",
+  "lang": "ko",
+  "home": "https://009.toonkor.net",
+  "host": "009.toonkor.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-101kks-com",
+  "name": "101看書",
+  "lang": "zh",
+  "home": "https://101kks.com",
+  "host": "101kks.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-11toon-com",
+  "name": "11toon",
+  "lang": "ko",
+  "home": "https://www.11toon.com",
+  "host": "11toon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-18mh-org",
+  "name": "18漫画",
+  "lang": "zh",
+  "home": "https://18mh.org",
+  "host": "18mh.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-1manhwa-com",
+  "name": "NvManga",
+  "lang": "en",
+  "home": "https://1manhwa.com",
+  "host": "1manhwa.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-1stkissmanga-mom",
+  "name": "1stKissManga.com",
+  "lang": "en",
+  "home": "https://1stkissmanga.mom",
+  "host": "1stkissmanga.mom",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-1stkissmanga-org",
+  "name": "1StKissManga.net",
+  "lang": "en",
+  "home": "https://1stkissmanga.org",
+  "host": "1stkissmanga.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-1stkissmanhua-net",
+  "name": "FirstKissManhua",
+  "lang": "en",
+  "home": "https://1stkissmanhua.net",
+  "host": "1stkissmanhua.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-8comic-com",
+  "name": "無限動漫",
+  "lang": "zh",
+  "home": "https://www.8comic.com",
+  "host": "8comic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-90mh-cc",
+  "name": "90漫画网",
+  "lang": "zh",
+  "home": "https://www.90mh.cc",
+  "host": "90mh.cc",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-90mh-com",
+  "name": "90漫画网",
+  "lang": "zh",
+  "home": "http://www.90mh.com",
+  "host": "90mh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-92mh-com",
+  "name": "92漫画",
+  "lang": "zh",
+  "home": "http://www.92mh.com",
+  "host": "92mh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-agrcomics-com",
+  "name": "AgsComics",
+  "lang": "en",
+  "home": "https://agrcomics.com",
+  "host": "agrcomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-akaicomic-org",
+  "name": "Akai Comic",
+  "lang": "en",
+  "home": "https://akaicomic.org",
+  "host": "akaicomic.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-alandal-com",
+  "name": "Alandal",
+  "lang": "en",
+  "home": "https://alandal.com",
+  "host": "alandal.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-alpha-manga-com",
+  "name": "Alpha Manga",
+  "lang": "en",
+  "home": "https://www.alpha-manga.com",
+  "host": "alpha-manga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-altayscans-com",
+  "name": "AltayScans",
+  "lang": "en",
+  "home": "https://altayscans.com",
+  "host": "altayscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-anigliscans-xyz",
+  "name": "AnigliScans",
+  "lang": "en",
+  "home": "https://anigliscans.xyz",
+  "host": "anigliscans.xyz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-anisascans-in",
+  "name": "AnisaScans",
+  "lang": "en",
+  "home": "https://anisascans.in",
+  "host": "anisascans.in",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-anshscans-org",
+  "name": "AnshScans",
+  "lang": "en",
+  "home": "https://anshscans.org",
+  "host": "anshscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-app-ninekon-com",
+  "name": "Ninekon",
+  "lang": "en",
+  "home": "https://app.ninekon.com",
+  "host": "app.ninekon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-aquareader-net",
+  "name": "AquaManga",
+  "lang": "en",
+  "home": "https://aquareader.net",
+  "host": "aquareader.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-aquareader-org",
+  "name": "Aqua Manga",
+  "lang": "en",
+  "home": "https://aquareader.org",
+  "host": "aquareader.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-aquascans-com",
+  "name": "AquaScans.com",
+  "lang": "en",
+  "home": "https://aquascans.com",
+  "host": "aquascans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-arc-relight-com",
+  "name": "Arc-Relight",
+  "lang": "en",
+  "home": "https://arc-relight.com",
+  "host": "arc-relight.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-arcanescans-com",
+  "name": "ArcaneScans",
+  "lang": "en",
+  "home": "https://arcanescans.com",
+  "host": "arcanescans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-arknights-global",
+  "name": "Arknights Comics",
+  "lang": "en",
+  "home": "https://arknights.global",
+  "host": "arknights.global",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-arvencomics-com",
+  "name": "ArvenComics",
+  "lang": "en",
+  "home": "https://arvencomics.com",
+  "host": "arvencomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-arventoons-com",
+  "name": "Arven Scans",
+  "lang": "en",
+  "home": "https://arventoons.com",
+  "host": "arventoons.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-aryascans-com",
+  "name": "AryaScans",
+  "lang": "en",
+  "home": "https://aryascans.com",
+  "host": "aryascans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-asacomi-jp",
+  "name": "Asacomi",
+  "lang": "ja",
+  "home": "https://asacomi.jp",
+  "host": "asacomi.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ascalonscans-com",
+  "name": "AscalonScans",
+  "lang": "en",
+  "home": "https://ascalonscans.com",
+  "host": "ascalonscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-asmotoon-com",
+  "name": "Asmodeus Scans",
+  "lang": "en",
+  "home": "https://asmotoon.com",
+  "host": "asmotoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-assortedscans-com",
+  "name": "Assorted Scans",
+  "lang": "en",
+  "home": "https://assortedscans.com",
+  "host": "assortedscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-astrascans-org",
+  "name": "AstraScans",
+  "lang": "en",
+  "home": "https://astrascans.org",
+  "host": "astrascans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-asuracomic-net",
+  "name": "AsuraComic",
+  "lang": "en",
+  "home": "https://asuracomic.net",
+  "host": "asuracomic.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-asurascans-us",
+  "name": "AsuraScansGg",
+  "lang": "en",
+  "home": "https://asurascans.us",
+  "host": "asurascans.us",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-atsu-moe",
+  "name": "Atsumaru",
+  "lang": "en",
+  "home": "https://atsu.moe",
+  "host": "atsu.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-azcomix-me",
+  "name": "ComicExtra",
+  "lang": "en",
+  "home": "https://azcomix.me",
+  "host": "azcomix.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-azuki-co",
+  "name": "Azuki",
+  "lang": "en",
+  "home": "https://www.azuki.co",
+  "host": "azuki.co",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-babelwuxia-com",
+  "name": "Babelwuxia",
+  "lang": "en",
+  "home": "https://babelwuxia.com",
+  "host": "babelwuxia.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-baetoon-com",
+  "name": "Baetoon",
+  "lang": "en",
+  "home": "https://baetoon.com",
+  "host": "baetoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bakaloli-eu",
+  "name": "Bakaloli",
+  "lang": "en",
+  "home": "https://bakaloli.eu",
+  "host": "bakaloli.eu",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bakamh-com",
+  "name": "Bakamh",
+  "lang": "zh",
+  "home": "https://bakamh.com",
+  "host": "bakamh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bakkin-moe",
+  "name": "Bakkin",
+  "lang": "en",
+  "home": "https://bakkin.moe/reader",
+  "host": "bakkin.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bananamanga-net",
+  "name": "BananaManga",
+  "lang": "en",
+  "home": "https://bananamanga.net",
+  "host": "bananamanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bananascans-com",
+  "name": "BananaScan.Com",
+  "lang": "en",
+  "home": "https://bananascans.com",
+  "host": "bananascans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-baozimh-com",
+  "name": "Baozimh",
+  "lang": "zh",
+  "home": "https://www.baozimh.com",
+  "host": "baozimh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-batcave-biz",
+  "name": "BatCave",
+  "lang": "en",
+  "home": "https://batcave.biz",
+  "host": "batcave.biz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bato1-co-uk",
+  "name": "Bbato",
+  "lang": "en",
+  "home": "https://bato1.co.uk",
+  "host": "bato1.co.uk",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-beinmanga-com",
+  "name": "EliteManga",
+  "lang": "en",
+  "home": "https://www.beinmanga.com",
+  "host": "beinmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bestmanhua-com",
+  "name": "BestManhua.com",
+  "lang": "en",
+  "home": "https://bestmanhua.com",
+  "host": "bestmanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-betsuma-shueisha-co-jp",
+  "name": "別冊マーガレット",
+  "lang": "ja",
+  "home": "https://betsuma.shueisha.co.jp",
+  "host": "betsuma.shueisha.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bibibi-comic-com",
+  "name": "Bibibi Comic",
+  "lang": "ja",
+  "home": "https://bibibi-comic.com",
+  "host": "bibibi-comic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bidmanga-com",
+  "name": "BeeToon.net",
+  "lang": "en",
+  "home": "https://bidmanga.com",
+  "host": "bidmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bigcomics-jp",
+  "name": "Big Comics",
+  "lang": "ja",
+  "home": "https://bigcomics.jp",
+  "host": "bigcomics.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bilimanga-net",
+  "name": "嗶哩漫畫",
+  "lang": "zh",
+  "home": "https://www.bilimanga.net",
+  "host": "bilimanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bilinovel-com",
+  "name": "哔哩轻小说",
+  "lang": "zh",
+  "home": "https://www.bilinovel.com",
+  "host": "bilinovel.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-birdmanga-com",
+  "name": "BirdManga",
+  "lang": "en",
+  "home": "https://birdmanga.com",
+  "host": "birdmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-blacktoon426-com",
+  "name": "블랙툰",
+  "lang": "ko",
+  "home": "https://blacktoon426.com",
+  "host": "blacktoon426.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-blastwave-comic-com",
+  "name": "Gone with the Blastwave",
+  "lang": "en",
+  "home": "https://www.blastwave-comic.com",
+  "host": "blastwave-comic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bomtoon-com",
+  "name": "Bomtoon",
+  "lang": "ko",
+  "home": "https://www.bomtoon.com",
+  "host": "bomtoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-book-dmm-co-jp",
+  "name": "FANZA",
+  "lang": "ja",
+  "home": "https://book.dmm.co.jp",
+  "host": "book.dmm.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-book-dmm-com",
+  "name": "DMM",
+  "lang": "ja",
+  "home": "https://book.dmm.com",
+  "host": "book.dmm.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-book-sfacg-com",
+  "name": "菠萝包轻小说",
+  "lang": "zh",
+  "home": "https://book.sfacg.com",
+  "host": "book.sfacg.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bookmanga-com",
+  "name": "BookManga",
+  "lang": "en",
+  "home": "https://bookmanga.com",
+  "host": "bookmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-boratscans-com",
+  "name": "Borat Scans",
+  "lang": "en",
+  "home": "https://boratscans.com",
+  "host": "boratscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-brainrotcomics-com",
+  "name": "BrainRotComics",
+  "lang": "en",
+  "home": "https://brainrotcomics.com",
+  "host": "brainrotcomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-bx-yaimer-com",
+  "name": "Utifa",
+  "lang": "zh",
+  "home": "https://bx.yaimer.com",
+  "host": "bx.yaimer.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ccc-vinnieveritas-com",
+  "name": "Vinnie Veritas - CCC",
+  "lang": "en",
+  "home": "https://ccc.vinnieveritas.com",
+  "host": "ccc.vinnieveritas.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-championcross-jp",
+  "name": "Champion Cross",
+  "lang": "ja",
+  "home": "https://championcross.jp",
+  "host": "championcross.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-characterdesignreferences-com",
+  "name": "Character Design References",
+  "lang": "en",
+  "home": "https://characterdesignreferences.com",
+  "host": "characterdesignreferences.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-chikari-moe",
+  "name": "Chikari",
+  "lang": "en",
+  "home": "https://chikari.moe",
+  "host": "chikari.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-clanmanhwa-com",
+  "name": "ClanManhwa",
+  "lang": "en",
+  "home": "https://www.clanmanhwa.com",
+  "host": "clanmanhwa.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-clowncorps-net",
+  "name": "Clown Corps",
+  "lang": "en",
+  "home": "https://clowncorps.net",
+  "host": "clowncorps.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cmanhua-com",
+  "name": "CManhua",
+  "lang": "zh",
+  "home": "https://cmanhua.com",
+  "host": "cmanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cmoa-jp",
+  "name": "C'moA",
+  "lang": "ja",
+  "home": "https://www.cmoa.jp",
+  "host": "cmoa.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cn-baozimh-com",
+  "name": "包子漫画",
+  "lang": "zh",
+  "home": "https://cn.baozimh.com",
+  "host": "cn.baozimh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-coffeemanga-io",
+  "name": "CoffeeManga",
+  "lang": "en",
+  "home": "https://coffeemanga.io",
+  "host": "coffeemanga.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-coffeemanga-net",
+  "name": "Coffee Manga (Unoriginal)",
+  "lang": "en",
+  "home": "https://coffeemanga.net",
+  "host": "coffeemanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-collectedcurios-com",
+  "name": "Collected Curios",
+  "lang": "en",
+  "home": "https://www.collectedcurios.com",
+  "host": "collectedcurios.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-coloredmanga-net",
+  "name": "ColoredManga",
+  "lang": "en",
+  "home": "https://coloredmanga.net",
+  "host": "coloredmanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-colorizedmangas-com",
+  "name": "Colorized Mangas",
+  "lang": "en",
+  "home": "https://colorizedmangas.com",
+  "host": "colorizedmangas.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-brise-com",
+  "name": "コミックブリーゼ",
+  "lang": "ja",
+  "home": "https://www.comic-brise.com",
+  "host": "comic-brise.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-fuz-com",
+  "name": "COMIC FUZ",
+  "lang": "ja",
+  "home": "https://comic-fuz.com",
+  "host": "comic-fuz.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-polaris-jp",
+  "name": "COMICポラリス",
+  "lang": "ja",
+  "home": "https://comic-polaris.jp",
+  "host": "comic-polaris.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-room-base-com",
+  "name": "Comic Room Base",
+  "lang": "ja",
+  "home": "https://comic-room-base.com",
+  "host": "comic-room-base.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-ryu-jp",
+  "name": "Comic Ryu",
+  "lang": "ja",
+  "home": "https://comic-ryu.jp",
+  "host": "comic-ryu.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-seasons-com",
+  "name": "Comic Seasons",
+  "lang": "ja",
+  "home": "https://comic-seasons.com",
+  "host": "comic-seasons.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-y-ours-com",
+  "name": "Comic Y-OURs",
+  "lang": "ja",
+  "home": "https://comic-y-ours.com",
+  "host": "comic-y-ours.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-acgn-cc",
+  "name": "ACGN",
+  "lang": "zh",
+  "home": "https://comic.acgn.cc",
+  "host": "comic.acgn.cc",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-iowl-jp",
+  "name": "Comic Festa",
+  "lang": "ja",
+  "home": "https://comic.iowl.jp",
+  "host": "comic.iowl.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-j-n-co-jp",
+  "name": "COMICリュエル＆COMICジャルダン",
+  "lang": "ja",
+  "home": "https://comic.j-n.co.jp",
+  "host": "comic.j-n.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-j-nbooks-jp",
+  "name": "J-N Books",
+  "lang": "ja",
+  "home": "https://comic.j-nbooks.jp",
+  "host": "comic.j-nbooks.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-naver-com",
+  "name": "Naver Webtoon",
+  "lang": "ko",
+  "home": "https://comic.naver.com",
+  "host": "comic.naver.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic-pixiv-net",
+  "name": "Pixivコミック",
+  "lang": "ja",
+  "home": "https://comic.pixiv.net",
+  "host": "comic.pixiv.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comic1000-com",
+  "name": "Comic1000",
+  "lang": "en",
+  "home": "https://comic1000.com",
+  "host": "comic1000.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicasura-net",
+  "name": "Comic Asura",
+  "lang": "en",
+  "home": "https://comicasura.net",
+  "host": "comicasura.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicbookplus-com",
+  "name": "Comic Book Plus",
+  "lang": "en",
+  "home": "https://comicbookplus.com",
+  "host": "comicbookplus.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comickfan-com",
+  "name": "ComicK Fanmade",
+  "lang": "en",
+  "home": "https://comickfan.com",
+  "host": "comickfan.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicland-org",
+  "name": "ComicLand",
+  "lang": "en",
+  "home": "https://comicland.org",
+  "host": "comicland.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicnettai-com",
+  "name": "Comic Nettai",
+  "lang": "ja",
+  "home": "https://www.comicnettai.com",
+  "host": "comicnettai.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comico-jp",
+  "name": "コミコ",
+  "lang": "ja",
+  "home": "https://www.comico.jp",
+  "host": "comico.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicpash-jp",
+  "name": "Comic Pash",
+  "lang": "ja",
+  "home": "https://comicpash.jp",
+  "host": "comicpash.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comicride-jp",
+  "name": "Comic Ride",
+  "lang": "ja",
+  "home": "https://comicride.jp",
+  "host": "comicride.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comics-inkr-com",
+  "name": "INKR",
+  "lang": "en",
+  "home": "https://comics.inkr.com",
+  "host": "comics.inkr.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comics-manga-bang-com",
+  "name": "MangaBang Comics",
+  "lang": "ja",
+  "home": "https://comics.manga-bang.com",
+  "host": "comics.manga-bang.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comics-pie-co-jp",
+  "name": "PIE COMICS",
+  "lang": "ja",
+  "home": "https://comics.pie.co.jp",
+  "host": "comics.pie.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comikey-com",
+  "name": "Comikey",
+  "lang": "en",
+  "home": "https://comikey.com",
+  "host": "comikey.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comirela-com",
+  "name": "Comirela",
+  "lang": "ja",
+  "home": "https://comirela.com",
+  "host": "comirela.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comix-to",
+  "name": "Comix",
+  "lang": "en",
+  "home": "https://comix.to",
+  "host": "comix.to",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-comizy-io",
+  "name": "Comizy",
+  "lang": "en",
+  "home": "https://comizy.io",
+  "host": "comizy.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-complexbowler-neocities-org",
+  "name": "Complex Bowler",
+  "lang": "en",
+  "home": "https://complexbowler.neocities.org",
+  "host": "complexbowler.neocities.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-coolmic-me",
+  "name": "Coolmic",
+  "lang": "en",
+  "home": "https://coolmic.me",
+  "host": "coolmic.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cosmic-scans-com",
+  "name": "CosmicScans.com",
+  "lang": "en",
+  "home": "https://cosmic-scans.com",
+  "host": "cosmic-scans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-creepyscans-com",
+  "name": "CreepyScans",
+  "lang": "en",
+  "home": "https://creepyscans.com",
+  "host": "creepyscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-crowscans-xyz",
+  "name": "Crow Scans",
+  "lang": "en",
+  "home": "https://crowscans.xyz",
+  "host": "crowscans.xyz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cubari-moe",
+  "name": "Cubari",
+  "lang": "en",
+  "home": "https://cubari.moe",
+  "host": "cubari.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-culturedworks-com",
+  "name": "CulturedWorks",
+  "lang": "en",
+  "home": "https://culturedworks.com",
+  "host": "culturedworks.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-cycomi-com",
+  "name": "CyComi",
+  "lang": "ja",
+  "home": "https://cycomi.com",
+  "host": "cycomi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dark-scan-com",
+  "name": "Dark-Scan",
+  "lang": "en",
+  "home": "https://dark-scan.com",
+  "host": "dark-scan.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-darklegacycomics-com",
+  "name": "Dark Legacy Comics",
+  "lang": "en",
+  "home": "https://www.darklegacycomics.com",
+  "host": "darklegacycomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-darkscans-net",
+  "name": "DarkScans",
+  "lang": "en",
+  "home": "https://darkscans.net",
+  "host": "darkscans.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-darthsanddroids-net",
+  "name": "Darths & Droids",
+  "lang": "en",
+  "home": "https://www.darthsanddroids.net",
+  "host": "darthsanddroids.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dashtoon-com",
+  "name": "Dashtoon",
+  "lang": "en",
+  "home": "https://dashtoon.com",
+  "host": "dashtoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-daysneo-com",
+  "name": "DAYS NEO",
+  "lang": "ja",
+  "home": "https://daysneo.com",
+  "host": "daysneo.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dbook-docomo-ne-jp",
+  "name": "Docomo",
+  "lang": "ja",
+  "home": "https://dbook.docomo.ne.jp",
+  "host": "dbook.docomo.ne.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dcuniverseinfinite-com",
+  "name": "DC Universe Infinite",
+  "lang": "en",
+  "home": "https://www.dcuniverseinfinite.com",
+  "host": "dcuniverseinfinite.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ddtoon33-com",
+  "name": "뚜툰",
+  "lang": "ko",
+  "home": "https://ddtoon33.com",
+  "host": "ddtoon33.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-deatte5-com",
+  "name": "Battle In 5 Seconds After Meeting",
+  "lang": "en",
+  "home": "https://www.deatte5.com",
+  "host": "deatte5.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-demonicscans-org",
+  "name": "Manga Demon",
+  "lang": "en",
+  "home": "https://demonicscans.org",
+  "host": "demonicscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dflow-alwaysdata-net",
+  "name": "DFlowScans",
+  "lang": "en",
+  "home": "https://dflow.alwaysdata.net",
+  "host": "dflow.alwaysdata.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-digimon-net",
+  "name": "Digimon Web",
+  "lang": "ja",
+  "home": "https://digimon.net",
+  "host": "digimon.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-digitalcomicmuseum-com",
+  "name": "Digital Comic Museum",
+  "lang": "en",
+  "home": "https://digitalcomicmuseum.com",
+  "host": "digitalcomicmuseum.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dokiraw-quest",
+  "name": "Dokiraw",
+  "lang": "ja",
+  "home": "https://dokiraw.quest",
+  "host": "dokiraw.quest",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dokusho-ojikan-jp",
+  "name": "Ameba Manga",
+  "lang": "ja",
+  "home": "https://dokusho-ojikan.jp",
+  "host": "dokusho-ojikan.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dragonball-multiverse-com",
+  "name": "Dragon Ball Multiverse",
+  "lang": "en",
+  "home": "https://www.dragonball-multiverse.com",
+  "host": "dragonball-multiverse.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dragontea-ink",
+  "name": "DragonTea",
+  "lang": "en",
+  "home": "https://dragontea.ink",
+  "host": "dragontea.ink",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-drakecomic-net",
+  "name": "Drake Scans",
+  "lang": "en",
+  "home": "https://drakecomic.net",
+  "host": "drakecomic.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-drakecomic-org",
+  "name": "DrakeComic",
+  "lang": "en",
+  "home": "https://drakecomic.org",
+  "host": "drakecomic.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-dream-manga-com",
+  "name": "Dream-Manga",
+  "lang": "en",
+  "home": "https://dream-manga.com",
+  "host": "dream-manga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-drecomi-plus-jp",
+  "name": "DreComi+",
+  "lang": "ja",
+  "home": "https://drecomi-plus.jp",
+  "host": "drecomi-plus.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-duskscans-com",
+  "name": "Dusk Scans",
+  "lang": "en",
+  "home": "https://duskscans.com",
+  "host": "duskscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ebook-tongli-com-tw",
+  "name": "東立",
+  "lang": "zh",
+  "home": "https://ebook.tongli.com.tw",
+  "host": "ebook.tongli.com.tw",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ebookrenta-com",
+  "name": "EbookRenta",
+  "lang": "en",
+  "home": "https://www.ebookrenta.com",
+  "host": "ebookrenta.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ebookstore-sony-jp",
+  "name": "Reader Store",
+  "lang": "ja",
+  "home": "https://ebookstore.sony.jp",
+  "host": "ebookstore.sony.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-egscomics-com",
+  "name": "El Goonish Shive",
+  "lang": "en",
+  "home": "https://www.egscomics.com",
+  "host": "egscomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-elan-school",
+  "name": "Elan School",
+  "lang": "en",
+  "home": "https://elan.school",
+  "host": "elan.school",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-elarctoon-com",
+  "name": "ElarcPage",
+  "lang": "en",
+  "home": "https://elarctoon.com",
+  "host": "elarctoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-elftoon-net",
+  "name": "Elf Toon",
+  "lang": "en",
+  "home": "https://elftoon.net",
+  "host": "elftoon.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-emaqi-com",
+  "name": "emaqi",
+  "lang": "en",
+  "home": "https://emaqi.com",
+  "host": "emaqi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-en-hijala-com",
+  "name": "Hijala Scans",
+  "lang": "en",
+  "home": "https://en-hijala.com",
+  "host": "en-hijala.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-en-thunderscans-com",
+  "name": "Thunder Scans",
+  "lang": "en",
+  "home": "https://en-thunderscans.com",
+  "host": "en-thunderscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-en-huntersscan-xyz",
+  "name": "EnHuntersScan",
+  "lang": "en",
+  "home": "https://en.huntersscan.xyz",
+  "host": "en.huntersscan.xyz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-enryumanga-net",
+  "name": "EnryuManga",
+  "lang": "en",
+  "home": "https://enryumanga.net",
+  "host": "enryumanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-evascans-net",
+  "name": "Eva Scans",
+  "lang": "en",
+  "home": "https://evascans.net",
+  "host": "evascans.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-evilflowers-com",
+  "name": "EvilFlowers",
+  "lang": "en",
+  "home": "https://evilflowers.com",
+  "host": "evilflowers.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-explosm-net",
+  "name": "Cyanide & Happiness",
+  "lang": "en",
+  "home": "https://explosm.net",
+  "host": "explosm.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-extrafabulouscomics-com",
+  "name": "Extra Fabulous Comics",
+  "lang": "en",
+  "home": "https://www.extrafabulouscomics.com",
+  "host": "extrafabulouscomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ezmanga-org",
+  "name": "EZmanga",
+  "lang": "en",
+  "home": "https://ezmanga.org",
+  "host": "ezmanga.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-factmanga-com",
+  "name": "FactManga",
+  "lang": "en",
+  "home": "https://factmanga.com",
+  "host": "factmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-fairyscans-org",
+  "name": "Fairy Scans",
+  "lang": "en",
+  "home": "https://fairyscans.org",
+  "host": "fairyscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-fanfox-net",
+  "name": "MangaFox",
+  "lang": "en",
+  "home": "https://fanfox.net",
+  "host": "fanfox.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-fanon-co",
+  "name": "Fanon",
+  "lang": "en",
+  "home": "https://www.fanon.co",
+  "host": "fanon.co",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-fastestmanga-com",
+  "name": "Fastest Manga",
+  "lang": "en",
+  "home": "https://www.fastestmanga.com/en",
+  "host": "fastestmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-favcomic-com",
+  "name": "喜漫漫画",
+  "lang": "zh",
+  "home": "https://www.favcomic.com",
+  "host": "favcomic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-feelweb-jp",
+  "name": "Feel Web",
+  "lang": "ja",
+  "home": "https://feelweb.jp",
+  "host": "feelweb.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-firecross-jp",
+  "name": "FireCross",
+  "lang": "ja",
+  "home": "https://firecross.jp",
+  "host": "firecross.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-firescans-xyz",
+  "name": "FireScans",
+  "lang": "en",
+  "home": "https://firescans.xyz",
+  "host": "firescans.xyz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-flamecomics-xyz",
+  "name": "Flame Comics",
+  "lang": "en",
+  "home": "https://flamecomics.xyz",
+  "host": "flamecomics.xyz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-flixscans-org",
+  "name": "FlixScans.org",
+  "lang": "en",
+  "home": "https://flixscans.org",
+  "host": "flixscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-flowercomics-jp",
+  "name": "Flower Comics",
+  "lang": "ja",
+  "home": "https://flowercomics.jp",
+  "host": "flowercomics.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-freakcomic-com",
+  "name": "FreakComic",
+  "lang": "en",
+  "home": "https://freakcomic.com",
+  "host": "freakcomic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-freakscans-com",
+  "name": "FreakScans",
+  "lang": "en",
+  "home": "https://freakscans.com",
+  "host": "freakscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-freemanga-me",
+  "name": "FreeManga",
+  "lang": "en",
+  "home": "https://freemanga.me",
+  "host": "freemanga.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-freemangatop-com",
+  "name": "FreeMangaTop",
+  "lang": "en",
+  "home": "https://freemangatop.com",
+  "host": "freemangatop.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-freewebtooncoins-com",
+  "name": "FreeWebtoonCoins",
+  "lang": "en",
+  "home": "https://freewebtooncoins.com",
+  "host": "freewebtooncoins.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-frieren-online",
+  "name": "Frieren Online",
+  "lang": "en",
+  "home": "https://www.frieren.online",
+  "host": "frieren.online",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-g-comi-jp",
+  "name": "G-Comi",
+  "lang": "ja",
+  "home": "https://g-comi.jp",
+  "host": "g-comi.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gakamangas-com",
+  "name": "GakaMangas",
+  "lang": "en",
+  "home": "https://gakamangas.com",
+  "host": "gakamangas.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-galaxymanga-io",
+  "name": "Galaxy Manga",
+  "lang": "en",
+  "home": "https://galaxymanga.io",
+  "host": "galaxymanga.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gaugau-futabanet-jp",
+  "name": "がうがうモンスター＋",
+  "lang": "ja",
+  "home": "https://gaugau.futabanet.jp",
+  "host": "gaugau.futabanet.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-genztoons-net",
+  "name": "Genz Toons",
+  "lang": "en",
+  "home": "https://genztoons.net",
+  "host": "genztoons.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-genzupdates-com",
+  "name": "GenzToon",
+  "lang": "en",
+  "home": "https://genzupdates.com",
+  "host": "genzupdates.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-global-manga-up-com",
+  "name": "Manga UP!",
+  "lang": "en",
+  "home": "https://global.manga-up.com",
+  "host": "global.manga-up.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gocomics-com",
+  "name": "GoComics",
+  "lang": "en",
+  "home": "https://www.gocomics.com",
+  "host": "gocomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-godamh-com",
+  "name": "G站漫畫",
+  "lang": "zh",
+  "home": "https://godamh.com",
+  "host": "godamh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gojoscans-com",
+  "name": "Greed Scans",
+  "lang": "en",
+  "home": "https://gojoscans.com",
+  "host": "gojoscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-goodgirls-moe",
+  "name": "GoodGirls",
+  "lang": "en",
+  "home": "https://goodgirls.moe",
+  "host": "goodgirls.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-goodtoon010-com",
+  "name": "GoodToon",
+  "lang": "ko",
+  "home": "https://www.goodtoon010.com",
+  "host": "goodtoon010.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gorakuweb-com",
+  "name": "Goraku Web",
+  "lang": "ja",
+  "home": "https://gorakuweb.com",
+  "host": "gorakuweb.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gourmetsupremacy-com",
+  "name": "Gourmet Scans",
+  "lang": "en",
+  "home": "https://gourmetsupremacy.com",
+  "host": "gourmetsupremacy.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-grimscans-com",
+  "name": "Grim Scans",
+  "lang": "en",
+  "home": "https://grimscans.com",
+  "host": "grimscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-guazimanhua-com",
+  "name": "瓜子漫画",
+  "lang": "zh",
+  "home": "https://www.guazimanhua.com",
+  "host": "guazimanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gufengmh-com",
+  "name": "Gufengmh",
+  "lang": "zh",
+  "home": "https://www.gufengmh.com",
+  "host": "gufengmh.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-guya-cubari-moe",
+  "name": "Guya",
+  "lang": "en",
+  "home": "https://guya.cubari.moe",
+  "host": "guya.cubari.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-gzhanmanh-com-cn",
+  "name": "国漫站候选",
+  "lang": "zh",
+  "home": "https://www.gzhanmanh.com.cn",
+  "host": "gzhanmanh.com.cn",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hachiraw-net",
+  "name": "Hachiraw",
+  "lang": "ja",
+  "home": "https://hachiraw.net",
+  "host": "hachiraw.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hachiraw-win",
+  "name": "Manga1000",
+  "lang": "ja",
+  "home": "https://hachiraw.win",
+  "host": "hachiraw.win",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hadesscans-com",
+  "name": "Hades Scans",
+  "lang": "en",
+  "home": "https://hadesscans.com",
+  "host": "hadesscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hakusensha-e-net",
+  "name": "Hakusensha e-net",
+  "lang": "ja",
+  "home": "https://www.hakusensha-e.net",
+  "host": "hakusensha-e.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hanayume-com",
+  "name": "Hana To Yume+",
+  "lang": "ja",
+  "home": "https://hanayume.com",
+  "host": "hanayume.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-harimanga-co-uk",
+  "name": "HariManga.co.uk",
+  "lang": "en",
+  "home": "https://www.harimanga.co.uk",
+  "host": "harimanga.co.uk",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-harimanga-me",
+  "name": "HariManga",
+  "lang": "en",
+  "home": "https://harimanga.me",
+  "host": "harimanga.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-harimanga-us-com",
+  "name": "HariManga.us.com",
+  "lang": "en",
+  "home": "https://www.harimanga.us.com",
+  "host": "harimanga.us.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hayacomic-jp",
+  "name": "HAYA Comic",
+  "lang": "ja",
+  "home": "https://hayacomic.jp",
+  "host": "hayacomic.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hennoveltranslations-com",
+  "name": "Hennoveltranslations",
+  "lang": "en",
+  "home": "https://hennoveltranslations.com",
+  "host": "hennoveltranslations.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hikarinagi-org",
+  "name": "Hikarinagi",
+  "lang": "zh",
+  "home": "https://www.hikarinagi.org",
+  "host": "hikarinagi.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hiperdex-tv",
+  "name": "Hiperdex",
+  "lang": "en",
+  "home": "https://hiperdex.tv",
+  "host": "hiperdex.tv",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hivetoon-com",
+  "name": "HiveToon",
+  "lang": "en",
+  "home": "https://hivetoon.com",
+  "host": "hivetoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hivetoons-org",
+  "name": "Hive Scans",
+  "lang": "en",
+  "home": "https://hivetoons.org",
+  "host": "hivetoons.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hiveworkscomics-com",
+  "name": "Hiveworks Comics",
+  "lang": "en",
+  "home": "https://hiveworkscomics.com",
+  "host": "hiveworkscomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-holoearth-com",
+  "name": "HOLONOMETRIA",
+  "lang": "ja",
+  "home": "https://holoearth.com",
+  "host": "holoearth.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-honto-jp",
+  "name": "Honto",
+  "lang": "ja",
+  "home": "https://honto.jp",
+  "host": "honto.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hunlight-com",
+  "name": "HunLight",
+  "lang": "en",
+  "home": "https://hunlight.com",
+  "host": "hunlight.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hunlightcomics-com",
+  "name": "Hunlight Comics",
+  "lang": "en",
+  "home": "https://hunlightcomics.com",
+  "host": "hunlightcomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hxy4-com",
+  "name": "布丁漫画",
+  "lang": "zh",
+  "home": "https://hxy4.com",
+  "host": "hxy4.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-hyakuro-net",
+  "name": "Hyakuro Translations",
+  "lang": "en",
+  "home": "https://hyakuro.net",
+  "host": "hyakuro.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ichicomi-com",
+  "name": "Ichicomi",
+  "lang": "ja",
+  "home": "https://ichicomi.com",
+  "host": "ichicomi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-imanevilgod-com",
+  "name": "I'm An Evil God",
+  "lang": "en",
+  "home": "https://imanevilgod.com",
+  "host": "imanevilgod.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-immortalupdates-com",
+  "name": "ImmortalUpdates",
+  "lang": "en",
+  "home": "https://immortalupdates.com",
+  "host": "immortalupdates.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-infamous-scans-com",
+  "name": "InfamousScans",
+  "lang": "en",
+  "home": "https://infamous-scans.com",
+  "host": "infamous-scans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-infinite-scan-com",
+  "name": "Infinite-Scan",
+  "lang": "en",
+  "home": "https://www.infinite-scan.com",
+  "host": "infinite-scan.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-infinityscans-org",
+  "name": "InfinityScans",
+  "lang": "en",
+  "home": "https://infinityscans.org",
+  "host": "infinityscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-inkora-spacely-tech",
+  "name": "Inkora",
+  "lang": "en",
+  "home": "https://inkora.spacely.tech",
+  "host": "inkora.spacely.tech",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-inkreads-com",
+  "name": "InkReads",
+  "lang": "en",
+  "home": "https://inkreads.com",
+  "host": "inkreads.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-inkrush-site",
+  "name": "INKRUSH",
+  "lang": "en",
+  "home": "https://inkrush.site",
+  "host": "inkrush.site",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-isekaiscan-top",
+  "name": "IsekaiScan.top",
+  "lang": "en",
+  "home": "https://www.isekaiscan.top",
+  "host": "isekaiscan.top",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-itsyourightmanhua-com",
+  "name": "ItsYouRightManhua",
+  "lang": "en",
+  "home": "https://itsyourightmanhua.com",
+  "host": "itsyourightmanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-izneo-com",
+  "name": "izneo",
+  "lang": "en",
+  "home": "https://www.izneo.com/en/webtoon",
+  "host": "izneo.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-j-nbooks-jp",
+  "name": "Ruelle / Jardin",
+  "lang": "ja",
+  "home": "https://j-nbooks.jp/comic",
+  "host": "j-nbooks.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jagodibuja-com",
+  "name": "Jago Dibuja",
+  "lang": "en",
+  "home": "https://jagodibuja.com",
+  "host": "jagodibuja.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jestful-net",
+  "name": "Jestful",
+  "lang": "ja",
+  "home": "https://jestful.net",
+  "host": "jestful.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jisumanhuaa-com-cn",
+  "name": "极速漫画同名站",
+  "lang": "zh",
+  "home": "https://jisumanhuaa.com.cn",
+  "host": "jisumanhuaa.com.cn",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jjaptoon008-com",
+  "name": "짭툰",
+  "lang": "ko",
+  "home": "https://www.jjaptoon008.com",
+  "host": "jjaptoon008.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jmanga-cloud",
+  "name": "Jmanga",
+  "lang": "ja",
+  "home": "https://jmanga.cloud",
+  "host": "jmanga.cloud",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jolleycomics-com",
+  "name": "The Property of Hate",
+  "lang": "en",
+  "home": "https://jolleycomics.com",
+  "host": "jolleycomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-jumptoon-com",
+  "name": "Jump Toon",
+  "lang": "ja",
+  "home": "https://jumptoon.com",
+  "host": "jumptoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kadokawa-com-tw",
+  "name": "台灣角川",
+  "lang": "hant",
+  "home": "https://www.kadokawa.com.tw",
+  "host": "kadokawa.com.tw",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kagane-moe",
+  "name": "Kagane",
+  "lang": "en",
+  "home": "https://kagane.moe",
+  "host": "kagane.moe",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaliscan-com",
+  "name": "KaliScan",
+  "lang": "en",
+  "home": "https://kaliscan.com",
+  "host": "kaliscan.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaliscan-io",
+  "name": "kaliscan.io",
+  "lang": "en",
+  "home": "https://kaliscan.io",
+  "host": "kaliscan.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaliscans-org",
+  "name": "KaliScans.org (unoriginal)",
+  "lang": "en",
+  "home": "https://kaliscans.org",
+  "host": "kaliscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kansai-mag-garden-co-jp",
+  "name": "MagKan",
+  "lang": "ja",
+  "home": "https://kansai.mag-garden.co.jp",
+  "host": "kansai.mag-garden.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kappabeast-com",
+  "name": "Kappa Beast",
+  "lang": "en",
+  "home": "https://kappabeast.com",
+  "host": "kappabeast.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kaynscans-com",
+  "name": "Kayn Scans",
+  "lang": "en",
+  "home": "https://kaynscans.com",
+  "host": "kaynscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kencomics-com",
+  "name": "Ken Scans",
+  "lang": "en",
+  "home": "https://kencomics.com",
+  "host": "kencomics.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kenscans-com",
+  "name": "KenScans",
+  "lang": "en",
+  "home": "https://kenscans.com",
+  "host": "kenscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kewnscans-org",
+  "name": "Kewn Scans",
+  "lang": "en",
+  "home": "https://kewnscans.org",
+  "host": "kewnscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kimicomi-com",
+  "name": "KimiComi",
+  "lang": "ja",
+  "home": "https://kimicomi.com",
+  "host": "kimicomi.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kissmanga-in",
+  "name": "Kissmanga.in",
+  "lang": "en",
+  "home": "https://kissmanga.in",
+  "host": "kissmanga.in",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-klmanga-show",
+  "name": "Klmanga",
+  "lang": "ja",
+  "home": "https://klmanga.show",
+  "host": "klmanga.show",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-klraw-info",
+  "name": "KL Raw",
+  "lang": "ja",
+  "home": "https://www.klraw.info",
+  "host": "klraw.info",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-klto9-com",
+  "name": "Klto9",
+  "lang": "ja",
+  "home": "https://klto9.com",
+  "host": "klto9.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-klz9-com",
+  "name": "KissLove",
+  "lang": "ja",
+  "home": "https://klz9.com",
+  "host": "klz9.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kmanga-kodansha-com",
+  "name": "K Manga",
+  "lang": "en",
+  "home": "https://kmanga.kodansha.com",
+  "host": "kmanga.kodansha.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kmansin09-top",
+  "name": "Kmansin09",
+  "lang": "ja",
+  "home": "https://kmansin09.top",
+  "host": "kmansin09.top",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kokomangas-com",
+  "name": "KokoMangas",
+  "lang": "en",
+  "home": "https://kokomangas.com",
+  "host": "kokomangas.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-komiic-com",
+  "name": "Komiic",
+  "lang": "zh",
+  "home": "https://komiic.com",
+  "host": "komiic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-komiklab-com",
+  "name": "KomikLab",
+  "lang": "en",
+  "home": "https://komiklab.com",
+  "host": "komiklab.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-komix-to",
+  "name": "Komix",
+  "lang": "en",
+  "home": "https://komix.to",
+  "host": "komix.to",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-ksgroupscans-com",
+  "name": "KSGroupScans",
+  "lang": "en",
+  "home": "https://ksgroupscans.com",
+  "host": "ksgroupscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kumaraw-com",
+  "name": "Kumaraw",
+  "lang": "ja",
+  "home": "https://kumaraw.com",
+  "host": "kumaraw.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kunmanga-co-uk",
+  "name": "KunManga.co.uk",
+  "lang": "en",
+  "home": "https://www.kunmanga.co.uk",
+  "host": "kunmanga.co.uk",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kunmanga-com",
+  "name": "KunManga",
+  "lang": "en",
+  "home": "https://kunmanga.com",
+  "host": "kunmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kunmanga-online",
+  "name": "Kun Manga Online",
+  "lang": "en",
+  "home": "https://www.kunmanga.online",
+  "host": "kunmanga.online",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-kuramanga-com",
+  "name": "KuraManga",
+  "lang": "en",
+  "home": "https://kuramanga.com",
+  "host": "kuramanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lagoonscans-com",
+  "name": "Lagoon Scans",
+  "lang": "en",
+  "home": "https://lagoonscans.com",
+  "host": "lagoonscans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-laidbackscans-org",
+  "name": "LaidBackScans",
+  "lang": "en",
+  "home": "https://laidbackscans.org",
+  "host": "laidbackscans.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lazy-monki-scans-netlify-app",
+  "name": "Lazy Monki Scans",
+  "lang": "en",
+  "home": "https://lazy-monki-scans.netlify.app",
+  "host": "lazy-monki-scans.netlify.app",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-leslie-victims-pages-dev",
+  "name": "Leslie&Victims",
+  "lang": "en",
+  "home": "https://leslie-victims.pages.dev",
+  "host": "leslie-victims.pages.dev",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lezhin-com",
+  "name": "Lezhin Comics",
+  "lang": "ko",
+  "home": "https://www.lezhin.com",
+  "host": "lezhin.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lezhin-jp",
+  "name": "Lezhin Comics",
+  "lang": "ja",
+  "home": "https://lezhin.jp",
+  "host": "lezhin.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lezhinus-com",
+  "name": "Lezhin",
+  "lang": "en",
+  "home": "https://www.lezhinus.com",
+  "host": "lezhinus.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lhtranslation-net",
+  "name": "LHTranslation",
+  "lang": "en",
+  "home": "https://lhtranslation.net",
+  "host": "lhtranslation.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-likemanga-in",
+  "name": "LikeManga.in",
+  "lang": "en",
+  "home": "https://likemanga.in",
+  "host": "likemanga.in",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-likemanga-ink",
+  "name": "LikeManga",
+  "lang": "en",
+  "home": "https://likemanga.ink",
+  "host": "likemanga.ink",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-linkmanga-com",
+  "name": "LinkManga",
+  "lang": "en",
+  "home": "https://linkmanga.com",
+  "host": "linkmanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-liumanhua-com",
+  "name": "六漫画",
+  "lang": "zh",
+  "home": "https://www.liumanhua.com",
+  "host": "liumanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-loadingartist-com",
+  "name": "Loading Artist",
+  "lang": "en",
+  "home": "https://loadingartist.com",
+  "host": "loadingartist.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lolobun-com",
+  "name": "LoLoBun",
+  "lang": "en",
+  "home": "https://www.lolobun.com",
+  "host": "lolobun.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-love4u-net",
+  "name": "Love4u",
+  "lang": "ja",
+  "home": "https://love4u.net",
+  "host": "love4u.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lovesjane-site",
+  "name": "Lovesjane Scans",
+  "lang": "en",
+  "home": "https://lovesjane.site",
+  "host": "lovesjane.site",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lscomic-com",
+  "name": "LsComic",
+  "lang": "en",
+  "home": "https://lscomic.com",
+  "host": "lscomic.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-luacomic-org",
+  "name": "Lua Scans",
+  "lang": "en",
+  "home": "https://luacomic.org",
+  "host": "luacomic.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-luascans-com",
+  "name": "KaiScans",
+  "lang": "en",
+  "home": "https://luascans.com",
+  "host": "luascans.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-luffymanga-com",
+  "name": "LuffyManga",
+  "lang": "en",
+  "home": "https://luffymanga.com",
+  "host": "luffymanga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-lustoon-com",
+  "name": "LustToon",
+  "lang": "en",
+  "home": "https://lustoon.com",
+  "host": "lustoon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-luxmanga-net",
+  "name": "LuxManga",
+  "lang": "en",
+  "home": "https://luxmanga.net",
+  "host": "luxmanga.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-luxmanhwa-com",
+  "name": "LuxManga",
+  "lang": "en",
+  "home": "https://luxmanhwa.com",
+  "host": "luxmanhwa.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-2024manga-com",
+  "name": "熱辣漫畫",
+  "lang": "zh",
+  "home": "https://m.2024manga.com",
+  "host": "m.2024manga.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-bikamanhua-com",
+  "name": "哔咔漫画 (unoriginal)",
+  "lang": "zh",
+  "home": "https://m.bikamanhua.com",
+  "host": "m.bikamanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-dumanwu1-com",
+  "name": "读漫屋",
+  "lang": "zh",
+  "home": "https://m.dumanwu1.com",
+  "host": "m.dumanwu1.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-rumanhua-org",
+  "name": "如漫画 (unoriginal)",
+  "lang": "zh",
+  "home": "https://m.rumanhua.org",
+  "host": "m.rumanhua.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-rumanhua2-com",
+  "name": "如漫画",
+  "lang": "zh",
+  "home": "https://m.rumanhua2.com",
+  "host": "m.rumanhua2.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-xxiangmh-com-cn",
+  "name": "香香漫画候选",
+  "lang": "zh",
+  "home": "https://m.xxiangmh.com.cn",
+  "host": "m.xxiangmh.com.cn",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-m-zaimanhua-com",
+  "name": "再漫画轻小说",
+  "lang": "zh",
+  "home": "https://m.zaimanhua.com/pages/qing/qing",
+  "host": "m.zaimanhua.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-madarascans-net",
+  "name": "Madara Scans",
+  "lang": "en",
+  "home": "https://madarascans.net",
+  "host": "madarascans.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-magustoon-org",
+  "name": "Magus Manga",
+  "lang": "en",
+  "home": "https://magustoon.org",
+  "host": "magustoon.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mahoushoujobu-com",
+  "name": "Magical Translators",
+  "lang": "en",
+  "home": "https://mahoushoujobu.com",
+  "host": "mahoushoujobu.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-1001-com",
+  "name": "Manga1001",
+  "lang": "en",
+  "home": "https://manga-1001.com",
+  "host": "manga-1001.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-5-com",
+  "name": "Manga-5",
+  "lang": "ja",
+  "home": "https://manga-5.com",
+  "host": "manga-5.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-bay-biz",
+  "name": "Manga-Bay",
+  "lang": "en",
+  "home": "https://manga-bay.biz",
+  "host": "manga-bay.biz",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-mate-org",
+  "name": "MangaMate",
+  "lang": "ja",
+  "home": "https://manga-mate.org",
+  "host": "manga-mate.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-mee-jp",
+  "name": "MangaMee",
+  "lang": "ja",
+  "home": "https://manga-mee.jp",
+  "host": "manga-mee.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-meets-jp",
+  "name": "MangaMeets",
+  "lang": "ja",
+  "home": "https://manga-meets.jp",
+  "host": "manga-meets.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-no-com",
+  "name": "MangaNo",
+  "lang": "ja",
+  "home": "https://manga-no.com",
+  "host": "manga-no.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-one-com",
+  "name": "Manga One",
+  "lang": "ja",
+  "home": "https://manga-one.com",
+  "host": "manga-one.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-park-com",
+  "name": "Manga-Park",
+  "lang": "ja",
+  "home": "https://manga-park.com",
+  "host": "manga-park.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-up-com",
+  "name": "Manga UP! (Japan)",
+  "lang": "ja",
+  "home": "https://www.manga-up.com",
+  "host": "manga-up.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-zegra-com",
+  "name": "Manga Zegra",
+  "lang": "ja",
+  "home": "https://manga-zegra.com",
+  "host": "manga-zegra.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-bilibili-com",
+  "name": "哔哩哔哩漫画",
+  "lang": "zh",
+  "home": "https://manga.bilibili.com",
+  "host": "manga.bilibili.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-clone-army-org",
+  "name": "Clone Manga",
+  "lang": "en",
+  "home": "https://manga.clone-army.org",
+  "host": "manga.clone-army.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-d34d-one",
+  "name": "Monochrome Scans",
+  "lang": "en",
+  "home": "https://manga.d34d.one",
+  "host": "manga.d34d.one",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-fod-fujitv-co-jp",
+  "name": "FOD",
+  "lang": "ja",
+  "home": "https://manga.fod.fujitv.co.jp",
+  "host": "manga.fod.fujitv.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-honkaiimpact3-com",
+  "name": "Honkai Impact 3rd",
+  "lang": "en",
+  "home": "https://manga.honkaiimpact3.com",
+  "host": "manga.honkaiimpact3.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-line-me",
+  "name": "Line Manga",
+  "lang": "ja",
+  "home": "https://manga.line.me",
+  "host": "manga.line.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-madokami-al",
+  "name": "Madokami",
+  "lang": "en",
+  "home": "https://manga.madokami.al",
+  "host": "manga.madokami.al",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga-uno",
+  "name": "Manga.uno",
+  "lang": "en",
+  "home": "https://manga.uno",
+  "host": "manga.uno",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga1st-online",
+  "name": "Manga1st",
+  "lang": "en",
+  "home": "https://manga1st.online",
+  "host": "manga1st.online",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga2026-com",
+  "name": "熱辣漫畫",
+  "lang": "zh",
+  "home": "https://www.manga2026.com",
+  "host": "manga2026.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga4life-com",
+  "name": "Manga4Life",
+  "lang": "en",
+  "home": "https://manga4life.com",
+  "host": "manga4life.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manga68-com",
+  "name": "Manga68",
+  "lang": "en",
+  "home": "https://manga68.com",
+  "host": "manga68.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaaction-com",
+  "name": "MangaAction",
+  "lang": "en",
+  "home": "https://mangaaction.com",
+  "host": "mangaaction.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaapi-manhuaren-com",
+  "name": "漫画人",
+  "lang": "zh",
+  "home": "https://mangaapi.manhuaren.com",
+  "host": "mangaapi.manhuaren.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabats-com",
+  "name": "Mangabat",
+  "lang": "en",
+  "home": "https://www.mangabats.com",
+  "host": "mangabats.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangablaze-com",
+  "name": "MangaBlaze",
+  "lang": "en",
+  "home": "https://mangablaze.com",
+  "host": "mangablaze.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabob-com",
+  "name": "MangaBob",
+  "lang": "en",
+  "home": "https://mangabob.com",
+  "host": "mangabob.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabolt-com",
+  "name": "MangaBolt",
+  "lang": "en",
+  "home": "https://mangabolt.com",
+  "host": "mangabolt.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabox-me",
+  "name": "MangaBox",
+  "lang": "ja",
+  "home": "https://www.mangabox.me",
+  "host": "mangabox.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabu-jp",
+  "name": "MangaBu",
+  "lang": "ja",
+  "home": "https://mangabu.jp",
+  "host": "mangabu.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabuddy-com",
+  "name": "MangaBuddy",
+  "lang": "en",
+  "home": "https://mangabuddy.com",
+  "host": "mangabuddy.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangabz-com",
+  "name": "Mangabz",
+  "lang": "zh",
+  "home": "https://mangabz.com",
+  "host": "mangabz.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangacherri-com",
+  "name": "MangaCherri",
+  "lang": "en",
+  "home": "https://mangacherri.com",
+  "host": "mangacherri.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangacloud-org",
+  "name": "MangaCloud",
+  "lang": "en",
+  "home": "https://mangacloud.org",
+  "host": "mangacloud.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangacopy-com",
+  "name": "拷貝漫畫",
+  "lang": "zh",
+  "home": "https://www.mangacopy.com",
+  "host": "mangacopy.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangacultivator-com",
+  "name": "MangaCultivator",
+  "lang": "en",
+  "home": "https://mangacultivator.com",
+  "host": "mangacultivator.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangacute-com",
+  "name": "MangaCute",
+  "lang": "en",
+  "home": "https://mangacute.com",
+  "host": "mangacute.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangade-io",
+  "name": "MangaDE",
+  "lang": "en",
+  "home": "https://mangade.io",
+  "host": "mangade.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangadia-com",
+  "name": "MangaDia",
+  "lang": "en",
+  "home": "https://mangadia.com",
+  "host": "mangadia.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaeclipse-com",
+  "name": "Manga Eclipse",
+  "lang": "en",
+  "home": "https://mangaeclipse.com",
+  "host": "mangaeclipse.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaempress-com",
+  "name": "MangaEmpress",
+  "lang": "en",
+  "home": "https://mangaempress.com",
+  "host": "mangaempress.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangafenxi-net",
+  "name": "MangaFenxi",
+  "lang": "ja",
+  "home": "https://mangafenxi.net",
+  "host": "mangafenxi.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangafire-to",
+  "name": "MangaFire",
+  "lang": "en",
+  "home": "https://mangafire.to",
+  "host": "mangafire.to",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaforest-me",
+  "name": "MangaForest",
+  "lang": "en",
+  "home": "https://mangaforest.me",
+  "host": "mangaforest.me",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangafoxfull-com",
+  "name": "MangaFoxFull",
+  "lang": "en",
+  "home": "https://mangafoxfull.com",
+  "host": "mangafoxfull.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangafreak-online",
+  "name": "MangaFreak",
+  "lang": "en",
+  "home": "https://mangafreak.online",
+  "host": "mangafreak.online",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangago-fun",
+  "name": "MangaGo.fun",
+  "lang": "en",
+  "home": "https://www.mangago.fun",
+  "host": "mangago.fun",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangagojo-com",
+  "name": "MangaGojo",
+  "lang": "en",
+  "home": "https://mangagojo.com",
+  "host": "mangagojo.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangagoku-com",
+  "name": "Mangakakalot",
+  "lang": "en",
+  "home": "https://www.mangagoku.com",
+  "host": "mangagoku.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangahe-com",
+  "name": "MangaHe",
+  "lang": "en",
+  "home": "https://mangahe.com",
+  "host": "mangahe.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangahere-cc",
+  "name": "Mangahere",
+  "lang": "en",
+  "home": "https://www.mangahere.cc",
+  "host": "mangahere.cc",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangahome-com",
+  "name": "MangaHome",
+  "lang": "en",
+  "home": "https://www.mangahome.com",
+  "host": "mangahome.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangahot-jp",
+  "name": "Manga Hot",
+  "lang": "ja",
+  "home": "https://mangahot.jp",
+  "host": "mangahot.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangajp-top",
+  "name": "MangaJp",
+  "lang": "ja",
+  "home": "https://mangajp.top",
+  "host": "mangajp.top",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaka-cc",
+  "name": "MangaKa",
+  "lang": "en",
+  "home": "https://mangaka.cc",
+  "host": "mangaka.cc",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakakalot-gg",
+  "name": "Mangakakalot.gg",
+  "lang": "en",
+  "home": "https://www.mangakakalot.gg",
+  "host": "mangakakalot.gg",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakawaii-io",
+  "name": "MangaKawaii En",
+  "lang": "en",
+  "home": "https://www.mangakawaii.io",
+  "host": "mangakawaii.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakiss-org",
+  "name": "MangaKiss",
+  "lang": "en",
+  "home": "https://mangakiss.org",
+  "host": "mangakiss.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakoinu-com",
+  "name": "MangaKoinu",
+  "lang": "ja",
+  "home": "https://www.mangakoinu.com",
+  "host": "mangakoinu.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakoma01-com",
+  "name": "MangaKoma01",
+  "lang": "ja",
+  "home": "https://mangakoma01.com",
+  "host": "mangakoma01.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakomi-io",
+  "name": "MangaKomi",
+  "lang": "en",
+  "home": "https://mangakomi.io",
+  "host": "mangakomi.io",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangakuro-net",
+  "name": "MangaKuro",
+  "lang": "ja",
+  "home": "https://mangakuro.net",
+  "host": "mangakuro.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaleveling-com",
+  "name": "MangaLeveling",
+  "lang": "en",
+  "home": "https://mangaleveling.com",
+  "host": "mangaleveling.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangalt-jp",
+  "name": "Mangalt",
+  "lang": "ja",
+  "home": "https://mangalt.jp",
+  "host": "mangalt.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamachina-com",
+  "name": "MangaMachina",
+  "lang": "en",
+  "home": "https://mangamachina.com",
+  "host": "mangamachina.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamelon-com",
+  "name": "MangaMelon",
+  "lang": "en",
+  "home": "https://mangamelon.com",
+  "host": "mangamelon.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamillion-shueisha-co-jp",
+  "name": "Manga Million",
+  "lang": "en",
+  "home": "https://mangamillion.shueisha.co.jp",
+  "host": "mangamillion.shueisha.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamirai-com",
+  "name": "Manga Mirai",
+  "lang": "en",
+  "home": "https://mangamirai.com",
+  "host": "mangamirai.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamo-com",
+  "name": "Mangamo",
+  "lang": "en",
+  "home": "https://www.mangamo.com",
+  "host": "mangamo.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangamonk-com",
+  "name": "TrueManga",
+  "lang": "en",
+  "home": "https://mangamonk.com",
+  "host": "mangamonk.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manganato-gg",
+  "name": "MangaNato",
+  "lang": "en",
+  "home": "https://www.manganato.gg",
+  "host": "manganato.gg",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-manganow-to",
+  "name": "MangaNow",
+  "lang": "en",
+  "home": "https://manganow.to",
+  "host": "manganow.to",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaomega-com",
+  "name": "Manga Omega",
+  "lang": "en",
+  "home": "https://mangaomega.com",
+  "host": "mangaomega.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaonlineteam-com",
+  "name": "MangaManhua",
+  "lang": "en",
+  "home": "https://mangaonlineteam.com",
+  "host": "mangaonlineteam.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaowl-to",
+  "name": "MangaOwl.to",
+  "lang": "en",
+  "home": "https://mangaowl.to",
+  "host": "mangaowl.to",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaowlnet-com",
+  "name": "MangaOwlnet.com",
+  "lang": "en",
+  "home": "https://mangaowlnet.com",
+  "host": "mangaowlnet.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangapill-com",
+  "name": "MangaPill",
+  "lang": "en",
+  "home": "https://mangapill.com",
+  "host": "mangapill.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaplanet-com",
+  "name": "Manga Planet",
+  "lang": "en",
+  "home": "https://mangaplanet.com",
+  "host": "mangaplanet.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaplaza-com",
+  "name": "MangaPlaza",
+  "lang": "en",
+  "home": "https://mangaplaza.com",
+  "host": "mangaplaza.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaplus-creators-jp",
+  "name": "MANGA Plus Creators by SHUEISHA",
+  "lang": "en",
+  "home": "https://mangaplus-creators.jp",
+  "host": "mangaplus-creators.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaplus-shueisha-co-jp",
+  "name": "MANGA Plus by SHUEISHA",
+  "lang": "en",
+  "home": "https://mangaplus.shueisha.co.jp",
+  "host": "mangaplus.shueisha.co.jp",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangapuma-com",
+  "name": "MangaPuma",
+  "lang": "en",
+  "home": "https://mangapuma.com",
+  "host": "mangapuma.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangapure-net",
+  "name": "MangaPure",
+  "lang": "en",
+  "home": "https://mangapure.net",
+  "host": "mangapure.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaqueen-com",
+  "name": "MangaQueen",
+  "lang": "en",
+  "home": "https://mangaqueen.com",
+  "host": "mangaqueen.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaraw-co-uk",
+  "name": "MangaRaw",
+  "lang": "ja",
+  "home": "https://mangaraw.co.uk",
+  "host": "mangaraw.co.uk",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaraw-ink",
+  "name": "Mangaraw.ink",
+  "lang": "ja",
+  "home": "https://mangaraw.ink",
+  "host": "mangaraw.ink",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaread-co",
+  "name": "MangaRead.co",
+  "lang": "en",
+  "home": "https://mangaread.co",
+  "host": "mangaread.co",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangaread-org",
+  "name": "MangaRead.org",
+  "lang": "en",
+  "home": "https://www.mangaread.org",
+  "host": "mangaread.org",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangareader-in",
+  "name": "MangaReader.in",
+  "lang": "en",
+  "home": "https://mangareader.in",
+  "host": "mangareader.in",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangarockteam-com",
+  "name": "MangaRock",
+  "lang": "en",
+  "home": "https://mangarockteam.com",
+  "host": "mangarockteam.com",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ },
+ {
+  "id": "dir-mangarolls-net",
+  "name": "MangaRolls",
+  "lang": "en",
+  "home": "https://mangarolls.net",
+  "host": "mangarolls.net",
+  "theme": "directory",
+  "source": "站点目录（Keiyoushi/Mihon 汇总）"
+ }
+]

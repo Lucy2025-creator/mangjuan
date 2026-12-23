@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漫画与轻小说来源 · 漫卷</title>
+  <link rel="stylesheet" href="/style.css?v=20261221b">
+  <link rel="stylesheet" href="/dock.css?v=20261221b">
+  <link rel="stylesheet" href="/appearance.css?v=20261221b">
+  <script src="/appearance.js?v=20261221b"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">漫</span><span>漫卷</span></a>
+    <nav class="topbar-right" aria-label="导航">
+      <a class="action-link" href="/">搜漫画</a>
+      <a class="action-link" href="/settings">设置</a><a class="action-link" href="/reader">我的书架</a>
+    </nav>
+  </header>
+  <main class="page-shell inventory">
+    <h1>漫画与轻小说来源</h1>
+    <p class="intro" id="inventory-summary" role="status">正在加载来源清单…</p>
+    <p class="inventory-hint" id="inventory-health-actions" hidden></p>
+    <section id="inventory-coverage" class="side-card inventory-coverage" aria-label="完整内读核验" hidden></section>
+    <details class="side-card inventory-requested" open id="add-node-card">
+      <summary>接入新节点</summary>
+      <p class="inventory-hint">填一个漫画站域名，漫卷会现场跑四关：首页能开 → 站内搜得到 → 作品页有目录 → 首话有正文图。过了就永久加进来源表（存在本机 <code>sources-extra.json</code>），不用重启。适合 WordPress / Madara 这类结构规整的站；纯 JS 渲染的站过不了。</p>
+      <div class="discover-row">
+        <input type="text" id="discover-host" inputmode="url" autocomplete="off" spellcheck="false" placeholder="例如 mangakomi.com">
+        <button type="button" id="discover-run" class="action-button">探测并接入</button>
+      </div>
+      <p class="discover-state" id="discover-state" role="status" hidden></p>
+    </details>
+    <details class="side-card inventory-requested" id="source-packs-card">
+      <summary>来源包（3.10.0）</summary>
+      <p class="inventory-hint">来源包带版本号、固定 fixture 和可选 Python 适配器；导入、启停、导出都在这里。启停只影响搜索池，不删除来源记录；格式见 <code>source-packs/</code>。</p>
+      <p class="inventory-hint" id="source-packs-summary" role="status">正在读取来源包…</p>
+      <ul class="inventory-list" id="source-packs-list"></ul>
+      <div class="import-fields">
+        <input type="file" id="source-pack-file" accept=".json,application/json">
+        <button type="button" id="source-pack-import" class="action-button">导入来源包</button>
+      </div>
+      <p class="discover-state" id="source-pack-state" role="status" hidden></p>
+    </details>
+    <details class="side-card inventory-requested" id="import-card">
+      <summary>导入 Legado 书源</summary>
+      <p class="inventory-hint">选择社区 Legado / 阅读书源 JSON。漫卷只收 <b>GET 搜索</b>，每一条都会用下面的关键词现场搜一次，命中至少 2 条作品页才写进来源表；POST、JS、需要登录的源会被跳过。</p>
+      <div class="import-fields">
+        <input type="file" id="import-file" accept=".json,application/json">
+        <label class="inventory-field">验证词
+          <input type="text" id="import-query" value="斗破" maxlength="80">
+        </label>
+        <label class="inventory-field">语种
+          <select id="import-lang">
+            <option value="zh" selected>中文</option>
+            <option value="hant">繁中</option>
+            <option value="ja">日语</option>
+            <option value="ko">韩语</option>
+            <option value="en">英语</option>
+            <option value="th">泰语</option>
+            <option value="fr">法语</option>
+          </select>
+        </label>
+        <button type="button" id="import-run" class="action-button">验证并导入</button>
+      </div>
+      <p class="discover-state" id="import-state" role="status" hidden></p>
+    </details>
+    <p class="inventory-references" id="inventory-references"></p>
+    <details class="side-card inventory-requested">
+      <summary>点名网站的核验状态</summary>
+      <ul id="requested-sites"></ul>
+    </details>
+    <div class="inventory-filters" role="search">
+      <label class="search-box">
+        <input type="search" id="source-query" aria-label="搜索站名、域名或出处" placeholder="搜索站名、域名或出处">
+      </label>
+      <label class="inventory-field">语种
+        <select id="source-language"><option value="">全部</option></select>
+      </label>
+      <label class="inventory-field">置信度
+        <select id="source-confidence">
+          <option value="">全部</option>
+          <option value="high">高置信（85+）</option>
+          <option value="medium">中置信（70–84）</option>
+          <option value="low">低置信（&lt;70）</option>
+        </select>
+      </label>
+      <label class="inventory-field">接入状态
+        <select id="source-status">
+          <option value="">全部</option>
+          <option value="reader">支持内读</option>
+          <option value="search">已接入搜索</option>
+          <option value="preferred">优先搜索</option>
+          <option value="healthy">运行健康 ≥80%</option>
+          <option value="failing">连续失败 ≥2</option>
+          <option value="candidate">候选站点</option>
+        </select>
+      </label>
+      <label class="inventory-field">实测词
+        <input type="text" id="source-audit-query" value="海贼王" maxlength="60" placeholder="用这部作品实测">
+      </label>
+    </div>
+    <div class="inventory-bulk">
+      <button type="button" id="audit-all-run" class="action-button">批量实测前 120 个优先源</button>
+      <button type="button" id="audit-all-full" class="action-button">全量巡检全部来源</button>
+      <span class="inventory-bulk-state" id="audit-all-state" role="status">每源跑搜索→目录→首话→首图；后台执行，可继续浏览。</span>
+    </div>
+    <p class="inventory-count" id="inventory-count" role="status"></p>
+    <ul class="inventory-list" id="site-list"></ul>
+    <nav class="inventory-pagination" id="inventory-pagination" aria-label="来源列表分页" hidden>
+      <button class="action-button" id="sites-previous" type="button">‹ 上一页</button>
+      <span id="sites-page"></span>
+      <button class="action-button" id="sites-next" type="button">下一页 ›</button>
+    </nav>
+  </main>
+  <script src="/sources.js?v=20261221b" defer></script>
+  <script src="/dock.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

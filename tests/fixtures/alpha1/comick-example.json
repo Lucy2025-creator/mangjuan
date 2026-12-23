@@ -1,0 +1,10 @@
+{
+  "id": "comick-example",
+  "category": "comic-json-module",
+  "module": "comick",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "comick", "attribute": "_json", "kind": "json"},
+  "payload": [{"slug": "one-piece", "title": "One Piece"}],
+  "expect": {"min_rows": 1, "home": "https://comick.live", "title_contains": "One Piece", "url_contains": "/comic/one-piece"},
+  "notes": "专用 Comic JSON 模块：搜索接口返回列表，slug 拼作品页。"
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ws-legado-m-zhangyue-com",
+    "name": "掌阅小说⭐",
+    "lang": "zh",
+    "home": "http://m.zhangyue.com",
+    "host": "m.zhangyue.com",
+    "theme": "legado",
+    "search_url": "http://m.zhangyue.com/search?keyWord={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-htqyy-com",
+    "name": "听音乐™🎧",
+    "lang": "zh",
+    "home": "http://www.htqyy.com",
+    "host": "htqyy.com",
+    "theme": "legado",
+    "search_url": "http://www.htqyy.com/home/search?wd={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-lrts-me",
+    "name": "懒人网™🎧",
+    "lang": "zh",
+    "home": "http://www.lrts.me",
+    "host": "lrts.me",
+    "theme": "legado",
+    "search_url": "http://www.lrts.me/search/book/1/{query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-hongxiu-com",
+    "name": "红袖添香💝",
+    "lang": "zh",
+    "home": "https://www.hongxiu.com",
+    "host": "hongxiu.com",
+    "theme": "legado",
+    "search_url": "https://www.hongxiu.com/search?kw={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-kujiang-com",
+    "name": "酷匠网",
+    "lang": "zh",
+    "home": "http://www.kujiang.com",
+    "host": "kujiang.com",
+    "theme": "legado",
+    "search_url": "http://www.kujiang.com/search?keyword={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-m-qidian-com",
+    "name": "起点手机版💯",
+    "lang": "zh",
+    "home": "https://m.qidian.com",
+    "host": "m.qidian.com",
+    "theme": "legado",
+    "search_url": "https://m.qidian.com/search?kw={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-tw-hjwzw-com",
+    "name": "黄金屋中文",
+    "lang": "zh",
+    "home": "https://tw.hjwzw.com",
+    "host": "tw.hjwzw.com",
+    "theme": "legado",
+    "search_url": "https://tw.hjwzw.com/List/{query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-shubl-com",
+    "name": "书耽",
+    "lang": "zh",
+    "home": "https://www.shubl.com",
+    "host": "shubl.com",
+    "theme": "legado",
+    "search_url": "https://www.shubl.com/index/get_search_book_list/{query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-xxsy-net",
+    "name": "潇湘书院",
+    "lang": "zh",
+    "home": "https://xxsy.net",
+    "host": "xxsy.net",
+    "theme": "legado",
+    "search_url": "https://www.xxsy.net/search?s_wd={query}&pn=1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-m-shubl-com",
+    "name": "书耽手机版",
+    "lang": "zh",
+    "home": "https://m.shubl.com",
+    "host": "m.shubl.com",
+    "theme": "legado",
+    "search_url": "https://m.shubl.com/index/search_book?key={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-allcp-net",
+    "name": "青花鱼养殖交流论坛",
+    "lang": "zh",
+    "home": "https://allcp.net",
+    "host": "allcp.net",
+    "theme": "legado",
+    "search_url": "https://allcp.net/search.php?searchsubmit=yes&mod=forum&srchtype=title&srhfid=&srhlocality=forum::index&srchtxt={query}&searchsubmit=true",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-hxspp-com",
+    "name": "H小说吧🔞",
+    "lang": "zh",
+    "home": "http://hxspp.com/",
+    "host": "hxspp.com",
+    "theme": "legado",
+    "search_url": "http://hxspp.com/plus/search.php?keyword={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-xiang5-com",
+    "name": "香网",
+    "lang": "zh",
+    "home": "http://www.xiang5.com",
+    "host": "xiang5.com",
+    "theme": "legado",
+    "search_url": "http://www.xiang5.com/search.php?keyword={query}&page=1&over=&orderby=&page=1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-ireader-com",
+    "name": "掌阅书城",
+    "lang": "zh",
+    "home": "http://www.ireader.com",
+    "host": "ireader.com",
+    "theme": "legado",
+    "search_url": "http://www.ireader.com/index.php?ca=search.index&keyword={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-book-sfacg-com",
+    "name": "SF·轻",
+    "lang": "zh",
+    "home": "https://book.sfacg.com",
+    "host": "book.sfacg.com",
+    "theme": "legado",
+    "search_url": "http://s.sfacg.com/?Key={query}&S=1&SS=0",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-jjwxc-net",
+    "name": "晋江文学💯",
+    "lang": "zh",
+    "home": "http://www.jjwxc.net",
+    "host": "jjwxc.net",
+    "theme": "legado",
+    "search_url": "http://www.jjwxc.net/bookbase.php?{query}words={query}&page=1",
+    "charset": "gbk"
+  },
+  {
+    "id": "ws-legado-m-zhulang-com",
+    "name": "逐浪网[qa455355]",
+    "lang": "zh",
+    "home": "https://m.zhulang.com",
+    "host": "m.zhulang.com",
+    "theme": "legado",
+    "search_url": "https://m.zhulang.com/search/index.html?k={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-gexingshuo-com",
+    "name": "个性说网💌",
+    "lang": "zh",
+    "home": "https://www.gexingshuo.com",
+    "host": "gexingshuo.com",
+    "theme": "legado",
+    "search_url": "https://www.gexingshuo.com/search/{query}/1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-aliwx-com-cn",
+    "name": "阿里文学💯",
+    "lang": "zh",
+    "home": "http://www.aliwx.com.cn",
+    "host": "aliwx.com.cn",
+    "theme": "legado",
+    "search_url": "http://www.aliwx.com.cn/search?keyword={query}&page=1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-aaread-club",
+    "name": "疯情阅读2",
+    "lang": "zh",
+    "home": "https://www.aaread.club",
+    "host": "aaread.club",
+    "theme": "legado",
+    "search_url": "https://aaread.club/search?kw={query}&pageNum=1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-esjzone-cc",
+    "name": "轻· ESJ",
+    "lang": "zh",
+    "home": "https://www.esjzone.cc",
+    "host": "esjzone.cc",
+    "theme": "legado",
+    "search_url": "https://www.esjzone.cc/tags/{query}/",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-dglake-com",
+    "name": "畅阅小说网™九天之狼",
+    "lang": "zh",
+    "home": "http://www.dglake.com",
+    "host": "dglake.com",
+    "theme": "legado",
+    "search_url": "http://www.dglake.com/home/search@action=search&q={query}",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-ckxsw-com",
+    "name": "创客小说网",
+    "lang": "zh",
+    "home": "https://www.ckxsw.com",
+    "host": "ckxsw.com",
+    "theme": "legado",
+    "search_url": "https://www.ckxsw.com/modules/article/search.php@{query}={query}",
+    "charset": "gbk"
+  },
+  {
+    "id": "ws-legado-mingzw-net",
+    "name": "明智屋™九天之狼",
+    "lang": "zh",
+    "home": "http://www.mingzw.net",
+    "host": "mingzw.net",
+    "theme": "legado",
+    "search_url": "http://www.mingzw.net/mzwlist/{query}_1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-m-douban-com",
+    "name": "豆瓣书评",
+    "lang": "zh",
+    "home": "https://m.douban.com",
+    "host": "m.douban.com",
+    "theme": "legado",
+    "search_url": "https://m.douban.com/search/?query={query}&type=book",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-iyoule-com",
+    "name": "有乐中文",
+    "lang": "zh",
+    "home": "http://www.iyoule.com/shuku.html",
+    "host": "iyoule.com",
+    "theme": "legado",
+    "search_url": "http://www.iyoule.com/search_new.php?q={query}&p=&pagenum=1",
+    "charset": "utf-8"
+  },
+  {
+    "id": "ws-legado-yamibo-com",
+    "name": "百合会",
+    "lang": "zh",
+    "home": "https://www.yamibo.com/site/novel",
+    "host": "yamibo.com",
+    "theme": "legado",
+    "search_url": "https://www.yamibo.com/search/novel?SearchForm%5Bkeyword%5D={query}&page=1",
+    "charset": "utf-8"
+  }
+]

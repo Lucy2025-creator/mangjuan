@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ws-inv-amangaplanet-com-tr",
+    "name": "Amanga Planet",
+    "lang": "tr",
+    "home": "https://www.amangaplanet.com.tr",
+    "host": "amangaplanet.com.tr",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-flash-manga-net",
+    "name": "Flash-Manga",
+    "lang": "th",
+    "home": "https://www.flash-manga.net",
+    "host": "flash-manga.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-god-doujin-com",
+    "name": "God-Doujin",
+    "lang": "th",
+    "home": "https://god-doujin.com",
+    "host": "god-doujin.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-holyscans-com-tr",
+    "name": "Holy Scans",
+    "lang": "tr",
+    "home": "https://holyscans.com.tr",
+    "host": "holyscans.com.tr",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-juinjutsureader-ovh",
+    "name": "Juin Jutsu Team Reader",
+    "lang": "it",
+    "home": "https://www.juinjutsureader.ovh",
+    "host": "juinjutsureader.ovh",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-lelscanfr-com",
+    "name": "Lelscan-VF",
+    "lang": "fr",
+    "home": "https://www.lelscanfr.com",
+    "host": "lelscanfr.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-latazamediollena-es",
+    "name": "La Taza Medio Llena",
+    "lang": "es",
+    "home": "https://www.latazamediollena.es",
+    "host": "latazamediollena.es",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-leer-lectovela-com",
+    "name": "Miau Scan",
+    "lang": "es",
+    "home": "https://leer.lectovela.com",
+    "host": "leer.lectovela.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-maid-my-id",
+    "name": "Maid - Manga",
+    "lang": "id",
+    "home": "https://www.maid.my.id",
+    "host": "maid.my.id",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-legionscans-com",
+    "name": "Cerberus Series",
+    "lang": "es",
+    "home": "https://legionscans.com/wp",
+    "host": "legionscans.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-manga-honkaiimpact3-com",
+    "name": "Honkai Impact 3rd",
+    "lang": "en",
+    "home": "https://manga.honkaiimpact3.com",
+    "host": "manga.honkaiimpact3.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangadusleri-mom",
+    "name": "Mangadusleri",
+    "lang": "tr",
+    "home": "https://mangadusleri.mom",
+    "host": "mangadusleri.mom",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangamulti-com",
+    "name": "Manga Multi",
+    "lang": "tr",
+    "home": "https://www.mangamulti.com",
+    "host": "mangamulti.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangaonline-fun",
+    "name": "MangaOnline.fun",
+    "lang": "en",
+    "home": "https://mangaonline.fun",
+    "host": "mangaonline.fun",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangapanda-onl",
+    "name": "MangaPanda.onl",
+    "lang": "en",
+    "home": "https://mangapanda.onl",
+    "host": "mangapanda.onl",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangaclub-net",
+    "name": "Manga Club",
+    "lang": "ar",
+    "home": "https://www.mangaclub.net",
+    "host": "mangaclub.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangarama-com-ua",
+    "name": "Mangarama",
+    "lang": "uk",
+    "home": "https://mangarama.com.ua",
+    "host": "mangarama.com.ua",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-ntr-manga-net",
+    "name": "NTR-Manga",
+    "lang": "th",
+    "home": "https://www.ntr-manga.net",
+    "host": "ntr-manga.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-onepiece-tube",
+    "name": "OnePiece-Tube",
+    "lang": "de",
+    "home": "https://onepiece.tube",
+    "host": "onepiece.tube",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-onma-me",
+    "name": "مانجا اون لاين",
+    "lang": "ar",
+    "home": "https://www.onma.me",
+    "host": "onma.me",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-nelomanga-net",
+    "name": "MangaNelo",
+    "lang": "en",
+    "home": "https://www.nelomanga.net",
+    "host": "nelomanga.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-raw1001-net",
+    "name": "Raw1001",
+    "lang": "ja",
+    "home": "https://raw1001.net",
+    "host": "raw1001.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-rawkuro-net",
+    "name": "RawKuro",
+    "lang": "ja",
+    "home": "https://rawkuro.net",
+    "host": "rawkuro.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-qtoon-org",
+    "name": "Qtoon (unoriginal)",
+    "lang": "en",
+    "home": "https://qtoon.org",
+    "host": "qtoon.org",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-razure-org",
+    "name": "Razure",
+    "lang": "en",
+    "home": "https://razure.org",
+    "host": "razure.org",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-tongli-com-tw",
+    "name": "東立出版",
+    "lang": "hant",
+    "home": "https://www.tongli.com.tw",
+    "host": "tongli.com.tw",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-webnovel-com",
+    "name": "WebNovel",
+    "lang": "en",
+    "home": "https://www.webnovel.com",
+    "host": "webnovel.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-ykmh-net",
+    "name": "优酷漫画",
+    "lang": "zh",
+    "home": "https://www.ykmh.net",
+    "host": "ykmh.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-ww4-readsololeveling-org",
+    "name": "Read Solo Leveling Manga Manhwa Online",
+    "lang": "en",
+    "home": "https://ww4.readsololeveling.org",
+    "host": "ww4.readsololeveling.org",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-yuri-online-com",
+    "name": "Yuri-Online",
+    "lang": "es",
+    "home": "https://yuri-online.com",
+    "host": "yuri-online.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-yurionair-top",
+    "name": "Yuri on Air",
+    "lang": "pt-BR",
+    "home": "https://yurionair.top",
+    "host": "yurionair.top",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-zazamanga-com",
+    "name": "Zazamanga",
+    "lang": "en",
+    "home": "https://www.zazamanga.com",
+    "host": "zazamanga.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-xiaoaitoon-org-tr",
+    "name": "Xiaoaitoon",
+    "lang": "tr",
+    "home": "https://xiaoaitoon.org.tr",
+    "host": "xiaoaitoon.org.tr",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-zonatmo-org",
+    "name": "ZonaTMO.org (unoriginal)",
+    "lang": "es",
+    "home": "https://zonatmo.org",
+    "host": "zonatmo.org",
+    "theme": "inventory"
+  }
+]

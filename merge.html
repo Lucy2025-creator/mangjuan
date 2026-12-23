@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b0e">
+  <title>跨源聚合 · 漫卷</title>
+  <link rel="stylesheet" href="/style.css?v=20261221b">
+  <style>
+    .merge-shell{max-width:1060px;margin:auto;padding:26px 22px 120px}
+    .merge-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .merge-head h1{font-size:26px;margin:0;background:linear-gradient(100deg,#f2fffb,#7ce9c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .merge-note{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.7}
+    .merge-form{display:flex;gap:8px;margin-bottom:18px}
+    .merge-form input{flex:1;height:46px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(16,23,27,.8);color:var(--text);padding:0 14px;font:inherit;transition:border-color .25s,box-shadow .25s}
+    .merge-form input:focus{outline:none;border-color:rgba(110,242,196,.6);box-shadow:0 0 0 3px rgba(110,242,196,.1)}
+    .merge-form button{height:46px;background:linear-gradient(135deg,#9dffd9,#52d9ab);color:#042019;border:0;border-radius:11px;padding:0 20px;font:650 13px var(--sans);cursor:pointer;transition:transform .25s var(--ease-spring),box-shadow .25s}
+    .merge-form button:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(60,220,170,.3)}
+    .merge-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+    .merge-summary{font-size:12px;color:var(--muted)}
+    .merge-summary strong{color:var(--accent);font-size:15px;margin-right:6px}
+    .merge-tools{display:flex;gap:6px}
+    .merge-tools button,.savebar button,.alt-btn,.cov-card{transition:all .25s var(--ease)}
+    .merge-tools button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#b9cbc8;border-radius:8px;padding:6px 11px;font:11px var(--sans);cursor:pointer}
+    .merge-tools button:hover{border-color:rgba(110,242,196,.45);color:#e6fff7}
+    .cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:18px}
+    .cov-card{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025);padding:10px 12px 10px 38px;cursor:pointer;text-align:left;color:var(--text);font:inherit}
+    .cov-card:hover{border-color:rgba(110,242,196,.4);background:rgba(110,242,196,.05)}
+    .cov-card.off{opacity:.42;filter:saturate(.4)}
+    .cov-card .tick{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:5px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:11px;color:#042019;background:transparent}
+    .cov-card:not(.off) .tick{background:linear-gradient(135deg,#9dffd9,#52d9ab);border-color:transparent}
+    .cov-card strong{font-size:12.5px}
+    .cov-card small{font-size:10px;color:var(--muted);font-family:var(--mono)}
+    .merge-list{display:flex;flex-direction:column;gap:4px}
+    .merge-row{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.06);border-radius:9px;background:rgba(255,255,255,.022);padding:7px 10px;color:var(--text)}
+    .merge-row:hover{border-color:rgba(110,242,196,.32);background:rgba(110,242,196,.04)}
+    .merge-row.off{opacity:.35}
+    .merge-check{width:16px;height:16px;flex:none;accent-color:#6ef2c4;cursor:pointer}
+    .merge-num{font-family:var(--mono);font-size:10px;color:var(--accent);min-width:40px}
+    .merge-title{flex:1;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .merge-src{font-size:9.5px;color:#9fb6b1;background:rgba(255,255,255,.05);border-radius:5px;padding:2px 7px;white-space:nowrap}
+    .alt-btn{border:1px solid rgba(169,184,255,.25);background:rgba(169,184,255,.08);color:#cdd6ff;border-radius:6px;padding:2px 7px;font-size:9.5px;cursor:pointer;white-space:nowrap}
+    .alt-btn:hover{background:rgba(169,184,255,.18);border-color:rgba(169,184,255,.5)}
+    .merge-status{color:var(--muted);font-size:13px;padding:16px 0}
+    .merge-status.error{color:#ffb4a8}
+    .savebar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);z-index:50;display:flex;align-items:center;gap:18px;padding:12px 16px;border-radius:16px;border:1px solid rgba(110,242,196,.28);background:rgba(12,18,21,.92);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:all .35s var(--ease)}
+    .savebar.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+    .savebar strong{display:block;font-size:13px}
+    .savebar small{display:block;font-size:10px;color:var(--muted)}
+    .savebar button{height:40px;border:0;border-radius:10px;padding:0 18px;background:linear-gradient(135deg,#9dffd9,#52d9ab);color:#042019;font:650 13px var(--sans);cursor:pointer}
+    .savebar button:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(60,220,170,.3)}
+    .savebar button:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+    .savebar a{color:var(--accent);font-size:11px;text-decoration:none}
+    @media(max-width:640px){.merge-shell{padding:18px 13px 120px}.cov{grid-template-columns:1fr 1fr}.merge-title{font-size:12px}.savebar{width:calc(100% - 24px);gap:10px}.savebar small{display:none}}
+  </style>
+  <link rel="stylesheet" href="/dock.css?v=20261221b">
+  <link rel="stylesheet" href="/appearance.css?v=20261221b">
+  <script src="/appearance.js?v=20261221b"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">漫</span><span>漫卷</span></a>
+    <div class="topbar-right"><a class="action-link" href="/">搜索</a><a class="action-link" href="/sources">来源</a><a class="action-link" href="/settings">设置</a></div>
+  </header>
+  <main class="merge-shell">
+    <div class="merge-head"><h1>跨源聚合</h1></div>
+    <p class="merge-note">勾选你信任的来源，再挑想保留的章节；同一话在多个站有更新进度时，可以逐话换源。确认后存成一本独立的新书，封面默认取第一个来源，书名保持不变。</p>
+    <form class="merge-form" id="merge-form">
+      <input id="merge-title" type="search" placeholder="输入作品名，如：海贼王" required>
+      <button type="submit">聚合</button>
+    </form>
+    <div class="merge-toolbar" id="merge-toolbar" hidden>
+      <div class="merge-summary"><strong id="merge-count">0</strong><span id="merge-src-count"></span></div>
+      <div class="merge-tools"><button type="button" id="select-all">全选</button><button type="button" id="select-none">全不选</button></div>
+    </div>
+    <div id="merge-status" class="merge-status"></div>
+    <div id="merge-cov" class="cov"></div>
+    <div id="merge-list" class="merge-list"></div>
+    <div class="savebar" id="merge-savebar">
+      <div><strong>存为独立新书</strong><small id="save-note">封面取第一个来源 · 书名保持不变</small></div>
+      <button type="button" id="save-book">保存到书架</button>
+      <a id="saved-link" href="/reader" hidden>已保存，去书架 →</a>
+    </div>
+  </main>
+  <script src="/merge.js?v=20261221b" defer></script>
+  <script src="/dock.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

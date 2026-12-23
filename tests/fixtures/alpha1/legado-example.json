@@ -1,0 +1,10 @@
+{
+  "id": "legado-example",
+  "category": "legado",
+  "module": "legado",
+  "search": {"func": "search", "kwargs": {"query": "Solo Leveling", "home": "https://legado.example.com", "search_url": "/search?q={{key}},{'method':'GET'}", "charset": "utf-8"}},
+  "transport": {"module": "providers", "attribute": "fetch", "kind": "response-html"},
+  "payload": "<html><body><a href=\"/book/1/\">Solo Leveling</a><a href=\"/search\">Search</a></body></html>",
+  "expect": {"min_rows": 1, "home": "https://legado.example.com", "title_contains": "Solo Leveling", "url_contains": "/book/1/"},
+  "notes": "Legado 书源：GET 搜索页 → 结果链接（查询词需命中标题或链接）。"
+}

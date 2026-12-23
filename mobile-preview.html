@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>漫卷 · 手机视口预览</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0c0e0f;color:#d7d6cb;font:13px/1.5 system-ui,"Segoe UI",sans-serif;padding:18px}
+  h1{font-size:15px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+  .hint{color:#8a8a80;font-size:11px;margin:0 0 18px}
+  .rig{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+  .device{background:#15181a;border:1px solid #2b2f31;border-radius:26px;padding:10px}
+  .device>figcaption{font:10px/1.6 ui-monospace,monospace;color:#8f9086;text-align:center;letter-spacing:.05em}
+  iframe{display:block;border:0;border-radius:16px;background:#141719}
+</style>
+</head>
+<body>
+<h1>漫卷 · 手机视口预览</h1>
+<p class="hint">iframe 宽度即真实 CSS 视口，用来看 390 / 360 / 430 三档下的排版。改完样式刷新本页即可。</p>
+<div class="rig">
+  <figure class="device"><iframe src="/?preview=390" width="390" height="844" loading="eager"></iframe><figcaption>390×844 · iPhone 14</figcaption></figure>
+  <figure class="device"><iframe src="/?preview=360" width="360" height="800" loading="eager"></iframe><figcaption>360×800 · Android 常见</figcaption></figure>
+  <figure class="device"><iframe src="/?preview=430" width="430" height="932" loading="eager"></iframe><figcaption>430×932 · Pro Max</figcaption></figure>
+</div>
+</body>
+</html>
+
+
+
+
+
+

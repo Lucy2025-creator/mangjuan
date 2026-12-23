@@ -1,0 +1,13 @@
+{
+  "id": "wpsites-example",
+  "category": "generic-wp",
+  "module": "wpsites",
+  "search": {"func": "search", "kwargs": {"query": "One Piece", "home": "https://example.com", "fast": true}},
+  "transport": {"module": "wpsites", "attribute": "fetch_html", "kind": "raw-html"},
+  "extra_transport": [
+    {"module": "wpsites", "attribute": "rest_search", "kind": "constant", "payload": []}
+  ],
+  "payload": "<html><body><a href=\"/en/manga/one-piece/\">One Piece</a><a href=\"/about/\">About</a></body></html>",
+  "expect": {"min_rows": 1, "home": "https://example.com", "title_contains": "One Piece", "url_contains": "/manga/one-piece/"},
+  "notes": "generic/WordPress/Madara 主题：HTML 锚点解析（相对链接保留、同站放行）。"
+}

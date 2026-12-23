@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+translation-cache/
+models/
+library/
+ollama.log
+.dsh-meow/
+.test-tmp/

@@ -1,0 +1,10 @@
+{
+  "id": "novelfull-example",
+  "category": "novel-html-module",
+  "module": "novelfull",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "fetch", "kind": "response-html"},
+  "payload": "<html><body><h3 class=\"truyen-title\"><a href=\"/one-piece.html\" title=\"One Piece\">One Piece</a></h3></body></html>",
+  "expect": {"min_rows": 1, "home": "https://novelfull.com", "title_contains": "One Piece", "url_contains": "/one-piece.html"},
+  "notes": "英文小说聚合站：truyen-title 正则提取 slug 与书名。"
+}

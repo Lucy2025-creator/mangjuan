@@ -1,0 +1,59 @@
+:root{--season-ice:#9de9ff;--season-violet:#bbadff}
+.season-shell{padding-bottom:120px}
+.season-hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin:34px 0 28px;padding:34px 36px;border:1px solid var(--glass-stroke,rgba(255,255,255,.13));border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.022) 52%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 80px rgba(0,0,0,.22);overflow:hidden;-webkit-backdrop-filter:blur(calc(var(--glass-strength,72)*.28px)) saturate(150%);backdrop-filter:blur(calc(var(--glass-strength,72)*.28px)) saturate(150%)}
+.season-hero:before{content:"";position:absolute;width:420px;height:420px;right:-100px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(157,233,255,.16),transparent 68%);pointer-events:none}
+.season-hero-copy{position:relative;z-index:1;max-width:720px}
+.season-hero h1{font-size:clamp(30px,4.8vw,54px);margin:7px 0 10px;letter-spacing:-.05em}
+.season-hero h1>span{background:linear-gradient(100deg,var(--season-ice),#fff 45%,var(--season-violet));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:mjTextFlow 9s ease-in-out infinite}
+.season-hero p{color:var(--muted);font-size:13px;max-width:600px;margin:0 0 18px}
+.season-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.season-controls label{display:flex;align-items:center;gap:9px;font:10px var(--mono);color:var(--muted);letter-spacing:.04em}
+.season-controls select{height:36px;border:1px solid var(--glass-stroke,rgba(255,255,255,.15));border-radius:99px;background:rgba(255,255,255,.08);color:var(--text);padding:0 14px;font:12px var(--sans)}
+.season-refresh,.season-back{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;border:1px solid var(--glass-stroke,rgba(255,255,255,.15));background:rgba(255,255,255,.06);color:var(--text);font:600 12px var(--sans);text-decoration:none;cursor:pointer}
+.season-refresh:hover,.season-back:hover{border-color:var(--season-ice);color:var(--season-ice)}
+.season-back{background:var(--accent);border-color:transparent;color:#10251d}
+.season-meta{margin-top:13px;font:9px var(--mono);color:var(--muted);letter-spacing:.06em}
+.season-orbit{position:relative;height:240px;pointer-events:none}
+.season-orbit span{position:absolute;left:50%;top:50%;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:translate(-50%,-50%)}
+.season-orbit span:nth-child(1){width:220px;height:220px;animation:seasonSpin 22s linear infinite}
+.season-orbit span:nth-child(2){width:160px;height:160px;border-color:rgba(157,233,255,.25);animation:seasonSpin 15s linear infinite reverse}
+.season-orbit span:nth-child(3){width:52px;height:52px;background:radial-gradient(circle at 35% 30%,#fff,rgba(157,233,255,.25));border:0;box-shadow:0 0 50px rgba(157,233,255,.25);animation:seasonPulse 4s ease-in-out infinite}
+@keyframes seasonSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes seasonPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.75}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+.season-body{position:relative}
+.season-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.season-stats{font:10px var(--mono);color:var(--muted);letter-spacing:.04em}
+.season-stats strong{color:var(--season-ice);font-size:13px;margin:0 4px}
+.season-filter{display:flex;gap:5px;padding:4px;border:1px solid var(--glass-stroke,rgba(255,255,255,.1));border-radius:99px;background:rgba(255,255,255,.04)}
+.season-filter button{border:0;background:transparent;color:var(--muted);border-radius:99px;padding:6px 12px;font:11px var(--sans);cursor:pointer}
+.season-filter button.active{background:rgba(157,233,255,.16);color:var(--season-ice)}
+.season-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px}
+.season-card{display:flex;flex-direction:column;border:1px solid var(--glass-stroke,rgba(255,255,255,.11));border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 36px rgba(0,0,0,.16);overflow:hidden;-webkit-backdrop-filter:blur(calc(var(--glass-strength,72)*.22px)) saturate(140%);backdrop-filter:blur(calc(var(--glass-strength,72)*.22px)) saturate(140%);transition:transform .24s,border-color .24s}
+.season-card:hover{transform:translateY(-3px);border-color:rgba(157,233,255,.35)}
+.season-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1b2426}
+.season-cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:radial-gradient(circle at 28% 22%,rgba(157,233,255,.22),transparent 45%),radial-gradient(circle at 78% 76%,rgba(187,173,255,.20),transparent 46%),linear-gradient(145deg,#1b2a2d,#121a1c);color:rgba(233,249,255,.86)}
+.season-cover-fallback span{font:800 clamp(34px,9vw,62px)/1 var(--serif);letter-spacing:-.04em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.season-cover-fallback small{font:9px var(--mono);letter-spacing:.14em;color:rgba(157,233,255,.58)}
+.season-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.season-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(8,14,15,.82));pointer-events:none}
+.season-badge{position:absolute;left:12px;top:12px;z-index:1;padding:3px 7px;border-radius:99px;background:rgba(8,18,20,.68);border:1px solid rgba(255,255,255,.2);font:8px var(--mono);color:#e7f9ff;letter-spacing:.05em}
+.season-score{position:absolute;right:12px;top:10px;z-index:1;font:700 18px var(--mono);color:#eaffff;text-shadow:0 2px 8px #000}
+.season-card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:9px}
+.season-anime-title{font-size:15px;line-height:1.35;margin:0;letter-spacing:-.02em}
+.season-anime-sub{font:9px var(--mono);color:var(--muted);display:flex;align-items:center;gap:7px}
+.season-original-label{font:8px var(--mono);letter-spacing:.09em;color:var(--season-ice);margin-top:2px}
+.season-originals{display:flex;flex-direction:column;gap:5px}
+.season-original{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:9px;background:rgba(255,255,255,.04);color:var(--text);text-decoration:none}
+.season-original:hover{background:rgba(157,233,255,.10)}
+.season-original img,.season-original .no-cover{width:24px;height:32px;object-fit:cover;border-radius:3px;flex:none;background:#283235}
+.season-original strong{font-size:10px;font-weight:600;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.season-kind{margin-left:auto;font:8px var(--mono);color:var(--season-violet);white-space:nowrap}
+.season-loading,.season-empty{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed rgba(255,255,255,.12);border-radius:18px}
+.season-error{color:#e5a680}
+@media (max-width:760px){.season-hero{grid-template-columns:1fr;padding:24px 20px;margin-top:18px}.season-orbit{display:none}.season-hero h1{font-size:32px}.season-grid{grid-template-columns:1fr}.season-toolbar{align-items:flex-start}.season-cover{aspect-ratio:16/8}}
+
+/* 3.9.3 性能：季度卡片列表不做实时模糊，主视觉保留玻璃 */
+.season-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(17,24,25,.84)!important;border-radius:24px!important}
+.season-hero{border-radius:30px!important}
+.season-hero h1>span,.season-orbit span{animation:none!important}

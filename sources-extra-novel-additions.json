@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ws-novel-webnovel",
+    "name": "Webnovel",
+    "lang": "en",
+    "home": "https://www.webnovel.com",
+    "host": "webnovel.com",
+    "theme": "inventory",
+    "search_url": "/?s={query}"
+  }
+]

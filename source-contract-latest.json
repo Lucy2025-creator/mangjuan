@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "results": {
+    "mkzhan": {
+      "source": "mkzhan",
+      "ok": true,
+      "stage": "done",
+      "error": "",
+      "stages": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "mode": "",
+      "work": "https://www.mkzhan.com/213560/",
+      "chapter": "https://www.mkzhan.com/213560/750783/",
+      "pages": 3,
+      "ms": 5657,
+      "query": "火影忍者",
+      "pack_version": 1,
+      "tier": "B",
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "at": 1797320455
+    },
+    "urasunday": {
+      "source": "urasunday",
+      "ok": true,
+      "stage": "done",
+      "error": "",
+      "stages": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "mode": "",
+      "work": "https://urasunday.com/title/28336",
+      "chapter": "https://urasunday.com/title/28336/356548",
+      "pages": 52,
+      "ms": 13328,
+      "query": "悪忍の頭領",
+      "pack_version": 2,
+      "tier": "A",
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "at": 1797326576
+    },
+    "webmangahot": {
+      "source": "webmangahot",
+      "ok": true,
+      "stage": "done",
+      "error": "",
+      "stages": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "mode": "",
+      "work": "https://web.mangahot.jp/works/detail.php?work_code=z_R0123",
+      "chapter": "https://web.mangahot.jp/works/free.php?story_id=6161",
+      "pages": 5,
+      "ms": 20875,
+      "query": "終末のワルキューレ",
+      "pack_version": 2,
+      "tier": "A",
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true
+      },
+      "at": 1797326597
+    }
+  },
+  "generated": "2026-12-15 17:23:17"
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151412">
+  <title>阅读器 · 漫卷</title>
+  <link rel="stylesheet" href="/reader.css?v=20261221c">
+  <script src="/achievements.js?v=20261221c" defer></script>
+  <script src="/share.js?v=20261221c" defer></script>
+  <script src="/reader.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="/dock.css?v=20261221c">
+  <link rel="stylesheet" href="/appearance.css?v=20261221c">
+  <script src="/appearance.js?v=20261221c"></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="/" class="brand" id="back"><span class="seal" aria-hidden="true">漫</span><span>漫卷</span></a>
+    <div class="bar-actions">
+      <a id="original" class="quiet" target="_blank" rel="noopener noreferrer" hidden>原站 ↗</a>
+      <a class="quiet" href="/settings">设置</a><a class="quiet" href="/reader">书架与收藏</a>
+      <button id="save" class="accent" hidden>保存到书架</button>
+      <a id="export" class="accent" hidden>导出</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" id="heading" aria-labelledby="title">
+      <p class="eyebrow" id="provider" hidden></p>
+      <h1 id="title">书架与收藏</h1>
+      <p id="subtitle" class="subtitle" hidden></p>
+    </section>
+    <div id="status" aria-live="polite" class="status" hidden></div>
+    <div id="work-filter" class="directory-filter work-filter" hidden>
+      <input id="work-chapter-filter" type="search" placeholder="查找话数或标题" aria-label="查找话数或标题">
+      <select id="work-chapter-language" aria-label="选择章节语种"><option value="">全部语种</option></select>
+      <output id="work-chapter-count" for="work-chapter-filter work-chapter-language" aria-live="polite"></output>
+    </div>
+    <section id="directory" class="directory" hidden aria-label="章节列表"></section>
+    <section id="shelf" class="shelf" hidden>
+      <div id="favorite-shelf" class="shelf-section" hidden>
+        <div class="recent-heading"><h2>收藏</h2><a href="/" class="quiet">去发现更多</a></div>
+        <div id="favorite-items" class="saved-items"></div>
+      </div>
+      <div id="recent" class="shelf-section" hidden>
+        <div class="recent-heading">
+          <h2>继续阅读</h2>
+          <button id="show-recent" class="quiet" type="button" aria-expanded="false" aria-controls="recent-items" hidden>全部记录</button>
+        </div>
+        <div id="recent-items" class="saved-items"></div>
+      </div>
+      <div id="shelf-controls" class="shelf-controls" hidden>
+        <h2>已保存</h2>
+        <div class="shelf-filters">
+          <input id="shelf-query" type="search" placeholder="查找书名或章节" aria-label="筛选已保存的作品">
+          <select id="shelf-type" aria-label="筛选作品类型"><option value="">全部类型</option><option value="comic">漫画</option><option value="novel">小说</option></select>
+          <select id="shelf-sort" aria-label="书架排序"><option value="title">按书名</option><option value="recent">最近阅读</option></select>
+        </div>
+        <output id="shelf-count" aria-live="polite"></output>
+      </div>
+      <div id="saved-items" class="saved-items"></div>
+      <div class="open-link local-import">
+        <label for="local-file">导入本机文件</label>
+        <div><input type="file" id="local-file" accept=".cbz,.zip,.epub,.txt">
+        <button type="button" class="accent" id="import-file">导入到书架</button></div>
+        <span>支持 CBZ、ZIP 图包、EPUB 和 TXT</span>
+      </div>
+      <form id="open-link" class="open-link">
+        <label for="link-input">从来源链接打开</label>
+        <div><input type="url" id="link-input" placeholder="粘贴章节链接" required>
+        <button type="submit" class="accent">打开 →</button></div>
+      </form>
+    </section>
+    <section id="viewer" hidden aria-label="阅读内容">
+      <div class="page-progress" id="page-progress" hidden aria-hidden="true"><i id="page-progress-fill"></i></div>
+      <div id="auto-status" class="auto-status" hidden><span class="auto-dot"></span><span id="auto-region">自动播放</span><span id="auto-count"></span></div>
+      <div class="viewer-toolbar">
+        <div class="reader-location">
+          <strong id="reading-title"></strong>
+          <div class="reader-loading">
+            <span id="page-loading" role="status" aria-live="polite"></span>
+            <button type="button" id="cancel-chapter" class="quiet" hidden>取消切换</button>
+          </div>
+          <span id="page-warning" role="status" hidden></span>
+          <span id="state-chip" class="state-chip" hidden></span>
+        </div>
+        <div class="toolbar-group reader-actions">
+          <nav id="text-steps" class="toolbar-group" aria-label="相邻章节" hidden></nav>
+          <button type="button" id="contents" class="quiet" aria-expanded="false" aria-controls="contents-panel" hidden>章节目录</button>
+          <button type="button" id="page-index" class="quiet" aria-expanded="false" aria-controls="page-index-panel" hidden>页码</button>
+          <button type="button" id="translate" class="quiet" aria-pressed="false" hidden>日译中</button>
+          <button type="button" id="auto-translate-btn" class="quiet auto-toggle" aria-pressed="false" title="翻页时自动翻译当前页，并提前翻好后面几页" hidden>自动译</button>
+          <button type="button" id="bookmark" class="quiet" aria-pressed="false">书签</button>
+          <button type="button" id="notes" class="quiet" aria-expanded="false" aria-controls="notes-panel">批注</button>
+          <button type="button" id="offline" class="quiet" aria-expanded="false" aria-controls="offline-panel">离线</button>
+          <button type="button" id="reading-options" class="quiet" aria-expanded="false" aria-controls="reading-settings">阅读设置</button>
+          <button type="button" id="focus-mode" class="quiet" aria-pressed="false" title="隐藏工具栏，进入专注阅读">专注</button>
+          <button type="button" id="auto-play" class="quiet auto-toggle" aria-pressed="false" title="按当前排版自动播放，可调速度">自动播放</button>
+          <button type="button" id="share-poster" class="quiet" title="生成阅读打卡或作品海报">分享</button>
+          <button type="button" id="fullscreen" class="quiet" title="全屏阅读">全屏 ⛶</button>
+        </div>
+      </div>
+      <div id="reading-settings" class="reading-settings" hidden>
+        <div class="toolbar-group">
+          <label id="layout-label"><span>排版</span>
+            <select id="layout"><option value="page">单页</option><option value="spread">双页</option><option value="scroll">连续滚动</option></select>
+          </label>
+          <label id="direction-label"><span>翻页方向</span>
+            <select id="direction"><option value="rtl">右到左</option><option value="ltr">左到右</option></select>
+          </label>
+          <label id="theme-label" hidden><span>纸张</span>
+            <select id="theme"><option value="paper">暖白</option><option value="bright">纯白</option><option value="eye">护眼绿</option><option value="night">夜间</option></select>
+          </label>
+          <label id="font-label" hidden><span>字号</span>
+            <select id="font"><option value="18">标准</option><option value="21">稍大</option><option value="24">大字</option></select>
+          </label>
+          <label id="fit-label"><span>尺寸</span>
+            <select id="fit"><option value="page">适合整页</option><option value="width">适合宽度</option><option value="actual">原始尺寸</option></select>
+          </label>
+          <label id="zoom-label"><span>缩放</span>
+            <input id="zoom" type="range" min="100" max="300" step="10" value="100" aria-label="漫画缩放">
+            <output id="zoom-value" for="zoom">100%</output>
+          </label>
+          <label id="brightness-label"><span>亮度</span>
+            <input id="brightness" type="range" min="45" max="125" value="100" aria-label="漫画亮度">
+          </label>
+          <label id="eye-care-label"><span>护眼暖度</span>
+            <input id="eye-care" type="range" min="0" max="100" step="5" value="0" aria-label="护眼暖色强度">
+          </label>
+          <label id="font-family-label"><span>字体</span>
+            <select id="font-family"><option value="serif">宋体</option><option value="sans">黑体</option><option value="kai">楷体</option><option value="round">圆体</option><option value="system">系统</option></select>
+          </label>
+          <label id="line-height-label"><span>行距</span>
+            <input id="line-height" type="range" min="1.4" max="2.6" step="0.1" value="1.95" aria-label="正文行距">
+            <output id="line-height-value" for="line-height">1.95</output>
+          </label>
+          <label id="font-weight-label"><span>字重</span>
+            <select id="font-weight"><option value="400">常规</option><option value="500">中等</option><option value="600">偏粗</option><option value="700">粗体</option></select>
+          </label>
+          <label id="contrast-label"><span>对比度</span>
+            <input id="contrast" type="range" min="70" max="140" step="5" value="100" aria-label="阅读对比度">
+            <output id="contrast-value" for="contrast">100%</output>
+          </label>
+          <label id="reading-bg-label"><span>背景色</span>
+            <input id="reading-bg" type="color" value="#efe4ce" aria-label="自定义阅读背景色">
+            <button type="button" id="reading-bg-reset" class="quiet">默认</button>
+          </label>
+          <label id="eye-mode-label"><span>护眼模式</span>
+            <input id="eye-mode" type="checkbox" aria-label="一键护眼模式">
+          </label>
+          <label id="auto-speed-label"><span>自动播放速度</span>
+            <input id="auto-speed" type="range" min="1" max="10" step="1" value="5" aria-label="自动播放速度">
+            <output id="auto-speed-value" for="auto-speed">5</output>
+          </label>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="bookmarks" class="quiet" aria-expanded="false">查看书签</button>
+          <label for="reader-theme">背景 <select id="reader-theme"><option value="dark">深色</option><option value="sepia">暖色</option><option value="light">浅色</option><option value="eye">护眼</option></select></label>
+        </div>
+        <p class="shortcut-hint">键盘：← → 翻页 · 空格 / PageDown 连续滚动 · n p 翻页 · Home End 首末页</p>
+      </div>
+      <div id="bookmarks-panel" class="bookmarks-panel" hidden></div>
+      <aside id="contents-panel" class="contents-panel" aria-label="章节目录" hidden>
+        <div class="drawer-header"><h2>章节目录</h2><button id="close-contents" type="button" class="quiet">关闭</button></div>
+        <div class="directory-filter">
+          <input id="chapter-filter" type="search" placeholder="查找话数或标题" aria-label="查找话数或标题">
+          <select id="chapter-language" aria-label="目录语言"><option value="">全部语种</option></select>
+          <output id="chapter-count" for="chapter-filter chapter-language" aria-live="polite"></output>
+        </div>
+        <div id="contents-items" class="contents-items"></div>
+      </aside>
+      <div id="page-index-panel" class="bookmarks-panel page-index-panel" hidden></div>
+      <div id="notes-panel" class="bookmarks-panel notes-panel" hidden></div>
+      <div id="offline-panel" class="bookmarks-panel offline-panel" hidden></div>
+      <div id="text-actions" class="text-actions" role="toolbar" aria-label="选中文字操作" hidden>
+        <button type="button" id="highlight-selection" class="quiet">高亮</button>
+        <button type="button" id="note-selection" class="quiet">批注</button>
+        <button type="button" id="copy-selection" class="quiet">复制</button>
+      </div>
+      <div id="tap-zones" class="tap-zones" aria-hidden="true">
+        <button type="button" class="tap-zone tap-left" data-dir="-1" aria-label="上一页"></button>
+        <button type="button" class="tap-zone tap-right" data-dir="1" aria-label="下一页"></button>
+      </div>
+      <div id="pages" class="pages"></div>
+      <aside id="translations" class="translations" hidden aria-label="漫画译文">
+        <div id="translation-grip" class="translation-grip" aria-hidden="true"><span></span></div>
+        <div class="translation-header">
+          <div><h2 id="translation-title">日语译文</h2><p id="translation-state" aria-live="polite"></p></div>
+          <div class="toolbar-group">
+            <button id="translation-collapse" type="button" class="quiet" aria-expanded="true" aria-controls="translation-lines" title="折叠/展开译文面板">收起</button>
+            <button id="pick-region" type="button" class="quiet">框选翻译</button>
+            <label>原文 <select id="translation-language"><option value="auto">自动</option><option value="ja">日语</option><option value="en">英语</option><option value="ko">韩语</option></select></label>
+            <button id="retry-translation" type="button" class="quiet" hidden>重试</button>
+            <button id="translate-other" type="button" class="quiet" hidden>切换双页</button>
+            <button id="prefetch-translation" type="button" class="quiet" title="把整话提前翻好缓存，翻到即秒出">预翻译本话</button>
+            <label><input id="show-boxes" type="checkbox" checked> 页内标记</label>
+            <label><input id="inline-text" type="checkbox"> 页内译文</label>
+            <label><input id="auto-translate" type="checkbox"> 翻页自动翻译</label>
+            <button id="close-translation" type="button" class="quiet">关闭</button>
+          </div>
+        </div>
+        <ol id="translation-lines"></ol>
+      </aside>
+      <div id="prose" class="prose" hidden></div>
+      <nav id="pager" class="pager" aria-label="漫画翻页" hidden>
+        <button id="previous" type="button" aria-label="上一页">‹ <span>上一页</span></button>
+        <label class="page-jump"><span class="sr-only">跳到指定页码</span><input id="scrub" type="range" min="1" max="1" value="1"></label>
+        <output id="page-number"></output>
+        <form id="jump-form" class="jump-form">
+          <input id="jump-page" type="number" min="1" max="1" required inputmode="numeric" aria-label="输入页码">
+          <button type="submit" aria-label="跳到输入的页码">跳转</button>
+        </form>
+        <button id="next" type="button" aria-label="下一页"><span>下一页</span> ›</button>
+      </nav>
+      <nav id="chapters" class="chapter-links" aria-label="相邻章节" hidden></nav>
+      <button id="side-nav" class="side-nav" type="button" hidden aria-label="目录与阅读节点">
+        <span class="side-nav-icon" aria-hidden="true">☰</span>
+        <span class="side-nav-pos" id="side-nav-pos"></span>
+      </button>
+      <!-- 5.0.0-alpha.9：返回顶部悬浮按钮，默认隐藏，滚动一屏后由 reader.js 显示。 -->
+      <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部" title="返回顶部">↑</button>
+    </section>
+  </main>
+  <script>
+    window.__mjDockHidden = (() => {
+      const params = new URLSearchParams(location.search);
+      return ['source', 'url', 'local', 'read'].some(key => params.has(key));
+    })();
+  </script>
+  <script src="/dock.js?v=20261221c" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

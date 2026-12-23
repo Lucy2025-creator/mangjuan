@@ -1,0 +1,10 @@
+{
+  "id": "weebcentral-example",
+  "category": "comic-html-module",
+  "module": "weebcentral",
+  "search": {"func": "search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "weebcentral", "attribute": "_fast_page", "kind": "html-tree"},
+  "payload": "<html><body><a href=\"/series/ABCDEFGHIJKLMNOPQRST12345/one-piece\"><img alt=\"One Piece\" src=\"/cover.jpg\"></a><a href=\"/about/\">About</a></body></html>",
+  "expect": {"min_rows": 1, "home": "https://weebcentral.com", "title_contains": "One Piece", "url_contains": "/series/ABCDEFGHIJKLMNOPQRST12345/one-piece"},
+  "notes": "专用 HTML 漫画模块：作品链接正则 + img alt 取标题。"
+}

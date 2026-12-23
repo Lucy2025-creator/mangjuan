@@ -1,0 +1,10 @@
+{
+  "id": "mghcomics-example",
+  "category": "comic-html-module",
+  "module": "mghcomics",
+  "search": {"func": "search", "kwargs": {"source": "ws-mangakakalot", "query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "page", "kind": "html-tree"},
+  "payload": "<html><body><h4 class=\"media-heading\"><a href=\"/manga/one-piece\">One Piece</a></h4></body></html>",
+  "expect": {"min_rows": 1, "home": "https://mangakakalot.fun", "title_contains": "One Piece", "url_contains": "/manga/one-piece"},
+  "notes": "MGH 双阅读器（Mangakakalot.fun / 1Manga.co）：media-heading 锚点。"
+}

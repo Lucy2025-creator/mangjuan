@@ -1,0 +1,1990 @@
+[
+  {
+    "id": "ws-1manga",
+    "name": "1Manga.co",
+    "lang": "en",
+    "home": "https://1manga.co",
+    "host": "1manga.co",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-aquamanga",
+    "name": "Aqua Manga",
+    "lang": "en",
+    "home": "https://aquamanga.io",
+    "host": "aquamanga.io",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-arabmanhwa",
+    "name": "ArabManhwa",
+    "lang": "ar",
+    "home": "https://arabmanhwa.com",
+    "host": "arabmanhwa.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-furyosociety",
+    "name": "FuryoSquad",
+    "lang": "fr",
+    "home": "https://www.furyosociety.com",
+    "host": "furyosociety.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-heavenmanga",
+    "name": "HeavenManga",
+    "lang": "es",
+    "home": "https://heavenmanga.com",
+    "host": "heavenmanga.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-komiknextgonli",
+    "name": "Komik Next G Online",
+    "lang": "id",
+    "home": "https://komiknextgonline.com",
+    "host": "komiknextgonline.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangack",
+    "name": "Mangack",
+    "lang": "en",
+    "home": "https://mangack.com",
+    "host": "mangack.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangafox",
+    "name": "MangaFox.fun",
+    "lang": "en",
+    "home": "https://mangafox.fun",
+    "host": "mangafox.fun",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangahere",
+    "name": "MangaHere.onl",
+    "lang": "en",
+    "home": "https://mangahere.onl",
+    "host": "mangahere.onl",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangahub",
+    "name": "MangaHub",
+    "lang": "en",
+    "home": "https://mangahub.io",
+    "host": "mangahub.io",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangakakalot",
+    "name": "Mangakakalot.fun",
+    "lang": "en",
+    "home": "https://mangakakalot.fun",
+    "host": "mangakakalot.fun",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangareader",
+    "name": "MangaReader.site",
+    "lang": "en",
+    "home": "https://mangareader.site",
+    "host": "mangareader.site",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-mangataro",
+    "name": "MangaTaro",
+    "lang": "en",
+    "home": "https://mangataro.org",
+    "host": "mangataro.org",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangatoday",
+    "name": "MangaToday",
+    "lang": "en",
+    "home": "https://mangatoday.fun",
+    "host": "mangatoday.fun",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-manhwaddict",
+    "name": "Manhwaddict",
+    "lang": "en",
+    "home": "https://manhwaddict.com",
+    "host": "manhwaddict.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-manhwatop",
+    "name": "Manhwatop",
+    "lang": "en",
+    "home": "https://manhwatop.com",
+    "host": "manhwatop.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-onemanga",
+    "name": "OneManga.info",
+    "lang": "en",
+    "home": "https://onemanga.info",
+    "host": "onemanga.info",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-rawkuma",
+    "name": "Rawkuma",
+    "lang": "ja",
+    "home": "https://rawkuma.net",
+    "host": "rawkuma.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-rdscans",
+    "name": "RD Scans",
+    "lang": "en",
+    "home": "https://rdscans.com",
+    "host": "rdscans.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-read",
+    "name": "YagamiProject",
+    "lang": "ru",
+    "home": "https://read.yagami.me",
+    "host": "read.yagami.me",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-reader",
+    "name": "Mangatellers",
+    "lang": "en",
+    "home": "https://reader.mangatellers.gr",
+    "host": "reader.mangatellers.gr",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-roliascan",
+    "name": "Rolia Scan",
+    "lang": "en",
+    "home": "https://roliascan.com",
+    "host": "roliascan.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-thegirlfromran",
+    "name": "The Girl from Random Cha",
+    "lang": "en",
+    "home": "https://thegirlfromrandomchatting.com",
+    "host": "thegirlfromrandomchatting.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-transfusionsco",
+    "name": "Transfusions",
+    "lang": "en",
+    "home": "https://transfusionscomic.com",
+    "host": "transfusionscomic.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-02",
+    "name": "Ngomik (unoriginal)",
+    "lang": "id",
+    "home": "https://02.ngomik.cc",
+    "host": "02.ngomik.cc",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-108read",
+    "name": "108Read",
+    "lang": "th",
+    "home": "https://www.108read.com",
+    "host": "108read.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-4khd",
+    "name": "4KHD",
+    "lang": "all",
+    "home": "https://www.4khd.com",
+    "host": "4khd.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-aethonwebcomic",
+    "name": "Aethon Webcomics",
+    "lang": "en",
+    "home": "https://aethonwebcomics.com",
+    "host": "aethonwebcomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-akazascans",
+    "name": "Akaza Scans",
+    "lang": "en",
+    "home": "https://akazascans.org",
+    "host": "akazascans.org",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-anikiga",
+    "name": "Anikiga",
+    "lang": "tr",
+    "home": "https://anikiga.com",
+    "host": "anikiga.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-animexnovel",
+    "name": "AnimeXNovel",
+    "lang": "pt-BR",
+    "home": "https://www.animexnovel.com",
+    "host": "animexnovel.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-anzmanga25",
+    "name": "AnzManga",
+    "lang": "es",
+    "home": "https://www.anzmanga25.com",
+    "host": "anzmanga25.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-arabtaku",
+    "name": "Arabtaku",
+    "lang": "ar",
+    "home": "https://arabtaku.com",
+    "host": "arabtaku.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-areakomik",
+    "name": "Area Komik",
+    "lang": "id",
+    "home": "https://areakomik.com",
+    "host": "areakomik.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-arenascan",
+    "name": "Arena Scans",
+    "lang": "en",
+    "home": "https://arenascan.com",
+    "host": "arenascan.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-arthurscan",
+    "name": "Arthur Scan",
+    "lang": "pt-BR",
+    "home": "https://arthurscan.xyz",
+    "host": "arthurscan.xyz",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-artlapsa",
+    "name": "Art Lapsa",
+    "lang": "en",
+    "home": "https://artlapsa.com",
+    "host": "artlapsa.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-asterscans",
+    "name": "Aster Scans",
+    "lang": "en",
+    "home": "https://asterscans.com",
+    "host": "asterscans.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-astralscans",
+    "name": "Astral Scans",
+    "lang": "id",
+    "home": "https://astralscans.site",
+    "host": "astralscans.site",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-athreascans",
+    "name": "Athrea Scans",
+    "lang": "en",
+    "home": "https://athreascans.com",
+    "host": "athreascans.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-bacakomik",
+    "name": "BacaKomik",
+    "lang": "id",
+    "home": "https://bacakomik.my",
+    "host": "bacakomik.my",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-baramangaonlin",
+    "name": "Bara Manga Online",
+    "lang": "all",
+    "home": "https://baramangaonline.com",
+    "host": "baramangaonline.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-beyondtheatara",
+    "name": "Beyond The Ataraxia",
+    "lang": "it",
+    "home": "https://www.beyondtheataraxia.com",
+    "host": "beyondtheataraxia.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-bunmanga",
+    "name": "Bun Manga",
+    "lang": "en",
+    "home": "https://bunmanga.com",
+    "host": "bunmanga.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-bymichiby",
+    "name": "Bymichi Scan",
+    "lang": "es",
+    "home": "https://bymichiby.com",
+    "host": "bymichiby.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-ciao",
+    "name": "Ciao Plus",
+    "lang": "ja",
+    "home": "https://ciao.shogakukan.co.jp",
+    "host": "ciao.shogakukan.co.jp",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-cocomic",
+    "name": "Cocomic",
+    "lang": "en",
+    "home": "https://cocomic.co",
+    "host": "cocomic.co",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-comicaurora",
+    "name": "Aurora",
+    "lang": "en",
+    "home": "https://comicaurora.com",
+    "host": "comicaurora.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-comichubfree",
+    "name": "ComicHubFree",
+    "lang": "en",
+    "home": "https://comichubfree.com",
+    "host": "comichubfree.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-comicsvalley",
+    "name": "ComicsValley",
+    "lang": "en",
+    "home": "https://comicsvalley.com",
+    "host": "comicsvalley.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-commitstrip",
+    "name": "Commit Strip",
+    "lang": "en",
+    "home": "https://www.commitstrip.com",
+    "host": "commitstrip.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-cucumbermanga",
+    "name": "Cucumber Manga",
+    "lang": "en",
+    "home": "https://cucumbermanga.com",
+    "host": "cucumbermanga.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-dassouscan",
+    "name": "Dassou Scan",
+    "lang": "fr",
+    "home": "https://dassouscan.com",
+    "host": "dassouscan.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-dojing",
+    "name": "Dojing.net",
+    "lang": "id",
+    "home": "https://dojing.net",
+    "host": "dojing.net",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-dresdencodak",
+    "name": "Dark Science",
+    "lang": "en",
+    "home": "https://dresdencodak.com",
+    "host": "dresdencodak.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-es",
+    "name": "FSI Comics",
+    "lang": "es",
+    "home": "https://es.fsicomics.com",
+    "host": "es.fsicomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-eternalmangas",
+    "name": "EternalMangas",
+    "lang": "es",
+    "home": "https://eternalmangas.org",
+    "host": "eternalmangas.org",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-existentialcom",
+    "name": "Existential Comics",
+    "lang": "en",
+    "home": "https://existentialcomics.com",
+    "host": "existentialcomics.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-fr",
+    "name": "FSI Comics",
+    "lang": "fr",
+    "home": "https://fr.fsicomics.com",
+    "host": "fr.fsicomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-gdscans",
+    "name": "GalaxyDegenScans",
+    "lang": "en",
+    "home": "https://gdscans.com",
+    "host": "gdscans.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-grabber",
+    "name": "Grabber Zone",
+    "lang": "all",
+    "home": "https://grabber.zone",
+    "host": "grabber.zone",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-grrlpowercomic",
+    "name": "Grrl Power Comic",
+    "lang": "en",
+    "home": "https://www.grrlpowercomic.com",
+    "host": "grrlpowercomic.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-hanamiheaven",
+    "name": "Hanami Heaven",
+    "lang": "pt-BR",
+    "home": "https://hanamiheaven.org",
+    "host": "hanamiheaven.org",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-ilikecomix",
+    "name": "ILikeComix",
+    "lang": "en",
+    "home": "https://ilikecomix.com",
+    "host": "ilikecomix.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-incase",
+    "name": "Buttsmithy",
+    "lang": "en",
+    "home": "https://incase.buttsmithy.com",
+    "host": "incase.buttsmithy.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-inu-manga",
+    "name": "Inu Manga",
+    "lang": "th",
+    "home": "https://www.inu-manga.net",
+    "host": "inu-manga.net",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-it",
+    "name": "FSI Comics",
+    "lang": "it",
+    "home": "https://it.fsicomics.com",
+    "host": "it.fsicomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-ithinkilikeyou",
+    "name": "I Think I Like You",
+    "lang": "all",
+    "home": "https://ithinkilikeyou.net",
+    "host": "ithinkilikeyou.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-kaliscan",
+    "name": "KaliScan.org (unoriginal",
+    "lang": "en",
+    "home": "https://kaliscan.org",
+    "host": "kaliscan.org",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-kanzenin",
+    "name": "Kanzenin",
+    "lang": "id",
+    "home": "https://kanzenin.info",
+    "host": "kanzenin.info",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-kazokuden",
+    "name": "Kazoku Den",
+    "lang": "es",
+    "home": "https://www.kazokuden.com",
+    "host": "kazokuden.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-kemono",
+    "name": "Kemono Café",
+    "lang": "en",
+    "home": "https://kemono.cafe",
+    "host": "kemono.cafe",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-kensscan",
+    "name": "Kensscan",
+    "lang": "en",
+    "home": "https://kensscan.com",
+    "host": "kensscan.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-killsixbillion",
+    "name": "KillSixBillionDemons",
+    "lang": "en",
+    "home": "https://killsixbilliondemons.com",
+    "host": "killsixbilliondemons.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-kingofshojo",
+    "name": "King of Shojo",
+    "lang": "en",
+    "home": "https://kingofshojo.com",
+    "host": "kingofshojo.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-kitsunedawn",
+    "name": "Kitsune Dawn",
+    "lang": "en",
+    "home": "https://kitsunedawn.com",
+    "host": "kitsunedawn.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-komikindo",
+    "name": "KomikIndoID",
+    "lang": "id",
+    "home": "https://komikindo.ch",
+    "host": "komikindo.ch",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-komikmu",
+    "name": "Komikmu",
+    "lang": "id",
+    "home": "https://komikmu.top",
+    "host": "komikmu.top",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-komikpoi",
+    "name": "KomikPoi",
+    "lang": "id",
+    "home": "https://komikpoi.com",
+    "host": "komikpoi.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-komikstation",
+    "name": "Komik Station",
+    "lang": "id",
+    "home": "https://komikstation.org",
+    "host": "komikstation.org",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-lapkzone",
+    "name": "Lapkzone",
+    "lang": "pt-BR",
+    "home": "https://lapkzone.com",
+    "host": "lapkzone.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-laviniafansub",
+    "name": "Lavinia Fansub",
+    "lang": "tr",
+    "home": "https://laviniafansub.my",
+    "host": "laviniafansub.my",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-lector",
+    "name": "Lolivault",
+    "lang": "es",
+    "home": "https://lector.lolivault.net",
+    "host": "lector.lolivault.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-lectorhub",
+    "name": "Jeaz Scans",
+    "lang": "es",
+    "home": "https://lectorhub.j5z.xyz",
+    "host": "lectorhub.j5z.xyz",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-lectortmo",
+    "name": "LectorTMO (unoriginal)",
+    "lang": "es",
+    "home": "https://lectortmo.vip",
+    "host": "lectortmo.vip",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-lelmanga",
+    "name": "Lelmanga",
+    "lang": "fr",
+    "home": "https://www.lelmanga.com",
+    "host": "lelmanga.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-lermangaonline",
+    "name": "LerMangaOnline",
+    "lang": "pt",
+    "home": "https://lermangaonline.com.br",
+    "host": "lermangaonline.com.br",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-lilymanga",
+    "name": "Lily Manga",
+    "lang": "en",
+    "home": "https://lilymanga.net",
+    "host": "lilymanga.net",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-luminaretransl",
+    "name": "Luminare Translations",
+    "lang": "en",
+    "home": "https://luminaretranslations.com",
+    "host": "luminaretranslations.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-m1",
+    "name": "Manhwa List",
+    "lang": "id",
+    "home": "https://m1.manhwalist.my.id",
+    "host": "m1.manhwalist.my.id",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-manga",
+    "name": "AdonisFansub",
+    "lang": "tr",
+    "home": "https://manga.adonisfansub.com",
+    "host": "manga.adonisfansub.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangablackcat",
+    "name": "MangaBlackCat",
+    "lang": "th",
+    "home": "https://mangablackcat.com",
+    "host": "mangablackcat.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangacrazy",
+    "name": "MangaCrazy",
+    "lang": "all",
+    "home": "https://mangacrazy.net",
+    "host": "mangacrazy.net",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mangadraft",
+    "name": "MangaDraft",
+    "lang": "all",
+    "home": "https://www.mangadraft.com",
+    "host": "mangadraft.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangadrama",
+    "name": "Manga Drama",
+    "lang": "en",
+    "home": "https://mangadrama.com",
+    "host": "mangadrama.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangafree",
+    "name": "Jinmangas",
+    "lang": "en",
+    "home": "https://mangafree.info",
+    "host": "mangafree.info",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mangagg",
+    "name": "MangaGG",
+    "lang": "en",
+    "home": "https://mangagg.com",
+    "host": "mangagg.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mangaisekaitha",
+    "name": "MangaIsekaiThai",
+    "lang": "th",
+    "home": "https://www.mangaisekaithai.net",
+    "host": "mangaisekaithai.net",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mangakatana",
+    "name": "MangaKatana",
+    "lang": "en",
+    "home": "https://mangakatana.com",
+    "host": "mangakatana.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangakawaii",
+    "name": "Mangakawaii",
+    "lang": "fr",
+    "home": "https://www.mangakawaii.fr",
+    "host": "mangakawaii.fr",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangalivre",
+    "name": "Manga Livre Blog",
+    "lang": "pt-BR",
+    "home": "https://mangalivre.blog",
+    "host": "mangalivre.blog",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangamac",
+    "name": "MangaMAC",
+    "lang": "tr",
+    "home": "https://mangamac.com",
+    "host": "mangamac.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangamukai",
+    "name": "Manga Mukai",
+    "lang": "es",
+    "home": "https://mangamukai.com",
+    "host": "mangamukai.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangamura",
+    "name": "Manga Mura",
+    "lang": "ja",
+    "home": "https://mangamura.me",
+    "host": "mangamura.me",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-manganel",
+    "name": "MangaNel",
+    "lang": "en",
+    "home": "https://manganel.me",
+    "host": "manganel.me",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangaplexe",
+    "name": "Mangaplexe",
+    "lang": "fr",
+    "home": "https://www.mangaplexe.com",
+    "host": "mangaplexe.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangarawjp",
+    "name": "MangaRawJP",
+    "lang": "ja",
+    "home": "https://mangarawjp.net",
+    "host": "mangarawjp.net",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangastep",
+    "name": "Mangastep",
+    "lang": "th",
+    "home": "https://mangastep.com",
+    "host": "mangastep.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mangasushi",
+    "name": "Mangasushi",
+    "lang": "en",
+    "home": "https://mangasushi.org",
+    "host": "mangasushi.org",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mangatime-squa",
+    "name": "Manga Time Square",
+    "lang": "ja",
+    "home": "https://mangatime-square.com",
+    "host": "mangatime-square.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-mangatv",
+    "name": "Manga  TV",
+    "lang": "es",
+    "home": "https://mangatv.net",
+    "host": "mangatv.net",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-manhuahot",
+    "name": "ManhuaHot",
+    "lang": "en",
+    "home": "https://manhuahot.com",
+    "host": "manhuahot.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-manhuanext",
+    "name": "Manhuanext",
+    "lang": "en",
+    "home": "https://manhuanext.com",
+    "host": "manhuanext.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-manhuascans",
+    "name": "Goda",
+    "lang": "en",
+    "home": "https://manhuascans.org",
+    "host": "manhuascans.org",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-manhwaden",
+    "name": "ManhwaDen",
+    "lang": "en",
+    "home": "https://www.manhwaden.com",
+    "host": "manhwaden.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-manhwagalaxy",
+    "name": "ManhwaGalaxy",
+    "lang": "en",
+    "home": "https://manhwagalaxy.com",
+    "host": "manhwagalaxy.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-manhwanex",
+    "name": "ManhwaNex",
+    "lang": "en",
+    "home": "https://manhwanex.com",
+    "host": "manhwanex.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-manhwareads",
+    "name": "Manhwa Reads",
+    "lang": "en",
+    "home": "https://manhwareads.com",
+    "host": "manhwareads.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-manhwaz",
+    "name": "ManhwaZ",
+    "lang": "en",
+    "home": "https://manhwaz.com",
+    "host": "manhwaz.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-megabanana",
+    "name": "MegaBanana",
+    "lang": "es",
+    "home": "https://megabanana.mx",
+    "host": "megabanana.mx",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mehgazone",
+    "name": "Mehgazone",
+    "lang": "en",
+    "home": "https://mehgazone.com",
+    "host": "mehgazone.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-melapelacomics",
+    "name": "Melapela Comics",
+    "lang": "es",
+    "home": "https://melapelacomics.com",
+    "host": "melapelacomics.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-merlinmanga",
+    "name": "Merlin Manga",
+    "lang": "tr",
+    "home": "https://merlinmanga.com",
+    "host": "merlinmanga.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-metarthunter",
+    "name": "Metart Hunter",
+    "lang": "all",
+    "home": "https://www.metarthunter.com",
+    "host": "metarthunter.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mgread",
+    "name": "Mgread.io",
+    "lang": "en",
+    "home": "https://mgread.io",
+    "host": "mgread.io",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mikagogo",
+    "name": "米卡插画",
+    "lang": "zh",
+    "home": "https://mikagogo.com",
+    "host": "mikagogo.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-mindafansub",
+    "name": "Minda Fansub",
+    "lang": "tr",
+    "home": "https://mindafansub.nl",
+    "host": "mindafansub.nl",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-mirrorkomik",
+    "name": "MirrorKomik",
+    "lang": "id",
+    "home": "https://mirrorkomik.info",
+    "host": "mirrorkomik.info",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-monopolymanhua",
+    "name": "Monopoly Scan",
+    "lang": "es",
+    "home": "https://monopolymanhua.com",
+    "host": "monopolymanhua.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-moondaisyscans",
+    "name": "Moon Daisy Scans",
+    "lang": "tr",
+    "home": "https://moondaisyscans.pro",
+    "host": "moondaisyscans.pro",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-mynimeku",
+    "name": "MyNimeku",
+    "lang": "id",
+    "home": "https://www.mynimeku.com",
+    "host": "mynimeku.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-nabicix",
+    "name": "Koreli Scans",
+    "lang": "tr",
+    "home": "https://www.nabicix.com",
+    "host": "nabicix.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-nebulosascan",
+    "name": "Nebulosa Scan",
+    "lang": "pt-BR",
+    "home": "https://nebulosascan.com",
+    "host": "nebulosascan.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-nekoproject",
+    "name": "NekoScans",
+    "lang": "es",
+    "home": "https://nekoproject.org",
+    "host": "nekoproject.org",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-niji-translati",
+    "name": "Niji Translations",
+    "lang": "ar",
+    "home": "https://niji-translations.com",
+    "host": "niji-translations.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-ninjacomics",
+    "name": "Ninja Scan",
+    "lang": "pt-BR",
+    "home": "https://ninjacomics.xyz",
+    "host": "ninjacomics.xyz",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-nonafansub",
+    "name": "Nona Fansub",
+    "lang": "tr",
+    "home": "https://nonafansub.com",
+    "host": "nonafansub.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-noromax02",
+    "name": "Noromax",
+    "lang": "id",
+    "home": "https://noromax02.my.id",
+    "host": "noromax02.my.id",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-ocecomic",
+    "name": "OceComic",
+    "lang": "en",
+    "home": "https://ocecomic.com",
+    "host": "ocecomic.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-online",
+    "name": "Seinagi",
+    "lang": "es",
+    "home": "https://online.seinagi.org.es",
+    "host": "online.seinagi.org.es",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-pianmanga",
+    "name": "PianManga",
+    "lang": "en",
+    "home": "https://pianmanga.me",
+    "host": "pianmanga.me",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-piescans",
+    "name": "Piescans",
+    "lang": "tr",
+    "home": "https://piescans.com",
+    "host": "piescans.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-pizzariacomics",
+    "name": "PizzariaScan",
+    "lang": "pt-BR",
+    "home": "https://pizzariacomics.com",
+    "host": "pizzariacomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-pmatehunter",
+    "name": "Playmate Hunter",
+    "lang": "all",
+    "home": "https://pmatehunter.com",
+    "host": "pmatehunter.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-politeandgood",
+    "name": "Broccoli Soup",
+    "lang": "en",
+    "home": "https://politeandgood.com",
+    "host": "politeandgood.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-r1",
+    "name": "RichtoScan",
+    "lang": "es",
+    "home": "https://r1.richtoon.top",
+    "host": "r1.richtoon.top",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-rackusreads",
+    "name": "Rackus",
+    "lang": "en",
+    "home": "https://rackusreads.com",
+    "host": "rackusreads.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-rakuentranslat",
+    "name": "Rakuen Translations",
+    "lang": "es",
+    "home": "https://rakuentranslations.com",
+    "host": "rakuentranslations.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-rawbaka",
+    "name": "RawBaka",
+    "lang": "ja",
+    "home": "https://rawbaka.site",
+    "host": "rawbaka.site",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-rawlazy",
+    "name": "RawLazy",
+    "lang": "ja",
+    "home": "https://rawlazy.io",
+    "host": "rawlazy.io",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-read-horimiya",
+    "name": "Read Horimiya Online",
+    "lang": "en",
+    "home": "https://read-horimiya.online",
+    "host": "read-horimiya.online",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-revistasequadr",
+    "name": "Revistas e Quadrinhos",
+    "lang": "pt",
+    "home": "https://revistasequadrinhos.com",
+    "host": "revistasequadrinhos.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-ritharscans",
+    "name": "RitharScans",
+    "lang": "en",
+    "home": "https://ritharscans.com",
+    "host": "ritharscans.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-rokaricomics",
+    "name": "RokariComics",
+    "lang": "en",
+    "home": "https://rokaricomics.com",
+    "host": "rokaricomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-rosyscans",
+    "name": "Rosyscans",
+    "lang": "id",
+    "home": "https://rosyscans.com",
+    "host": "rosyscans.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-rubycomics",
+    "name": "Ruby Comics",
+    "lang": "en",
+    "home": "https://rubycomics.net",
+    "host": "rubycomics.net",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-ruhmanga",
+    "name": "Manga Ruhu",
+    "lang": "tr",
+    "home": "https://ruhmanga.net",
+    "host": "ruhmanga.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-sasangeyou",
+    "name": "Sasangeyou",
+    "lang": "id",
+    "home": "https://sasangeyou.net",
+    "host": "sasangeyou.net",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-scantrad-union",
+    "name": "Scantrad Union",
+    "lang": "fr",
+    "home": "https://scantrad-union.com",
+    "host": "scantrad-union.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-scythescans",
+    "name": "Scythe Scans",
+    "lang": "en",
+    "home": "https://scythescans.com",
+    "host": "scythescans.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-seraphic-devil",
+    "name": "SeraphicDeviltry",
+    "lang": "en",
+    "home": "https://seraphic-deviltry.com",
+    "host": "seraphic-deviltry.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-siyahmelek",
+    "name": "Siyah Melek",
+    "lang": "tr",
+    "home": "https://siyahmelek.my",
+    "host": "siyahmelek.my",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-spanish",
+    "name": "SeraphicDeviltry",
+    "lang": "es",
+    "home": "https://spanish.seraphic-deviltry.com",
+    "host": "spanish.seraphic-deviltry.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-speed-manga",
+    "name": "Speed Manga",
+    "lang": "th",
+    "home": "https://speed-manga.com",
+    "host": "speed-manga.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-spiderscans",
+    "name": "SpiderScans",
+    "lang": "en",
+    "home": "https://spiderscans.xyz",
+    "host": "spiderscans.xyz",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-squadxfbs",
+    "name": "Fleur Blanche",
+    "lang": "pt-BR",
+    "home": "https://squadxfbs.com",
+    "host": "squadxfbs.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-superhq",
+    "name": "SuperHQ",
+    "lang": "pt-BR",
+    "home": "https://www.superhq.net",
+    "host": "superhq.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-susunova",
+    "name": "Susunova",
+    "lang": "all",
+    "home": "https://susunova.xyz",
+    "host": "susunova.xyz",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-swordmangas",
+    "name": "SwordMangas",
+    "lang": "es",
+    "home": "https://swordmangas.com",
+    "host": "swordmangas.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-swordscomic",
+    "name": "Swords Comic",
+    "lang": "en",
+    "home": "https://swordscomic.com",
+    "host": "swordscomic.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-tanuki-manga",
+    "name": "Tanuki-Manga",
+    "lang": "th",
+    "home": "https://www.tanuki-manga.net",
+    "host": "tanuki-manga.net",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-thedrawplay",
+    "name": "The Draw Play",
+    "lang": "en",
+    "home": "https://www.thedrawplay.com",
+    "host": "thedrawplay.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-tioscomic",
+    "name": "The Interpretation of Sh",
+    "lang": "en",
+    "home": "https://tioscomic.com",
+    "host": "tioscomic.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-toomtam-manga",
+    "name": "ToomTam-Manga",
+    "lang": "th",
+    "home": "https://toomtam-manga.com",
+    "host": "toomtam-manga.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-toonhunter",
+    "name": "ToonHunter",
+    "lang": "th",
+    "home": "https://toonhunter.com",
+    "host": "toonhunter.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-toonlook",
+    "name": "ToonLook",
+    "lang": "all",
+    "home": "https://toonlook.com",
+    "host": "toonlook.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-topmanhua",
+    "name": "TopManhua.net",
+    "lang": "en",
+    "home": "https://topmanhua.net",
+    "host": "topmanhua.net",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-trmangaoku",
+    "name": "Türkçe Manga Oku",
+    "lang": "tr",
+    "home": "https://trmangaoku.com",
+    "host": "trmangaoku.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-truyentvn",
+    "name": "TruyenTVN",
+    "lang": "vi",
+    "home": "https://truyentvn.net",
+    "host": "truyentvn.net",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-uchuujinmangas",
+    "name": "Uchuujin Projects",
+    "lang": "es",
+    "home": "https://uchuujinmangas.com",
+    "host": "uchuujinmangas.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-undertranslati",
+    "name": "UnderTranslations",
+    "lang": "es",
+    "home": "https://undertranslations.com",
+    "host": "undertranslations.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-up-manga",
+    "name": "Up-Manga",
+    "lang": "th",
+    "home": "https://www.up-manga.com",
+    "host": "up-manga.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-utsukushii-bg",
+    "name": "Utsukushii",
+    "lang": "bg",
+    "home": "https://utsukushii-bg.com",
+    "host": "utsukushii-bg.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-visormanga",
+    "name": "VisorManga (unoriginal)",
+    "lang": "es",
+    "home": "https://visormanga.com",
+    "host": "visormanga.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-w14",
+    "name": "Read Maid Sama Manga Onl",
+    "lang": "en",
+    "home": "https://w14.maid-sama.com",
+    "host": "w14.maid-sama.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-w2",
+    "name": "RuriDragon Manga Online",
+    "lang": "en",
+    "home": "https://w2.ruridragon.com",
+    "host": "w2.ruridragon.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-w21",
+    "name": "One Punch Man Online",
+    "lang": "en",
+    "home": "https://w21.1punchman.com",
+    "host": "w21.1punchman.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-w85",
+    "name": "Tower Of God Manga Onlin",
+    "lang": "en",
+    "home": "https://w85.thetowerofgod.com",
+    "host": "w85.thetowerofgod.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-w9",
+    "name": "Kaiji Manga Online",
+    "lang": "en",
+    "home": "https://w9.kaijimanga.com",
+    "host": "w9.kaijimanga.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-webtoonoku",
+    "name": "WebtoonOku",
+    "lang": "tr",
+    "home": "https://webtoonoku.org",
+    "host": "webtoonoku.org",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-ww13",
+    "name": "Read One Piece Manga Onl",
+    "lang": "en",
+    "home": "https://ww13.readonepiece.com",
+    "host": "ww13.readonepiece.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-ww2",
+    "name": "Read Ichi the Witch Mang",
+    "lang": "en",
+    "home": "https://ww2.readichithewitch.com",
+    "host": "ww2.readichithewitch.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-ww3",
+    "name": "Read Blue Lock Manga Onl",
+    "lang": "en",
+    "home": "https://ww3.bluelockread.com",
+    "host": "ww3.bluelockread.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-ww6",
+    "name": "Read Kingdom Manga Onlin",
+    "lang": "en",
+    "home": "https://ww6.readkingdom.com",
+    "host": "ww6.readkingdom.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-ww7",
+    "name": "Read One-Punch Man Manga",
+    "lang": "en",
+    "home": "https://ww7.readopm.com",
+    "host": "ww7.readopm.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-ww8",
+    "name": "Read Nanatsu no Taizai 7",
+    "lang": "en",
+    "home": "https://ww8.read7deadlysins.com",
+    "host": "ww8.read7deadlysins.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-ww9",
+    "name": "Read Fairy Tail & Edens ",
+    "lang": "en",
+    "home": "https://ww9.readfairytail.com",
+    "host": "ww9.readfairytail.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-xn-l3c0azab5a2",
+    "name": "สดใสเมะ",
+    "lang": "th",
+    "home": "https://www.xn--l3c0azab5a2gta.com",
+    "host": "xn--l3c0azab5a2gta.com",
+    "theme": "mangareader"
+  },
+  {
+    "id": "ws-xoxocomic",
+    "name": "XOXO Comics",
+    "lang": "en",
+    "home": "https://xoxocomic.com",
+    "host": "xoxocomic.com",
+    "theme": "unknown"
+  },
+  {
+    "id": "ws-xyzcomics",
+    "name": "XYZ Comics",
+    "lang": "en",
+    "home": "https://xyzcomics.com",
+    "host": "xyzcomics.com",
+    "theme": "wordpress"
+  },
+  {
+    "id": "ws-yakshacomics",
+    "name": "YakshaComics",
+    "lang": "en",
+    "home": "https://yakshacomics.com",
+    "host": "yakshacomics.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-ycscan",
+    "name": "YcScan",
+    "lang": "pt",
+    "home": "https://ycscan.com",
+    "host": "ycscan.com",
+    "theme": "madara"
+  },
+  {
+    "id": "ws-01",
+    "name": "01",
+    "lang": "en",
+    "home": "https://01.komiku.asia",
+    "host": "01.komiku.asia",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://01.komiku.asia/manga/i-became-the-master-of-the-weakest-demon-king",
+      "chapters": 1,
+      "pages": 27,
+      "image": 869003
+    }
+  },
+  {
+    "id": "ws-gedecomix",
+    "name": "Gedecomix",
+    "lang": "en",
+    "home": "https://gedecomix.com",
+    "host": "gedecomix.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://gedecomix.com/main/",
+      "chapters": 4,
+      "pages": 68,
+      "image": 221780
+    }
+  },
+  {
+    "id": "ws-komikindo-2",
+    "name": "Komikindo",
+    "lang": "en",
+    "home": "https://komikindo.click",
+    "host": "komikindo.click",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://komikindo.click/manga/oyome-san-no-renshuu-ga-aru/",
+      "chapters": 1,
+      "pages": 7,
+      "image": 45819
+    }
+  },
+  {
+    "id": "ws-lxmanga",
+    "name": "Lxmanga",
+    "lang": "en",
+    "home": "https://lxmanga.org",
+    "host": "lxmanga.org",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://lxmanga.org/doujinshi/fate-grand-order",
+      "chapters": 1,
+      "pages": 1,
+      "image": 7692
+    }
+  },
+  {
+    "id": "ws-manga-lc",
+    "name": "Manga-Lc",
+    "lang": "en",
+    "home": "https://manga-lc.net",
+    "host": "manga-lc.net",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://manga-lc.net/manga-genre/manhua/",
+      "chapters": 1,
+      "pages": 15,
+      "image": 107783
+    }
+  },
+  {
+    "id": "ws-mangadistrict",
+    "name": "Mangadistrict",
+    "lang": "en",
+    "home": "https://mangadistrict.com",
+    "host": "mangadistrict.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://mangadistrict.com/series/",
+      "chapters": 43,
+      "pages": 23,
+      "image": 752572
+    }
+  },
+  {
+    "id": "ws-mangahot",
+    "name": "Mangahot",
+    "lang": "en",
+    "home": "https://mangahot.org",
+    "host": "mangahot.org",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://mangahot.org/manga/",
+      "chapters": 32,
+      "pages": 109,
+      "image": 95309
+    }
+  },
+  {
+    "id": "ws-mangatop",
+    "name": "Mangatop",
+    "lang": "en",
+    "home": "https://mangatop.org",
+    "host": "mangatop.org",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://mangatop.org/trending-manga-year/",
+      "chapters": 22,
+      "pages": 22,
+      "image": 392115
+    }
+  },
+  {
+    "id": "ws-mangasusuku",
+    "name": "Mangasusuku",
+    "lang": "en",
+    "home": "https://mangasusuku.com",
+    "host": "mangasusuku.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://mangasusuku.com/komik/set-it/",
+      "chapters": 124,
+      "pages": 18,
+      "image": 148957
+    }
+  },
+  {
+    "id": "ws-manhwahub",
+    "name": "Manhwahub",
+    "lang": "en",
+    "home": "https://manhwahub.to",
+    "host": "manhwahub.to",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://manhwahub.to/manhwa/",
+      "chapters": 27,
+      "pages": 6,
+      "image": 556720
+    }
+  },
+  {
+    "id": "ws-nettruyen17s",
+    "name": "Nettruyen17S",
+    "lang": "en",
+    "home": "https://nettruyen17s.com",
+    "host": "nettruyen17s.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://nettruyen17s.com/the-loai/chuyen-sinh",
+      "chapters": 9,
+      "pages": 34,
+      "image": 364537
+    }
+  },
+  {
+    "id": "ws-nhaduong",
+    "name": "Nhaduong",
+    "lang": "en",
+    "home": "https://nhaduong.com",
+    "host": "nhaduong.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://nhaduong.com/manga-genre/truyen-tranh/",
+      "chapters": 1,
+      "pages": 2,
+      "image": 311315
+    }
+  },
+  {
+    "id": "ws-oriyami",
+    "name": "Oriyami",
+    "lang": "en",
+    "home": "https://oriyami.com",
+    "host": "oriyami.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://oriyami.com/digital-comic/daily-chaldea",
+      "chapters": 7,
+      "pages": 1,
+      "image": 230135
+    }
+  },
+  {
+    "id": "ws-reader-2",
+    "name": "Reader",
+    "lang": "en",
+    "home": "https://reader.deathtollscans.net",
+    "host": "reader.deathtollscans.net",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://reader.deathtollscans.net/directory/",
+      "chapters": 3,
+      "pages": 23,
+      "image": 121700
+    }
+  },
+  {
+    "id": "ws-reader-3",
+    "name": "Reader",
+    "lang": "en",
+    "home": "https://reader.seinagi.org.es",
+    "host": "reader.seinagi.org.es",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://reader.seinagi.org.es/series/bousou_shojo/",
+      "chapters": 3,
+      "pages": 3,
+      "image": 58812
+    }
+  },
+  {
+    "id": "ws-webtoonscan",
+    "name": "Webtoonscan",
+    "lang": "en",
+    "home": "https://webtoonscan.org",
+    "host": "webtoonscan.org",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://webtoonscan.org/manhwa/",
+      "chapters": 26,
+      "pages": 10,
+      "image": 1093815
+    }
+  },
+  {
+    "id": "ws-ww2-2",
+    "name": "Ww2",
+    "lang": "en",
+    "home": "https://ww2.readkagurabachimanga.com",
+    "host": "ww2.readkagurabachimanga.com",
+    "theme": "loose",
+    "evidence": {
+      "work": "https://ww2.readkagurabachimanga.com/manga/kagurabachi/",
+      "chapters": 146,
+      "pages": 59,
+      "image": 529633
+    }
+  },
+  {
+    "id": "ws-mangahub-2",
+    "name": "Mangahub",
+    "lang": "en",
+    "home": "https://mangahub.us",
+    "host": "mangahub.us",
+    "theme": "linked",
+    "evidence": {
+      "chapters": 418,
+      "pages": 6,
+      "image": 53653,
+      "work": "https://mangahub.us/manga/unordinary"
+    }
+  },
+  {
+    "id": "ws-inv-manga-io-vn",
+    "name": "DocTruyen5s",
+    "lang": "vi",
+    "home": "https://manga.io.vn",
+    "host": "manga.io.vn",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-asialotuss-com",
+    "name": "Asia Lotus",
+    "lang": "es",
+    "home": "https://asialotuss.com",
+    "host": "asialotuss.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-bookwalker-jp",
+    "name": "BookWalker Japan",
+    "lang": "ja",
+    "home": "https://bookwalker.jp",
+    "host": "bookwalker.jp",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-euphoriascan-com",
+    "name": "Euphoria Scan",
+    "lang": "pt-BR",
+    "home": "https://euphoriascan.com",
+    "host": "euphoriascan.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-flowermangas-net",
+    "name": "FlowerManga.net",
+    "lang": "pt-BR",
+    "home": "https://flowermangas.net",
+    "host": "flowermangas.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-hotcabaretscan-com",
+    "name": "Hot Cabaret Scan",
+    "lang": "pt-BR",
+    "home": "https://hotcabaretscan.com",
+    "host": "hotcabaretscan.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-izanamiscans-my-id",
+    "name": "Izanami Scans",
+    "lang": "id",
+    "home": "https://izanamiscans.my.id",
+    "host": "izanamiscans.my.id",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-lavascans-com",
+    "name": "Lava Scans",
+    "lang": "ar",
+    "home": "https://lavascans.com",
+    "host": "lavascans.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-lector-pzykosis666hfansub-com",
+    "name": "Pzykosis666HFansub",
+    "lang": "es",
+    "home": "https://lector.pzykosis666hfansub.com",
+    "host": "lector.pzykosis666hfansub.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-leitor-borutoexplorer-com-br",
+    "name": "Boruto Explorer",
+    "lang": "pt-BR",
+    "home": "https://leitor.borutoexplorer.com.br",
+    "host": "leitor.borutoexplorer.com.br",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-mangalivre-to",
+    "name": "Manga Livre.to",
+    "lang": "pt-BR",
+    "home": "https://mangalivre.to",
+    "host": "mangalivre.to",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-reader-decadencescans-com",
+    "name": "Decadence Scans",
+    "lang": "en",
+    "home": "https://reader.decadencescans.com",
+    "host": "reader.decadencescans.com",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-crotpedia-net",
+    "name": "CrotPedia",
+    "lang": "id",
+    "home": "https://crotpedia.net",
+    "host": "crotpedia.net",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-elvosque-es",
+    "name": "El Vosque",
+    "lang": "es",
+    "home": "https://elvosque.es",
+    "host": "elvosque.es",
+    "theme": "inventory"
+  },
+  {
+    "id": "ws-inv-fareeqx-com",
+    "name": "Team X",
+    "lang": "ar",
+    "home": "https://fareeqx.com",
+    "host": "fareeqx.com",
+    "theme": "inventory"
+  }
+]

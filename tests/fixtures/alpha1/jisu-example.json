@@ -1,0 +1,10 @@
+{
+  "id": "jisu-example",
+  "category": "dm5-module",
+  "module": "dm5_reader",
+  "search": {"func": "jisu_search", "kwargs": {"query": "One Piece"}},
+  "transport": {"module": "providers", "attribute": "page", "kind": "html-tree"},
+  "payload": "<html><body><div class=\"title\"><a href=\"/manhua123/\" title=\"One Piece\">One Piece</a></div></body></html>",
+  "expect": {"min_rows": 1, "home": "https://www.1kkk.com", "title_contains": "One Piece", "url_contains": "/manhua123/"},
+  "notes": "DM5/极速漫画适配器：title 锚点，作品链接 /manhua{id}/ 正则校验。"
+}

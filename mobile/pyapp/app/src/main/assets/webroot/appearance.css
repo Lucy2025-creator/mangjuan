@@ -1,0 +1,122 @@
+/* 4.1 全站外观与无障碍：设计 token、主题色、字号、圆角、高对比、护眼与减少动效。 */
+:root {
+  --mj-space-1: 4px; --mj-space-2: 8px; --mj-space-3: 12px; --mj-space-4: 16px; --mj-space-5: 24px;
+  --mj-radius-sm: 8px; --mj-radius-md: 14px; --mj-radius-lg: 22px; --mj-radius-scale: 1;
+  --mj-font-scale: 1; --mj-eye-veil: 0; --mj-duration-fast: 140ms; --mj-duration-base: 220ms;
+}
+html[data-accent="custom"] {
+  --accent: var(--custom-accent, #6ef2c4);
+  --accent-soft: var(--custom-accent-soft, rgba(110, 242, 196, .14));
+}
+/* 界面字号档位：通过 CSS 变量缩放字号与必要控件尺寸，不使用非标准 zoom。
+   旧版在 body 上挂 zoom，Android WebView 对 body zoom 的命中测试/滚动坐标处理
+   存在偏差，表现为页面大部分区域点不动、只有底部一条能滑；鸿蒙/卓易通正常。
+   档位为 1 时下列 calc 结果等于基准值，不回归现有外观。 */
+html[data-mj-font-scale] body {
+  font-size: calc(14px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .settings-field select,
+html[data-mj-font-scale] .settings-field input,
+html[data-mj-font-scale] .settings-field textarea,
+html[data-mj-font-scale] .action-button,
+html[data-mj-font-scale] .action-link,
+html[data-mj-font-scale] .checkin-button,
+html[data-mj-font-scale] .achievement-button,
+html[data-mj-font-scale] .settings-save,
+html[data-mj-font-scale] .dock-item {
+  font-size: calc(12px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .settings-note,
+html[data-mj-font-scale] .settings-check,
+html[data-mj-font-scale] .settings-field > span,
+html[data-mj-font-scale] .settings-group > summary b {
+  font-size: calc(11px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .settings-state,
+html[data-mj-font-scale] .settings-hint,
+html[data-mj-font-scale] .settings-group > summary small,
+html[data-mj-font-scale] .settings-actions .quiet,
+html[data-mj-font-scale] .v2ray-head .quiet {
+  font-size: calc(10px * var(--mj-font-scale, 1));
+}
+
+/* 触控防护：文档主体允许垂直滑动，可点控件保留 manipulation（去掉双击缩放延迟）。
+   不在 body 上挂 zoom / transform，避免 Android WebView 命中测试坐标偏移。 */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { touch-action: auto; overscroll-behavior-y: contain; }
+button, a, select, summary, label, .dock-item { touch-action: manipulation; }
+
+/* 圆角预设：覆盖常见卡片、输入框、按钮与 Dock，避免出现尖角混搭。 */
+html[data-mj-radius="small"] { --mj-radius-scale: .72; }
+html[data-mj-radius="large"] { --mj-radius-scale: 1.32; }
+html[data-mj-radius] .result-card,
+html[data-mj-radius] .settings-card,
+html[data-mj-radius] .settings-group,
+html[data-mj-radius] .glass-card,
+html[data-mj-radius] .search-box,
+html[data-mj-radius] .resume-card,
+html[data-mj-radius] .source-card,
+html[data-mj-radius] .settings-field input,
+html[data-mj-radius] .settings-field select,
+html[data-mj-radius] .settings-field textarea,
+html[data-mj-radius] .action-button,
+html[data-mj-radius] .quiet,
+html[data-mj-radius] .accent,
+html[data-mj-radius] button {
+  border-radius: calc(14px * var(--mj-radius-scale, 1)) !important;
+}
+html[data-mj-radius="small"] .search-box button,
+html[data-mj-radius="large"] .search-box button { border-radius: calc(9px * var(--mj-radius-scale, 1)) !important; }
+
+/* 高对比模式：加深面板、提亮次级文字与边框。 */
+html[data-mj-contrast="high"] {
+  --muted: #d9e8e4 !important;
+  --line: rgba(255, 255, 255, .42) !important;
+  --panel: #0a1013 !important;
+  --panel-2: #111b20 !important;
+  --text: #f7fcfb !important;
+}
+html[data-mj-contrast="high"] .settings-note,
+html[data-mj-contrast="high"] .settings-hint,
+html[data-mj-contrast="high"] small { color: #d9e8e4 !important; }
+html[data-mj-contrast="high"] :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px !important; }
+
+/* 减少动态效果：系统偏好或用户设置都生效。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+html[data-mj-motion="reduce"] *,
+html[data-mj-motion="reduce"] *::before,
+html[data-mj-motion="reduce"] *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+
+/* 全局护眼暖幕：用固定只读叠层，不改变布局、不拦截触控；阅读器内仍保留独立暖度。 */
+html[data-mj-eye="1"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  background: rgba(255, 170, 78, var(--mj-eye-veil, .08));
+  mix-blend-mode: multiply;
+}
+html[data-mj-eye="1"] img,
+html[data-mj-eye="1"] canvas { filter: sepia(calc(var(--mj-eye-warmth, .45) * .16)); }
+
+/* 触控体验：移动端保证可点区域、去掉点击高亮、禁止双击缩放延迟。 */
+@media (pointer: coarse) {
+  button, a, select, [role="button"], .dock-item { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .settings-actions button, .settings-actions a, .quiet, .accent, .checkin-button, .achievement-button { min-height: 44px; }
+  input[type="checkbox"], input[type="range"] { min-height: 32px; }
+}
+html { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+/* 平板布局：设置卡片两列，首页/来源列表更充分利用横向空间。 */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .settings-quick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .settings-quick .settings-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .page-shell { padding-left: 22px; padding-right: 22px; }
+  .results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) and (max-width: 860px) {
+  .mobile-dock { max-width: 560px; margin-inline: auto; }
+}

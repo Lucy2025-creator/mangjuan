@@ -1,0 +1,5 @@
+requests>=2.32,<3
+lxml>=5,<7
+Pillow>=10,<14
+playwright>=1.49,<2
+PySocks>=1.7,<2

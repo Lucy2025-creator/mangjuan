@@ -1,0 +1,237 @@
+{
+  "generated": "2026-12-13",
+  "method": "sweep.sqlite3：尝试>=50且成功=0",
+  "sources": [
+    {
+      "id": "globalcomix",
+      "attempts": 26344,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：HTTP 403",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dingmanhua",
+      "attempts": 7134,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kodansha-us",
+      "attempts": 6302,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（chapter）：HTTP 404",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kadokawa-ace",
+      "attempts": 5186,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（search）：站内搜索没有匹配作品",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "baozi",
+      "attempts": 4514,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：本机接口超时（重试后仍失败）：HTTPConnectionPool(host='127.0.0.1', port=8765): Read timed out. (read timeout=40)",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dengeki-comics-next",
+      "attempts": 2243,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dragon-age",
+      "attempts": 1897,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dengeki-comics",
+      "attempts": 1297,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "gshe",
+      "attempts": 1202,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "beam-comics",
+      "attempts": 1120,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "overlapcomics",
+      "attempts": 1019,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mf-alive",
+      "attempts": 987,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "asuka-dx",
+      "attempts": 959,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "asuka",
+      "attempts": 839,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（search）：能搜到作品，但没有可用的阅读入口",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "harta",
+      "attempts": 777,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "sevenseas",
+      "attempts": 768,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ReadTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "tobooks",
+      "attempts": 750,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（image）：这一页只有站方广告图",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mf-flapper",
+      "attempts": 731,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "dengeki-comics-ex",
+      "attempts": 657,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "asuka-cldx",
+      "attempts": 650,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "mf-gene",
+      "attempts": 566,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "fleur",
+      "attempts": 513,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "sylph",
+      "attempts": 504,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "estar",
+      "attempts": 483,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kirapo",
+      "attempts": 385,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（chapter）：该来源页面没有可识别的漫画图页或正文",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "aokishi",
+      "attempts": 220,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "hu-comics",
+      "attempts": 176,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "comicnewtype",
+      "attempts": 176,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "youngace",
+      "attempts": 133,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "kadokawa-ace-extra",
+      "attempts": 109,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（search）：站内搜索没有匹配作品",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "shonenace",
+      "attempts": 97,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：原站只返回登录/购买占位页，没有公开的章节目录",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "drecomics",
+      "attempts": 78,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（chapter）：该章节页没有可识别的漫画图页或正文",
+      "last_checked": "2026-12-18 23:50:03"
+    },
+    {
+      "id": "vamp-comics",
+      "attempts": 71,
+      "ok": 0,
+      "reason": "3.10 重测仍失败（contents）：ConnectTimeout",
+      "last_checked": "2026-12-18 23:50:03"
+    }
+  ]
+}

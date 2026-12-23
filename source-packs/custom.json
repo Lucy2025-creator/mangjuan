@@ -1,0 +1,2270 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "urasunday",
+      "version": 2,
+      "name": "裏サンデー",
+      "lang": "ja",
+      "home": "https://urasunday.com",
+      "theme": "unknown",
+      "adapter": "python",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "悪忍の頭領",
+        "work": "https://urasunday.com/title/28336",
+        "chapter": "https://urasunday.com/title/28336/356548"
+      },
+      "tier": "",
+      "novel": false,
+      "adapter_file": "urasunday.py"
+    },
+    {
+      "id": "webmangahot",
+      "version": 2,
+      "name": "マンガほっとWEB",
+      "lang": "ja",
+      "home": "https://web.mangahot.jp",
+      "theme": "unknown",
+      "adapter": "python",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "終末のワルキューレ",
+        "work": "https://web.mangahot.jp/works/detail.php?work_code=z_R0123",
+        "chapter": "https://web.mangahot.jp/works/free.php?story_id=6161"
+      },
+      "tier": "",
+      "novel": false,
+      "adapter_file": "webmangahot.py"
+    },
+    {
+      "id": "ws-comics-inkr-com",
+      "version": 2,
+      "name": "comics.inkr.com",
+      "lang": "en",
+      "home": "https://comics.inkr.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://comics.inkr.com/title/5102-alter-ego-2-noel-june?ref=section_new_noteworthy_home",
+        "chapter": "https://comics.inkr.com/title/5102-alter-ego-2-noel-june/chapter/196008-free-preview"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-v7-kiryuu-to",
+      "version": 2,
+      "name": "v7.kiryuu.to",
+      "lang": "en",
+      "home": "https://v7.kiryuu.to",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://v8.kiryuu.to/manga/one-punch-man/",
+        "chapter": "https://v8.kiryuu.to/manga/one-punch-man/chapter-1.153525/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-yaoiscan-me",
+      "version": 2,
+      "name": "yaoiscan.me",
+      "lang": "en",
+      "home": "https://yaoiscan.me",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://yaoiscan.me/read/one-shot-three-birds/",
+        "chapter": "https://yaoiscan.me/read/one-shot-three-birds/chapter-10/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangaomega-com",
+      "version": 2,
+      "name": "mangaomega.com",
+      "lang": "en",
+      "home": "https://mangaomega.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangaomega.com/one-piece-1202/",
+        "chapter": "https://mangaomega.com/lookism-chapter-639/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-funktoon-com",
+      "version": 2,
+      "name": "funktoon.com",
+      "lang": "en",
+      "home": "https://funktoon.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://funktoon.com/serie/republica-animal",
+        "chapter": "https://funktoon.com/serie/republica-animal/episodio/19500"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-magustoon-org",
+      "version": 3,
+      "name": "magustoon.org",
+      "lang": "en",
+      "home": "https://magustoon.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://magustoon.org/series/honey-why-can-t-we-get-a-divorce",
+        "chapter": "https://magustoon.org/series/honey-why-can-t-we-get-a-divorce/chapter-1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-orion-scans-com",
+      "version": 2,
+      "name": "orion-scans.com",
+      "lang": "en",
+      "home": "https://orion-scans.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://orion-scans.com/series/when-i-became-a-commoner-they-broke-off-our-engagement!",
+        "chapter": "https://orion-scans.com/series/when-i-became-a-commoner-they-broke-off-our-engagement!/chapter-35"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-apcomics-org",
+      "version": 3,
+      "name": "apcomics.org",
+      "lang": "en",
+      "home": "https://apcomics.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://apcomics.org/manga/mai-arti-boa-hancock-kuja-pirates-x-marines-the-deal-one-piece/",
+        "chapter": "https://apcomics.org/manga/aarokira-aarokira-singles/1-chapter-1-artist-aarokira/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-divascans-org",
+      "version": 2,
+      "name": "divascans.org",
+      "lang": "en",
+      "home": "https://divascans.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://divascans.org/series/comic/one-day-bdsm-workshop",
+        "chapter": "https://divascans.org/series/comic/one-day-bdsm-workshop/chapter/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-sacachispa-site",
+      "version": 2,
+      "name": "sacachispa.site",
+      "lang": "es",
+      "home": "https://sacachispa.site",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://sacachispa.site/manga/8446bdc3-d71a-425f-9d28-4221b3250417/itoko-no-onee-chan-ni-amaechau",
+        "chapter": "https://sacachispa.site/read/792eccf9-32bc-4a2d-a23f-e483f2bbdb1d"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangamachina-com",
+      "version": 2,
+      "name": "mangamachina.com",
+      "lang": "en",
+      "home": "https://mangamachina.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangamachina.com/manga/one-piece",
+        "chapter": "https://mangamachina.com/manga/one-piece/chapter-1194"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-olympustaff-com",
+      "version": 2,
+      "name": "olympustaff.com",
+      "lang": "en",
+      "home": "https://olympustaff.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://fareeqx.com/series/solo-swordmaster",
+        "chapter": "https://fareeqx.com/series/solo-swordmaster/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-topmanga-world",
+      "version": 2,
+      "name": "topmanga.world",
+      "lang": "en",
+      "home": "https://topmanga.world",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://topmanga.world/manga/someone-stop-her-uncensored",
+        "chapter": "https://topmanga.world/manga/someone-stop-her-uncensored/chapter-86"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangadass-com",
+      "version": 2,
+      "name": "mangadass.com",
+      "lang": "en",
+      "home": "https://mangadass.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangadass.com/manga/someone-stop-her-uncensored",
+        "chapter": "https://mangadass.com/manga/someone-stop-her-uncensored/chapter-1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-leercapitulo-co",
+      "version": 2,
+      "name": "leercapitulo.co",
+      "lang": "en",
+      "home": "https://leercapitulo.co",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://leercapitulo.co/manga/0ku2s3mf55/novato-solo-a-nivel-maximo/",
+        "chapter": "https://leercapitulo.co/leer/0ku2s3mf55/novato-solo-a-nivel-maximo/289/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangadenizi-net",
+      "version": 2,
+      "name": "mangadenizi.net",
+      "lang": "en",
+      "home": "https://mangadenizi.net",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangadenizi.net/manga/one-piece",
+        "chapter": "https://mangadenizi.net/read/one-piece/0762"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-lgbtoon-com",
+      "version": 2,
+      "name": "lgbtoon.com",
+      "lang": "en",
+      "home": "https://lgbtoon.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://lgbtoon.com/title/one-room-ta",
+        "chapter": "https://lgbtoon.com/title/one-room-ta/chapter/0"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-wurmz-net",
+      "version": 2,
+      "name": "wurmz.net",
+      "lang": "en",
+      "home": "https://wurmz.net",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://wurmz.net/detail/manhwa/aku-menyuap-para-penjahat-dengan-uang",
+        "chapter": "https://wurmz.net/detail/manhwa/aku-menyuap-para-penjahat-dengan-uang/chapter/29"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-frieren-online",
+      "version": 2,
+      "name": "frieren.online",
+      "lang": "en",
+      "home": "https://frieren.online",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://ww6.frieren.online/manga/sousou-no-frieren-chapter-83/",
+        "chapter": "https://ww6.frieren.online/manga/sousou-no-frieren-chapter-82/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-toongod-cc",
+      "version": 2,
+      "name": "toongod.cc",
+      "lang": "en",
+      "home": "https://toongod.cc",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://toongod.cc/webtoon/someone-stop-her-uncensored/",
+        "chapter": "https://toongod.cc/webtoon/someone-stop-her-uncensored/chapter-86/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-qimanga-com",
+      "version": 2,
+      "name": "qimanga.com",
+      "lang": "en",
+      "home": "https://qimanga.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://qimanga.com/series/the-ruler-of-darkness",
+        "chapter": "https://qimanga.com/series/the-ruler-of-darkness/chapter-1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manhwaonline-org",
+      "version": 2,
+      "name": "manhwaonline.org",
+      "lang": "en",
+      "home": "https://manhwaonline.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://manhwaonline.org/manga/someone-stop-her-uncensored/",
+        "chapter": "https://manhwaonline.org/manga/someone-stop-her-uncensored/chapter-86/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-erisscans-com",
+      "version": 2,
+      "name": "erisscans.com",
+      "lang": "en",
+      "home": "https://erisscans.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://erisscans.com/series/662d59c6f93/",
+        "chapter": "https://erisscans.com/chapter/662d59c6f93-662d67b15ec/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-rinkocomics-com",
+      "version": 2,
+      "name": "rinkocomics.com",
+      "lang": "en",
+      "home": "https://rinkocomics.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://rinkocomics.com/novel_chapter/the-good-daughter-in-law-is-gone-chapter-80/",
+        "chapter": "https://rinkocomics.com/novel_chapter/the-good-daughter-in-law-is-gone-chapter-50/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manga-honkaiimpact3-com",
+      "version": 2,
+      "name": "manga.honkaiimpact3.com",
+      "lang": "en",
+      "home": "https://manga.honkaiimpact3.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "More",
+        "work": "https://manga.honkaiimpact3.com/book/1004",
+        "chapter": "https://manga.honkaiimpact3.com/book/1004/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-toon-hub-com",
+      "version": 2,
+      "name": "toon-hub.com",
+      "lang": "en",
+      "home": "https://toon-hub.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://toon-hub.com/comics/one-spot-on-the-wall/",
+        "chapter": "https://toon-hub.com/en/comics/one-spot-on-the-wall/episode-1/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-qtoon-org",
+      "version": 2,
+      "name": "qtoon.org",
+      "lang": "en",
+      "home": "https://qtoon.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://qtoon.org/manga/9111/pale-bones-and-blossoms",
+        "chapter": "https://qtoon.org/read/613340"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-demonicscans-org",
+      "version": 2,
+      "name": "demonicscans.org",
+      "lang": "en",
+      "home": "https://demonicscans.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://demonicscans.org/manga/One-Skeleton-per-Second%253A-I-Unleashed-the-Undead-Calamity-During-the-College-Entrance-Exam%2521",
+        "chapter": "https://demonicscans.org/chaptered.php?manga=14610&chapter=1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-ezmanga-org",
+      "version": 2,
+      "name": "ezmanga.org",
+      "lang": "en",
+      "home": "https://ezmanga.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://ezmanga.org/series/to-me-who-does-not-love-you",
+        "chapter": "https://ezmanga.org/series/to-me-who-does-not-love-you/chapter-1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manhwabuddy-com",
+      "version": 2,
+      "name": "manhwabuddy.com",
+      "lang": "en",
+      "home": "https://manhwabuddy.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://manhwabuddy.com/manhwa/one-piece/",
+        "chapter": "https://manhwabuddy.com/manhwa/one-piece/chapter-1201/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangakimi-com",
+      "version": 2,
+      "name": "mangakimi.com",
+      "lang": "en",
+      "home": "https://mangakimi.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://www.mangakimi.com/manga/one-piece/",
+        "chapter": "https://www.mangakimi.com/one-piece-%e0%b8%95%e0%b8%ad%e0%b8%99%e0%b8%97%e0%b8%b5%e0%b9%88-1015/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-valirscans-org",
+      "version": 2,
+      "name": "valirscans.org",
+      "lang": "en",
+      "home": "https://valirscans.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://valirscans.org/series/comic/one-husband-is-enough",
+        "chapter": "https://valirscans.org/series/comic/one-husband-is-enough/chapter/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-ariatoon-com",
+      "version": 2,
+      "name": "ariatoon.com",
+      "lang": "en",
+      "home": "https://ariatoon.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://ariatoon.com/series/manga/5040b52a-cdb1-4348-94ad-402133a7d4cc",
+        "chapter": "https://ariatoon.com/series/manga/5040b52a-cdb1-4348-94ad-402133a7d4cc/episodes/553d877c-4d13-4491-b01b-8f633922eecd"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manhuaplus-com",
+      "version": 2,
+      "name": "manhuaplus.com",
+      "lang": "en",
+      "home": "https://manhuaplus.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Chapter 3862",
+        "work": "https://manhuaplus.com/manga-genre/anime/",
+        "chapter": "https://manhuaplus.com/manga/tales-of-demons-and-gods01/chapter-542-1/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangakoma01-top",
+      "version": 2,
+      "name": "mangakoma01.top",
+      "lang": "ja",
+      "home": "https://mangakoma01.top",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "ワンピース",
+        "work": "https://mangakoma01.top/manga/wanpisuaboru",
+        "chapter": "https://mangakoma01.top/manga/wanpisuaboru/di1201hua"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-komikav-net",
+      "version": 2,
+      "name": "komikav.net",
+      "lang": "en",
+      "home": "https://komikav.net",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://komikav.net/manga/high-martial-world-one-hand-to-overwhelm-three-thousand-emperors/",
+        "chapter": "https://komikav.net/manga/high-martial-world-one-hand-to-overwhelm-three-thousand-emperors/chapter-1/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-fsicomics-com",
+      "version": 2,
+      "name": "fsicomics.com",
+      "lang": "en",
+      "home": "https://fsicomics.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://fsicomics.com/slime-cocoon-one-piece-win4699/",
+        "chapter": "https://fsicomics.com/tell-me-you-love-me-more-than-her-chapter-4-amemikuro/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-drakecomic-net",
+      "version": 2,
+      "name": "drakecomic.net",
+      "lang": "en",
+      "home": "https://drakecomic.net",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://drakecomic.net/series/comic/global-job-change-as-a-necromancer-i-alone-am-a-natural-disaster",
+        "chapter": "https://drakecomic.net/series/comic/global-job-change-as-a-necromancer-i-alone-am-a-natural-disaster/chapter/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-en-thunderscans-com",
+      "version": 2,
+      "name": "en-thunderscans.com",
+      "lang": "en",
+      "home": "https://en-thunderscans.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://en-thunderscans.com/comics/the-illegitimate-son-became-a-monster-summoner/",
+        "chapter": "https://en-thunderscans.com/the-illegitimate-son-became-a-monster-summoner-chapter-14/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-w22-thebeginningaftertheendmanga-com",
+      "version": 2,
+      "name": "w22.thebeginningaftertheendmanga.com",
+      "lang": "en",
+      "home": "https://w22.thebeginningaftertheendmanga.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "The Beginning After The End, Chapter 257",
+        "work": "https://w22.thebeginningaftertheendmanga.com/manga/the-beginning-after-the-end-chapter-257/",
+        "chapter": "https://w22.thebeginningaftertheendmanga.com/manga/the-beginning-after-the-end-chapter-256/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-voratoon-co",
+      "version": 2,
+      "name": "voratoon.co",
+      "lang": "en",
+      "home": "https://voratoon.co",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://voratoon.co/series/i-alone-am-the-true-chaebol",
+        "chapter": "https://voratoon.co/series/i-alone-am-the-true-chaebol/chapter/1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manhuaplus-org",
+      "version": 2,
+      "name": "manhuaplus.org",
+      "lang": "en",
+      "home": "https://manhuaplus.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://manhuaplus.org/manga/solo-leveling-ragnarok",
+        "chapter": "https://manhuaplus.org/manga/solo-leveling-ragnarok/chapter-0"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-saycomic-com",
+      "version": 2,
+      "name": "saycomic.com",
+      "lang": "en",
+      "home": "https://saycomic.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://saycomic.com/en/series/i-m-dating-a-dark-summoner",
+        "chapter": "https://saycomic.com/en/series/i-m-dating-a-dark-summoner/chapter-81"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangadna-com",
+      "version": 2,
+      "name": "mangadna.com",
+      "lang": "en",
+      "home": "https://mangadna.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangadna.com/manga/someone-stop-her-uncensored",
+        "chapter": "https://mangadna.com/manga/someone-stop-her-uncensored/chapter-86"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangafreak-io",
+      "version": 2,
+      "name": "mangafreak.io",
+      "lang": "en",
+      "home": "https://mangafreak.io",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://mangafreak.io/Manga/One_Piece",
+        "chapter": "https://mangafreak.io/Read1_One_Piece_1202"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-asianhobbyist-com",
+      "version": 2,
+      "name": "asianhobbyist.com",
+      "lang": "en",
+      "home": "https://asianhobbyist.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://www.asianhobbyist.com/series/after-being-abandoned-i-realized-that-i-had-reincarnated/",
+        "chapter": "https://www.asianhobbyist.com/abandoned-reincarnation/abandoned-reincarnation-chapter-2/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-kaystls-site",
+      "version": 2,
+      "name": "kaystls.site",
+      "lang": "en",
+      "home": "https://kaystls.site",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://kaystls.site/going-to-another-world-on-your-own-%ef%bd%9ea-story-that-begins-with-a-not-so-sweet-upbringing/",
+        "chapter": "https://kaystls.site/going-to-another-world-on-your-own-%EF%BD%9Ea-story-that-begins-with-a-not-so-sweet-upbringing/chapter-1/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-lightnovelstranslations-com",
+      "version": 2,
+      "name": "lightnovelstranslations.com",
+      "lang": "en",
+      "home": "https://lightnovelstranslations.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "One Piece",
+        "work": "https://lightnovelstranslations.com/novel/the-galactic-navy-officer-becomes-an-adventurer/",
+        "chapter": "https://lightnovelstranslations.com/novel/the-galactic-navy-officer-becomes-an-adventurer/chapter-1-battleship-iris-conrad-part-1/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-nobadnovel-com",
+      "version": 2,
+      "name": "nobadnovel.com",
+      "lang": "en",
+      "home": "https://nobadnovel.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://www.nobadnovel.com/series/longevity-i-am-an-angel-investor-in-the-cultivation-world",
+        "chapter": "https://www.nobadnovel.com/series/longevity-i-am-an-angel-investor-in-the-cultivation-world/chapter-1-longevity-investment-system"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-flamecomics-com",
+      "version": 2,
+      "name": "FlameComics",
+      "lang": "en",
+      "home": "https://flamecomics.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling: Ragnarok",
+        "work": "https://flamecomics.com/series/143",
+        "chapter": "https://flamecomics.com/series/143/b243676034a04292"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mgeko-cc",
+      "version": 2,
+      "name": "Mgeko",
+      "lang": "en",
+      "home": "https://mgeko.cc",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "One Skeleton per Second",
+        "work": "https://mgeko.cc/manga/myih-one-skeleton-per-second-i-unleashed-the-undead-calamity-during-the-college-entrance-exam/",
+        "chapter": "https://mgeko.cc/reader/en/myih-one-skeleton-per-second-i-unleashed-the-undead-calamity-during-the-college-entrance-exam-chapter-1-eng-li/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-roliascansmanga-com",
+      "version": 2,
+      "name": "RoliaScansManga",
+      "lang": "en",
+      "home": "https://roliascansmanga.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling Ragnarok",
+        "work": "https://roliascansmanga.com/manga/solo-leveling-ragnarok/",
+        "chapter": "https://roliascansmanga.com/solo-leveling-ragnarok-chapter-77/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-manhuaplus-direct",
+      "version": 3,
+      "name": "ManhuaPlus",
+      "lang": "en",
+      "home": "https://manhuaplus.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling: Ragnarok",
+        "work": "https://manhuaplus.org/manga/solo-leveling-ragnarok",
+        "chapter": "https://manhuaplus.org/manga/solo-leveling-ragnarok/chapter-0"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-komascans-direct",
+      "version": 4,
+      "name": "KomaScans",
+      "lang": "en",
+      "home": "https://komascans.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://komascans.com/en/series/solo-leveling",
+        "chapter": "https://komascans.com/en/read/solo-leveling/chapter-1"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-mangamoka-com",
+      "version": 3,
+      "name": "MangaMoka",
+      "lang": "es",
+      "home": "https://mangamoka.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://www.mangamoka.com/en/manga/solo-leveling-en.html",
+        "chapter": "https://www.mangamoka.com/en/solo-leveling-en/solo-leveling-en-chapter-201.html"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-azurascans-com",
+      "version": 2,
+      "name": "AzuraScans",
+      "lang": "en",
+      "home": "https://azurascans.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "Solo Leveling",
+        "work": "https://www.azurascans.com/en/manga/solo-leveling-en.html",
+        "chapter": "https://www.azurascans.com/en/solo-leveling-en/solo-leveling-en-chapter-202.html"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-lagoonscans-net",
+      "version": 3,
+      "name": "Lagoon Scans",
+      "lang": "en",
+      "home": "https://lagoonscans.net",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "The Fallen Knight Returns with the Power of the Phoenix",
+        "work": "https://lagoonscans.net/manga/the-fallen-knight-returns-with-the-power-of-the-phoenix/",
+        "chapter": "https://lagoonscans.net/the-fallen-knight-returns-with-the-power-of-the-phoenix-chapter-15/"
+      },
+      "tier": "",
+      "novel": false
+    },
+    {
+      "id": "ws-17k-com",
+      "version": 2,
+      "name": "17K小说网",
+      "lang": "zh",
+      "home": "https://www.17k.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "炼个丹怎么就玩坏修仙界了！",
+        "work": "https://www.17k.com/book/3631088.html",
+        "chapter": "https://www.17k.com/chapter/3631088/50404737.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-wetriedtls-com",
+      "version": 2,
+      "name": "We Tried TLS",
+      "lang": "en",
+      "home": "https://wetriedtls.com",
+      "theme": "madara",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "Academy’s Pure Love Dark Knight",
+        "work": "https://wetriedtls.com/series/academys-pure-love-dark-knight",
+        "chapter": "https://wetriedtls.com/series/academys-pure-love-dark-knight/chapter-0"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-scrollerspub-com",
+      "version": 2,
+      "name": "Scrollers",
+      "lang": "en",
+      "home": "https://scrollerspub.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "One Dragon",
+        "work": "https://www.scrollerspub.com/novel/shadow-slave",
+        "chapter": "https://www.scrollerspub.com/read/de9eb013-47a4-42fb-b44b-6e030048d811"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-4yt-net",
+      "version": 2,
+      "name": "四月天",
+      "lang": "zh",
+      "home": "https://www.4yt.net",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "都重生了",
+        "work": "https://www.4yt.net/book/3668890.html",
+        "chapter": "https://www.4yt.net/chapter/3668890/50250885.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-80zw-cc",
+      "version": 2,
+      "name": "八零中文",
+      "lang": "zh",
+      "home": "http://www.80zw.cc",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "http://www.80zw.cc/book/2280/",
+        "chapter": "http://www.80zw.cc/book/2280/29554638.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-97k-cc",
+      "version": 2,
+      "name": "就去看网",
+      "lang": "zh",
+      "home": "https://www.97k.cc",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.97k.cc/book/105270/",
+        "chapter": "https://www.97k.cc/book/105270/50310524.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-biquge55-net",
+      "version": 2,
+      "name": "笔趣阁55",
+      "lang": "zh",
+      "home": "https://www.biquge55.net",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.biquge55.net/book/info105235/",
+        "chapter": "https://www.biquge55.net/book/info105235/77767911.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-bqg36-com",
+      "version": 2,
+      "name": "笔趣阁36",
+      "lang": "zh",
+      "home": "https://www.bqg36.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "斗破苍穹",
+        "work": "https://www.bqg36.com/books/26174/",
+        "chapter": "https://www.bqg36.com/books/26174/6683986.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-bxwx-in",
+      "version": 2,
+      "name": "笔下文学",
+      "lang": "zh",
+      "home": "https://www.bxwx.in",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.bxwx.in/book/30647/",
+        "chapter": "https://www.bxwx.in/book/30647/2718211.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-npzw-com",
+      "version": 2,
+      "name": "女仆中文",
+      "lang": "zh",
+      "home": "https://www.npzw.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.npzw.com/book/2279/",
+        "chapter": "https://www.npzw.com/book/2279/29554637.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-ranwenbook-com",
+      "version": 2,
+      "name": "燃文小说",
+      "lang": "zh",
+      "home": "https://www.ranwenbook.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.ranwenbook.com/books/148914/",
+        "chapter": "https://www.ranwenbook.com/books/148914/42614252.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-wcxsw-com",
+      "version": 2,
+      "name": "无错小说",
+      "lang": "zh",
+      "home": "https://www.wcxsw.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.wcxsw.com/book/2279/",
+        "chapter": "https://www.wcxsw.com/book/2279/29554637.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-xxwx-net",
+      "version": 2,
+      "name": "潇湘文学",
+      "lang": "zh",
+      "home": "http://www.xxwx.net",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "http://www.xxwx.net/book/2281/",
+        "chapter": "http://www.xxwx.net/book/2281/1288183.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-qqxs-tw",
+      "version": 2,
+      "name": "QQ小说",
+      "lang": "zh",
+      "home": "https://www.qqxs.tw",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.qqxs.tw/book/12742/",
+        "chapter": "https://www.qqxs.tw/read/12742/0.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-bqg13-com",
+      "version": 2,
+      "name": "笔趣阁13",
+      "lang": "zh",
+      "home": "https://www.bqg13.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.bqg13.com/book/7717/",
+        "chapter": "https://www.bqg13.com/book/7717/1979771.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-bqg70-com",
+      "version": 2,
+      "name": "笔趣阁70",
+      "lang": "zh",
+      "home": "https://www.bqg70.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.bqg70.com/book/97852/",
+        "chapter": "https://www.bqg70.com/book/97852/47874446.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-trxs123-com",
+      "version": 2,
+      "name": "同人小说",
+      "lang": "zh",
+      "home": "https://www.trxs123.com",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": true,
+        "text": false
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.trxs123.com/book/3094/",
+        "chapter": "https://www.trxs123.com/book/3094/698447.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-biquge123-cc",
+      "version": 2,
+      "name": "笔趣阁123",
+      "lang": "zh",
+      "home": "https://www.biquge123.cc",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.biquge123.cc/book/7755/",
+        "chapter": "https://www.biquge123.cc/book/7755/1979809.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-jdxs-cc",
+      "version": 2,
+      "name": "经典小说网",
+      "lang": "zh",
+      "home": "http://www.jdxs.cc",
+      "theme": "unknown",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "http://www.jdxs.cc/book/82283/",
+        "chapter": "http://www.jdxs.cc/book/82283/52854836.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-qingdou-la",
+      "version": 2,
+      "name": "青豆小说",
+      "lang": "zh",
+      "home": "https://www.qingdou.la",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.qingdou.la/book/97852/",
+        "chapter": "https://www.qingdou.la/book/97852/33426128.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-sgxiaoshuo-com",
+      "version": 1,
+      "name": "搜狗小说网",
+      "lang": "zh",
+      "home": "http://www.sgxiaoshuo.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {},
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "",
+        "chapter": ""
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-yqzww-org",
+      "version": 2,
+      "name": "言情中文",
+      "lang": "zh",
+      "home": "https://www.yqzww.org",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "https://www.yqzww.org/books/2/",
+        "chapter": "https://www.yqzww.org/books/1/72724961.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-xiaoshuobuluo-com",
+      "version": 2,
+      "name": "小说部落",
+      "lang": "zh",
+      "home": "http://www.xiaoshuobuluo.com",
+      "theme": "wordpress",
+      "adapter": "generic",
+      "enabled": true,
+      "capabilities": {
+        "search": true,
+        "contents": true,
+        "chapter": true,
+        "image": false,
+        "text": true
+      },
+      "fixtures": {
+        "query": "诡秘之主",
+        "work": "http://www.xiaoshuobuluo.com/book/78254/",
+        "chapter": "http://www.xiaoshuobuluo.com/book/78254/13094515.html"
+      },
+      "tier": "",
+      "novel": true
+    },
+    {
+      "id": "ws-ghostoon",
+      "name": "Ghostoon",
+      "lang": "tr",
+      "adapter": "generic",
+      "home": "https://ghostoon.com",
+      "title": "Ghostoon",
+      "description": "tr 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Actually I Was the Real One",
+        "chapter": "https://ghostoon.com/manga/i-am-the-villain/bolum-1/",
+        "home": "https://ghostoon.com"
+      },
+      "evidence": {
+        "work": "https://ghostoon.com/manga/i-am-the-villain/",
+        "chapter": "https://ghostoon.com/manga/i-am-the-villain/bolum-1/",
+        "mode": "image",
+        "pages": 23,
+        "audited_at": "2026-12-20 03:43:14"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:43:14"
+    },
+    {
+      "id": "ws-hatsu",
+      "name": "Hatsu",
+      "lang": "id",
+      "adapter": "generic",
+      "home": "https://new.hatsu.to",
+      "title": "Hatsu",
+      "description": "id 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "One Piece",
+        "chapter": "https://new.hatsu.to/manga/one-piece/chapter-1",
+        "home": "https://new.hatsu.to"
+      },
+      "evidence": {
+        "work": "https://new.hatsu.to/manga/one-piece",
+        "chapter": "https://new.hatsu.to/manga/one-piece/chapter-1",
+        "mode": "image",
+        "pages": 42,
+        "audited_at": "2026-12-20 03:43:44"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:43:44"
+    },
+    {
+      "id": "ws-houseofotakus",
+      "name": "House of Otakus",
+      "lang": "es",
+      "adapter": "generic",
+      "home": "https://houseofotakusv2.xyz",
+      "title": "House of Otakus",
+      "description": "es 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Inaho Kun",
+        "chapter": "https://houseofotakusv2.xyz/manga/inaho-kun-se-supone-que-es-una-novia-falsa/capitulo-8/",
+        "home": "https://houseofotakusv2.xyz"
+      },
+      "evidence": {
+        "work": "https://houseofotakusv2.xyz/manga/inaho-kun-se-supone-que-es-una-novia-falsa/",
+        "chapter": "https://houseofotakusv2.xyz/manga/inaho-kun-se-supone-que-es-una-novia-falsa/capitulo-8/",
+        "mode": "image",
+        "pages": 11,
+        "audited_at": "2026-12-20 03:43:54"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:43:54"
+    },
+    {
+      "id": "ws-klikmanga",
+      "name": "KlikManga",
+      "lang": "id",
+      "adapter": "generic",
+      "home": "https://v1.klikmanga.net",
+      "title": "KlikManga",
+      "description": "id 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "You're The Only One I Can See",
+        "chapter": "https://v1.klikmanga.net/manga/the-villain-of-destiny/chapter-377/",
+        "home": "https://v1.klikmanga.net"
+      },
+      "evidence": {
+        "work": "https://v1.klikmanga.net/manga/the-villain-of-destiny/",
+        "chapter": "https://v1.klikmanga.net/manga/the-villain-of-destiny/chapter-377/",
+        "mode": "image",
+        "pages": 13,
+        "audited_at": "2026-12-20 03:44:27"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:44:27"
+    },
+    {
+      "id": "ws-lumosgg",
+      "name": "LumosKomik",
+      "lang": "id",
+      "adapter": "generic",
+      "home": "https://01.lumosgg.top",
+      "title": "LumosKomik",
+      "description": "id 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "The Troublemaker Daughter of the Grand Duke",
+        "chapter": "https://01.lumosgg.top/read/bad-born-blood/chapter-1",
+        "home": "https://01.lumosgg.top"
+      },
+      "evidence": {
+        "work": "https://01.lumosgg.top/comic/bad-born-blood",
+        "chapter": "https://01.lumosgg.top/read/bad-born-blood/chapter-1",
+        "mode": "image",
+        "pages": 28,
+        "audited_at": "2026-12-20 03:44:44"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:44:44"
+    },
+    {
+      "id": "ws-mangawow",
+      "name": "MangaWow",
+      "lang": "tr",
+      "adapter": "generic",
+      "home": "https://mangawow.org",
+      "title": "MangaWow",
+      "description": "tr 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "The Homeless Saint in the Abandoned Park",
+        "chapter": "https://mangawow.org/manga/the-homeless-saint-in-the-abandoned-park/bolum-1/",
+        "home": "https://mangawow.org"
+      },
+      "evidence": {
+        "work": "https://mangawow.org/manga/the-homeless-saint-in-the-abandoned-park/",
+        "chapter": "https://mangawow.org/manga/the-homeless-saint-in-the-abandoned-park/bolum-1/",
+        "mode": "image",
+        "pages": 18,
+        "audited_at": "2026-12-20 03:44:55"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:44:55"
+    },
+    {
+      "id": "ws-natsuone",
+      "name": "Natsu One",
+      "lang": "id",
+      "adapter": "generic",
+      "home": "https://natsu.one",
+      "title": "Natsu One",
+      "description": "id 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Reborn Rich",
+        "chapter": "https://natsu.one/manga/reborn-rich/chapter-1.60498/",
+        "home": "https://natsu.one"
+      },
+      "evidence": {
+        "work": "https://natsu.one/manga/reborn-rich/",
+        "chapter": "https://natsu.one/manga/reborn-rich/chapter-1.60498/",
+        "mode": "image",
+        "pages": 36,
+        "audited_at": "2026-12-20 03:45:07"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:45:07"
+    },
+    {
+      "id": "ws-rocksmanga",
+      "name": "Rocks Manga",
+      "lang": "ar",
+      "adapter": "generic",
+      "home": "https://rocksmanga.com",
+      "title": "Rocks Manga",
+      "description": "ar 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Hone ga Kusaru",
+        "chapter": "https://rocksmanga.com/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/chapter/0.5",
+        "home": "https://rocksmanga.com"
+      },
+      "evidence": {
+        "work": "https://rocksmanga.com/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work",
+        "chapter": "https://rocksmanga.com/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/chapter/0.5",
+        "mode": "image",
+        "pages": 2,
+        "audited_at": "2026-12-20 03:45:28"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:45:28"
+    },
+    {
+      "id": "ws-saymanhwa",
+      "name": "Say Manhwa",
+      "lang": "ar",
+      "adapter": "generic",
+      "home": "https://saymanhwa.net",
+      "title": "Say Manhwa",
+      "description": "ar 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Matrimoney Game",
+        "chapter": "https://saymanhwa.net/en/series/matrimoney-game/chapter-0",
+        "home": "https://saymanhwa.net"
+      },
+      "evidence": {
+        "work": "https://saymanhwa.net/en/series/matrimoney-game",
+        "chapter": "https://saymanhwa.net/en/series/matrimoney-game/chapter-0",
+        "mode": "image",
+        "pages": 41,
+        "audited_at": "2026-12-20 03:45:37"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:45:37"
+    },
+    {
+      "id": "ws-vortexscans",
+      "name": "Vortex Scans",
+      "lang": "en",
+      "adapter": "generic",
+      "home": "https://vortexscans.org",
+      "title": "Vortex Scans",
+      "description": "en 漫画/漫画聚合来源（通用 WordPress/Madara 适配器）",
+      "capabilities": {
+        "search": true,
+        "directory": true,
+        "chapter": true,
+        "image": true,
+        "novel": false
+      },
+      "fixtures": {
+        "search": "Necromancer Academy",
+        "chapter": "https://vortexscans.org/series/the-legendary-hero-is-an-academy-honors-student/chapter-1.5",
+        "home": "https://vortexscans.org"
+      },
+      "evidence": {
+        "work": "https://vortexscans.org/series/the-legendary-hero-is-an-academy-honors-student",
+        "chapter": "https://vortexscans.org/series/the-legendary-hero-is-an-academy-honors-student/chapter-1.5",
+        "mode": "image",
+        "pages": 17,
+        "audited_at": "2026-12-20 03:42:58"
+      },
+      "status": "strict-pass",
+      "audited_at": "2026-12-20 03:42:58",
+      "enabled": true
+    }
+  ]
+}

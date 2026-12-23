@@ -1,0 +1,886 @@
+[
+  {
+    "zh": "原神",
+    "hant": "原神",
+    "ja": "原神",
+    "en": "Genshin Impact",
+    "other": [
+      "원신",
+      "原神官方漫画",
+      "原神漫画"
+    ]
+  },
+  {
+    "zh": "小辣椒与萝卜头",
+    "hant": "小辣椒與蘿蔔頭",
+    "ja": "ペッパー＆キャロット",
+    "en": "Pepper&Carrot",
+    "other": [
+      "Pepper and Carrot"
+    ]
+  },
+  {
+    "zh": "游戏人生",
+    "hant": "遊戲人生",
+    "ja": "ノーゲーム・ノーライフ",
+    "en": "No Game No Life",
+    "other": [
+      "NGNL",
+      "NO GAME NO LIFE 游戏人生"
+    ]
+  },
+  {
+    "zh": "游戏人生 第二章 东部联合篇",
+    "hant": "遊戲人生 第二章 東部聯合篇",
+    "ja": "ノーゲーム・ノーライフ 第二章 東部連合編",
+    "en": "No Game No Life - Dai-2 Shou - Toubu Rengou-hen",
+    "other": [
+      "游戏人生 东部联合篇",
+      "No Game No Life Chapter 2 Eastern Union"
+    ]
+  },
+  {
+    "zh": "神之塔",
+    "hant": "神之塔",
+    "ja": "神之塔",
+    "en": "Tower of God",
+    "other": [
+      "신의 탑"
+    ]
+  },
+  {
+    "zh": "葬送的芙莉莲",
+    "hant": "葬送的芙莉蓮",
+    "ja": "葬送のフリーレン",
+    "en": "Frieren: Beyond Journey’s End",
+    "other": [
+      "Frieren",
+      "葬送的芙丽莲",
+      "Sousou no Frieren"
+    ]
+  },
+  {
+    "zh": "进击的巨人",
+    "hant": "進擊的巨人",
+    "ja": "進撃の巨人",
+    "en": "Attack on Titan",
+    "other": [
+      "Shingeki no Kyojin"
+    ]
+  },
+  {
+    "zh": "胆大党",
+    "hant": "膽大黨",
+    "ja": "ダンダダン",
+    "en": "Dandadan",
+    "other": [
+      "Dan Da Dan",
+      "超自然武装当哒当"
+    ]
+  },
+  {
+    "zh": "小书痴的下克上",
+    "hant": "小書痴的下剋上",
+    "ja": "本好きの下剋上",
+    "en": "Ascendance of a Bookworm",
+    "other": [
+      "小书痴的下剋上",
+      "爱书的下克上",
+      "Honzuki no Gekokujou",
+      "本好きの下剋上～司書になるためには手段を選んでいられません～",
+      "本好きの下剋上～司書になるためには手段を選んでいられません～第一部「兵士の娘I」"
+    ]
+  },
+  {
+    "zh": "狼与香辛料",
+    "hant": "狼與辛香料",
+    "ja": "狼と香辛料",
+    "en": "Spice and Wolf",
+    "other": [
+      "狼与辛香料",
+      "Spice & Wolf",
+      "Ookami to Koushinryou"
+    ]
+  },
+  {
+    "zh": "想要成为影之实力者",
+    "hant": "我想成為影之強者",
+    "ja": "陰の実力者になりたくて",
+    "en": "The Eminence in Shadow",
+    "other": [
+      "想要成为影之实力者！",
+      "Kage no Jitsuryokusha ni Naritakute"
+    ]
+  },
+  {
+    "zh": "无职转生",
+    "hant": "無職轉生",
+    "ja": "無職転生",
+    "en": "Mushoku Tensei",
+    "other": [
+      "無職転生 ～異世界行ったら本気だす～",
+      "Mushoku Tensei: Jobless Reincarnation"
+    ]
+  },
+  {
+    "zh": "从零开始的异世界生活",
+    "hant": "從零開始的異世界生活",
+    "ja": "Re:ゼロから始める異世界生活",
+    "en": "Re:ZERO -Starting Life in Another World-",
+    "other": [
+      "Re:从零开始的异世界生活",
+      "Re:從零開始的異世界生活",
+      "リゼロ",
+      "Re:Zero",
+      "Re0",
+      "ReZero",
+      "Re:0",
+      "从零开始",
+      "Re0 从零开始的异世界生活"
+    ]
+  },
+  {
+    "zh": "药屋少女的呢喃",
+    "hant": "藥師少女的獨語",
+    "ja": "薬屋のひとりごと",
+    "en": "The Apothecary Diaries",
+    "other": [
+      "薬師少女的獨語",
+      "药师少女的独语",
+      "Kusuriya no Hitorigoto"
+    ]
+  },
+  {
+    "zh": "航海王",
+    "hant": "航海王",
+    "ja": "ONE PIECE",
+    "en": "One Piece",
+    "other": [
+      "海贼王",
+      "海賊王"
+    ]
+  },
+  {
+    "zh": "我独自升级",
+    "hant": "我獨自升級",
+    "ja": "俺だけレベルアップな件",
+    "en": "Solo Leveling",
+    "other": [
+      "나 혼자만 레벨업",
+      "Only I Level Up"
+    ]
+  },
+  {
+    "zh": "三岁开始做王者",
+    "hant": "三歲開始做王者",
+    "ja": "最強の王様、二度目の人生は何をする？",
+    "en": "The Beginning After the End",
+    "other": [
+      "TBATE"
+    ]
+  },
+  {
+    "zh": "间谍过家家",
+    "hant": "SPY×FAMILY 間諜家家酒",
+    "ja": "SPY×FAMILY",
+    "en": "Spy x Family",
+    "other": [
+      "間諜家家酒",
+      "SPY FAMILY"
+    ]
+  },
+  {
+    "zh": "电锯人",
+    "hant": "電鋸人",
+    "ja": "チェンソーマン",
+    "en": "Chainsaw Man",
+    "other": [
+      "链锯人",
+      "鏈鋸人",
+      "电锯人 官方"
+    ]
+  },
+  {
+    "zh": "咒术回战",
+    "hant": "咒術迴戰",
+    "ja": "呪術廻戦",
+    "en": "Jujutsu Kaisen",
+    "other": [
+      "呪術回戦"
+    ]
+  },
+  {
+    "zh": "死亡笔记",
+    "hant": "死亡筆記本",
+    "ja": "DEATH NOTE",
+    "en": "Death Note",
+    "other": []
+  },
+  {
+    "zh": "异世界悠闲农家",
+    "hant": "異世界悠閒農家",
+    "ja": "異世界のんびり農家",
+    "en": "Farming Life in Another World",
+    "other": []
+  },
+  {
+    "zh": "银河铁道之夜",
+    "hant": "銀河鐵道之夜",
+    "ja": "銀河鉄道の夜",
+    "en": "Night on the Galactic Railroad",
+    "other": [
+      "銀河鉄道の夜（初期形）"
+    ]
+  },
+  {
+    "zh": "废柴风纪委员和迷你裙JK",
+    "hant": "廢柴風紀委員和迷你裙JK",
+    "ja": "ポンコツ風紀委員とスカート丈が不適切なJKの話",
+    "en": "Ponkotsu Fuuki Iin",
+    "other": [
+      "一根筋的风纪委员与裙长不当的JK",
+      "一根筋的風紀委員與裙長不當的JK",
+      "根筋的風紀委員與裙長不當的JK",
+      "Ponkotsu Fuuki Iin to Skirt-take ga Futekisetsu na JK no Hanashi"
+    ]
+  },
+  {
+    "zh": "一拳超人",
+    "hant": "一拳超人",
+    "ja": "ワンパンマン",
+    "en": "One Punch Man",
+    "other": [
+      "One-Punch Man"
+    ]
+  },
+  {
+    "zh": "妖神记",
+    "hant": "妖神記",
+    "ja": "妖神記",
+    "en": "Tales of Demons and Gods",
+    "other": []
+  },
+  {
+    "zh": "终末的女武神",
+    "hant": "終末的女武神",
+    "ja": "終末のワルキューレ",
+    "en": "Record of Ragnarok",
+    "other": []
+  },
+  {
+    "zh": "少女终末旅行",
+    "hant": "少女終末旅行",
+    "ja": "少女終末旅行",
+    "en": "Girls' Last Tour",
+    "other": []
+  },
+  {
+    "zh": "怪怪守护神",
+    "hant": "怪怪守護神",
+    "ja": "つぐもも",
+    "en": "Tsugumomo",
+    "other": []
+  },
+  {
+    "zh": "平凡职业造就世界最强",
+    "hant": "平凡職業造就世界最強",
+    "ja": "ありふれた職業で世界最強",
+    "en": "Arifureta",
+    "other": []
+  },
+  {
+    "zh": "魔法使的新娘",
+    "hant": "魔法使的新娘",
+    "ja": "魔法使いの嫁",
+    "en": "The Ancient Magus' Bride",
+    "other": []
+  },
+  {
+    "zh": "野生的大魔王出现了",
+    "hant": "野生的大魔王出現了",
+    "ja": "野生のラスボスが現れた",
+    "en": "A Wild Last Boss Appeared",
+    "other": []
+  },
+  {
+    "zh": "妻子变成小学生",
+    "hant": "妻子變成小學生",
+    "ja": "妻、小学生になる。",
+    "en": "If My Wife Becomes an Elementary School Student",
+    "other": []
+  },
+  {
+    "zh": "小智是女孩啦",
+    "hant": "小智是女孩啦",
+    "ja": "トモちゃんは女の子！",
+    "en": "Tomo-chan Is a Girl!",
+    "other": [
+      "智酱是女生",
+      "智醬是女生",
+      "小智是女孩",
+      "トモちゃんは女の子"
+    ]
+  },
+  {
+    "zh": "空之境界",
+    "hant": "空之境界",
+    "ja": "空の境界",
+    "en": "The Garden of Sinners",
+    "other": [
+      "空の境界 the Garden of sinners",
+      "Kara no Kyoukai"
+    ]
+  },
+  {
+    "zh": "徒然喜欢你",
+    "hant": "徒然喜歡你",
+    "ja": "徒然チルドレン",
+    "en": "Tsuredure Children",
+    "other": [
+      "徒然喜欢着你"
+    ]
+  },
+  {
+    "zh": "装备巨匠",
+    "hant": "裝備巨匠",
+    "ja": "テムパル〜アイテムの力〜",
+    "en": "Overgeared",
+    "other": [
+      "템빨"
+    ]
+  },
+  {
+    "zh": "游戏人生零",
+    "hant": "遊戲人生零",
+    "ja": "ノーゲーム・ノーライフ ゼロ",
+    "en": "No Game No Life Zero",
+    "other": [
+      "No Game No Life: Zero",
+      "游戏人生 零",
+      "NGNL Zero",
+      "NGNL 0"
+    ]
+  },
+  {
+    "zh": "玩乐关系",
+    "hant": "玩樂關係",
+    "ja": "あそびのかんけい",
+    "en": "Playful Relationships",
+    "other": [
+      "玩玩的恋爱关系",
+      "玩玩的关系",
+      "游玩关系",
+      "Asobi no Kankei",
+      "Asobi no Kankei"
+    ]
+  },
+  {
+    "zh": "雨中祈晴",
+    "hant": "雨中祈晴",
+    "ja": "BanG Dream! It's MyGO!!!!! 雨にそよいで晴れを請う",
+    "en": "BanG Dream! It's MyGO!!!!! Ame ni Soyoide Hare wo Kou",
+    "other": [
+      "BanG Dream! It's MyGO!!!!! 雨中祈晴",
+      "It's MyGO!!!!! 雨中祈晴",
+      "MyGO 雨中祈晴",
+      "雨にそよいで晴れを請う"
+    ]
+  },
+  {
+    "zh": "正相反的你与我",
+    "hant": "正相反的你與我",
+    "ja": "正反対な君と僕",
+    "en": "The Polar Opposite You And Me",
+    "other": [
+      "相反的你和我",
+      "正相反的你和我",
+      "Seihantai na Kimi to Boku",
+      "Polar Opposites",
+      "You and I are Polar Opposites",
+      "正反対な君と僕"
+    ]
+  },
+  {
+    "zh": "憧憬成为魔法少女",
+    "hant": "憧憬成為魔法少女",
+    "ja": "魔法少女にあこがれて",
+    "en": "Gushing over Magical Girls",
+    "other": [
+      "Looking Up to Magical Girls",
+      "Mahou Shoujo ni Akogarete",
+      "憧憬魔法少女",
+      "魔法少女向往"
+    ]
+  },
+  {
+    "zh": "86-不存在的战区",
+    "hant": "86-不存在的戰區",
+    "ja": "86―エイティシックス―",
+    "en": "86—EIGHTY-SIX",
+    "other": [
+      "86",
+      "86 Eighty Six",
+      "Eighty Six",
+      "86 Eitishikkusu",
+      "86-不存在的戰區"
+    ]
+  },
+  {
+    "zh": "FX战士久留美",
+    "hant": "FX戰士久留美",
+    "ja": "FX戦士くるみちゃん",
+    "en": "FX Warrior Kurumi-chan",
+    "other": [
+      "FX Senshi Kurumi-chan",
+      "FX Fighter Kurumi-chan",
+      "FX战士久留美",
+      "韭留美",
+      " FX戦士くるみちゃん"
+    ]
+  },
+  {
+    "zh": "青春猪头少年",
+    "hant": "青春猪头少年",
+    "ja": "青春ブタ野郎",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "青之芦苇",
+    "hant": "青之芦苇",
+    "ja": "アオアシ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "转生贵族的异世界冒险录",
+    "hant": "转生贵族的异世界冒险录",
+    "ja": "転生貴族、鑑定スキルで成り上がる",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "野生的最终boss出现了",
+    "hant": "野生的最终boss出现了",
+    "ja": "野生のラスボスが現れた！",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "转生哥布林有问题吗",
+    "hant": "转生哥布林有问题吗",
+    "ja": "転生ゴブリンだけど質問ある？",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "JoJo的奇妙冒险",
+    "hant": "JoJo的奇妙冒险",
+    "ja": "ジョジョの奇妙な冒険",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "电锯人",
+    "hant": "電鋸人",
+    "ja": "チェンソーマン",
+    "en": "Chainsaw Man",
+    "other": [
+      "链锯人",
+      "鏈鋸人",
+      "电锯人 官方"
+    ]
+  },
+  {
+    "zh": "咒术回战",
+    "hant": "咒术回战",
+    "ja": "呪術廻戦",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "鬼灭之刃",
+    "hant": "鬼灭之刃",
+    "ja": "鬼滅の刃",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "东京喰种",
+    "hant": "东京喰种",
+    "ja": "東京喰種",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "我的英雄学院",
+    "hant": "我的英雄学院",
+    "ja": "僕のヒーローアカデミア",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "航海王",
+    "hant": "航海王",
+    "ja": "ワンピース",
+    "en": "",
+    "other": [
+      "海贼王",
+      "ONE PIECE",
+      "航海王"
+    ]
+  },
+  {
+    "zh": "火影忍者",
+    "hant": "火影忍者",
+    "ja": "NARUTO",
+    "en": "NARUTO",
+    "other": []
+  },
+  {
+    "zh": "死神",
+    "hant": "死神",
+    "ja": "BLEACH",
+    "en": "BLEACH",
+    "other": []
+  },
+  {
+    "zh": "全职猎人",
+    "hant": "全职猎人",
+    "ja": "HUNTER×HUNTER",
+    "en": "HUNTER×HUNTER",
+    "other": []
+  },
+  {
+    "zh": "钢之炼金术师",
+    "hant": "钢之炼金术师",
+    "ja": "鋼の錬金術師",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "约定的梦幻岛",
+    "hant": "约定的梦幻岛",
+    "ja": "約束のネバーランド",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "灌篮高手",
+    "hant": "灌篮高手",
+    "ja": "スラムダンク",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "死亡笔记",
+    "hant": "死亡笔记",
+    "ja": "DEATH NOTE",
+    "en": "DEATH NOTE",
+    "other": []
+  },
+  {
+    "zh": "海盗战记",
+    "hant": "海盗战记",
+    "ja": "ヴィンランド・サガ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "国王排名",
+    "hant": "国王排名",
+    "ja": "王様ランキング",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "东京复仇者",
+    "hant": "东京复仇者",
+    "ja": "東京リベンジャーズ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "蓝色监狱",
+    "hant": "蓝色监狱",
+    "ja": "ブルーロック",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "物理魔法使马修",
+    "hant": "物理魔法使马修",
+    "ja": "マッシュル",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "地狱乐",
+    "hant": "地狱乐",
+    "ja": "地獄楽",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "关于我转生变成史莱姆这档事",
+    "hant": "关于我转生变成史莱姆这档事",
+    "ja": "転生したらスライムだった件",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "为美好的世界献上祝福",
+    "hant": "为美好的世界献上祝福",
+    "ja": "この素晴らしい世界に祝福を",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "OVERLORD",
+    "hant": "OVERLORD",
+    "ja": "オーバーロード",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "盾之勇者成名录",
+    "hant": "盾之勇者成名录",
+    "ja": "盾の勇者の成り上がり",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "平凡职业造就世界最强",
+    "hant": "平凡职业造就世界最强",
+    "ja": "ありふれた職業で世界最強",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "魔法科高校的劣等生",
+    "hant": "魔法科高校的劣等生",
+    "ja": "魔法科高校の劣等生",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "刀剑神域",
+    "hant": "刀剑神域",
+    "ja": "ソードアート・オンライン",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "魔法禁书目录",
+    "hant": "魔法禁书目录",
+    "ja": "とある魔術の禁書目録",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "凉宫春日",
+    "hant": "凉宫春日",
+    "ja": "涼宮ハルヒ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "化物语",
+    "hant": "化物语",
+    "ja": "化物語",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "王者天下",
+    "hant": "王者天下",
+    "ja": "キングダム",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "剑风传奇",
+    "hant": "剑风传奇",
+    "ja": "ベルセルク",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "浪客行",
+    "hant": "浪客行",
+    "ja": "ヴァガボンド",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "怪物",
+    "hant": "怪物",
+    "ja": "MONSTER",
+    "en": "MONSTER",
+    "other": []
+  },
+  {
+    "zh": "花牌情缘",
+    "hant": "花牌情缘",
+    "ja": "ちはやふる",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "排球少年",
+    "hant": "排球少年",
+    "ja": "ハイキュー",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "黑子的篮球",
+    "hant": "黑子的篮球",
+    "ja": "黒子のバスケ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "网球王子",
+    "hant": "网球王子",
+    "ja": "テニスの王子様",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "钻石王牌",
+    "hant": "钻石王牌",
+    "ja": "ダイヤのA",
+    "en": "ダイヤのA",
+    "other": []
+  },
+  {
+    "zh": "飙速宅男",
+    "hant": "飙速宅男",
+    "ja": "弱虫ペダル",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "三月的狮子",
+    "hant": "三月的狮子",
+    "ja": "三月のライオン",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "宇宙兄弟",
+    "hant": "宇宙兄弟",
+    "ja": "宇宙兄弟",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "银之匙",
+    "hant": "银之匙",
+    "ja": "銀の匙",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "食戟之灵",
+    "hant": "食戟之灵",
+    "ja": "食戟のソーマ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "摇曳露营",
+    "hant": "摇曳露营",
+    "ja": "ゆるキャン",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "轻音少女",
+    "hant": "轻音少女",
+    "ja": "けいおん",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "孤独摇滚",
+    "hant": "孤独摇滚",
+    "ja": "ぼっち・ざ・ろっく",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "莉可丽丝",
+    "hant": "莉可丽丝",
+    "ja": "リコリス・リコイル",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "更衣人偶坠入爱河",
+    "hant": "更衣人偶坠入爱河",
+    "ja": "その着せ替え人形は恋をする",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "五等分的新娘",
+    "hant": "五等分的新娘",
+    "ja": "五等分の花嫁",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "辉夜大小姐想让我告白",
+    "hant": "辉夜大小姐想让我告白",
+    "ja": "かぐや様は告らせたい",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "古见同学有交流障碍症",
+    "hant": "古见同学有交流障碍症",
+    "ja": "古見さんは、コミュ症です",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "我心里危险的东西",
+    "hant": "我心里危险的东西",
+    "ja": "僕の心のヤバいやつ",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "进击的巨人",
+    "hant": "进击的巨人",
+    "ja": "進撃の巨人",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "葬送的芙莉莲",
+    "hant": "葬送的芙莉莲",
+    "ja": "葬送のフリーレン",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "胆大党",
+    "hant": "胆大党",
+    "ja": "ダンダダン",
+    "en": "",
+    "other": []
+  },
+  {
+    "zh": "脑洞学生会",
+    "hant": "腦洞學生會",
+    "ja": "生徒会にも穴はある！",
+    "en": "The Student Council's Pet",
+    "other": [
+      "生徒会にも穴はある",
+      "学生会有个洞"
+    ]
+  }
+]
