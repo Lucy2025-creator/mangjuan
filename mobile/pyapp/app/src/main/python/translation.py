@@ -87,6 +87,40 @@ LOCAL_HTTP.trust_env = False
 SLOTS = BoundedSemaphore(3)
 INFERENCE = Lock()
 MAX_LINES = 18
+
+# 翻译链路遥测（进程内计数，线程安全；不写盘、不含正文）。
+_STATS_LOCK = Lock()
+_STATS = {
+    "cache_hits": 0, "cache_misses": 0, "provider_fallbacks": 0,
+    "model_fallbacks": 0, "strict_retries": 0, "successes": 0, "failures": 0,
+    "last_provider": "", "last_model": "", "last_error": "",
+}
+
+
+def translation_stats():
+    """返回链路遥测快照（缓存命中/回退/重试/成败），供设置/质量接口回显。"""
+    with _STATS_LOCK:
+        return dict(_STATS)
+
+
+def reset_translation_stats():
+    """清零遥测计数（测试/手动重置用）。"""
+    with _STATS_LOCK:
+        for key in _STATS:
+            _STATS[key] = 0 if isinstance(_STATS[key], int) else ""
+
+
+def _bump_stat(key, amount=1):
+    with _STATS_LOCK:
+        if isinstance(_STATS.get(key), int):
+            _STATS[key] += amount
+
+
+def _record_last(provider="", model="", error=""):
+    with _STATS_LOCK:
+        _STATS["last_provider"] = str(provider or "")
+        _STATS["last_model"] = str(model or "")
+        _STATS["last_error"] = str(error or "")
 TRANSLATION_SCHEMA = {
     "type": "object",
     "properties": {
@@ -788,7 +822,9 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
     cache = cache_path_for(key, page, region, language)
     existing = cached_result(cache, language)
     if existing and not refresh:
+        _bump_stat("cache_hits")
         return existing
+    _bump_stat("cache_misses")
     if not SLOTS.acquire(blocking=False):
         raise QueueFull("本机翻译队列已满，请稍后重试。")
     global INTERACTIVE_BUSY
@@ -799,6 +835,7 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
         with INFERENCE:
             existing = cached_result(cache, language)
             if existing and not refresh:
+                _bump_stat("cache_hits")
                 return existing
             _, image = reading.image(key, page, source=source, url=url)
             encoded = input_image(image, region)
@@ -847,6 +884,8 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                 models, probe_err = _resolve_models(provider)
                 if probe_err is not None:
                     last_error = probe_err
+                    _bump_stat("provider_fallbacks")
+                    _record_last(error=str(probe_err))
                     continue
                 if refresh and not existing:
                     models = list(reversed(models))
@@ -856,6 +895,8 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                         raw_lines = ask_vision(encoded, language, model, provider=provider)
                     except (InvalidTranslation, Unavailable) as exc:
                         last_error = exc
+                        _bump_stat("model_fallbacks")
+                        _record_last(provider=provider, model=model, error=str(exc))
                         continue
                     candidate = clean_lines(raw_lines, region, language)
                     # 端侧 ML Kit 的离线译文质量有限：保留它的 OCR 行框，再用 Google
@@ -887,6 +928,7 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                             strict_candidate, language=language, provider=provider,
                             retries=retries_done + 1)
                         retries_done += 1
+                        _bump_stat("strict_retries")
                         if strict_report["score"] >= report["score"]:
                             candidate, report = strict_candidate, strict_report
 
@@ -895,6 +937,8 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                         break
                 if provider_lines:
                     lines, used_model, quality_report = provider_lines, provider_model, provider_quality
+                    _bump_stat("successes")
+                    _record_last(provider=provider, model=provider_model)
                     break
 
             if not lines and existing:
@@ -908,6 +952,8 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                 temporary.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
                 temporary.replace(cache)
             elif last_error is not None:
+                _bump_stat("failures")
+                _record_last(error=str(last_error))
                 raise last_error
             return result
     finally:

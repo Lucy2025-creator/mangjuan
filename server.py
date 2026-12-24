@@ -3554,7 +3554,8 @@ class Handler(BaseHTTPRequestHandler):
                            "strategy": t._provider_strategy(),
                            "glossary_entries": len(glossary.get("entries") or []),
                            "issue_codes": list(translation_quality.ISSUE_CODES),
-                           "issue_labels": translation_quality.ISSUE_LABELS})
+                           "issue_labels": translation_quality.ISSUE_LABELS,
+                           "stats": t.translation_stats()})
             except Exception as exc:  # noqa: BLE001
                 self.json({"ok": False, "error": str(exc)}, 200)
         elif url.path == "/api/translate/recommendation":

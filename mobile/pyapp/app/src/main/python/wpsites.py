@@ -21,7 +21,7 @@ import providers as p
 
 INDEX_DIR = Path(os.environ.get("MJ_ROOT") or Path(__file__).resolve().parent) / "index-cache"
 INDEX_TTL = 3 * 86400
-WORK_LOC = re.compile(r"/(?:manga|manhua|manhwa|comic|comics|serie|series|book|books|title|webtoon)/[^/?#]+/?$", re.I)
+WORK_LOC = re.compile(r"/(?:manga|manhua|manhwa|comic|comics|serie|series|book|books|title|webtoon|story|novel|novels)/[^/?#]+/?$", re.I)
 EPISODE_HINT = re.compile(r"/(?:chapter|chap|ch|episode|ep|read|view|volume)[-_/]", re.I)
 
 IMAGE_PATTERN = re.compile(
@@ -39,7 +39,7 @@ ANCHOR_PATTERN = re.compile(
     r'<a\b[^>]*\bhref=(["\'])(.+?)\1[^>]*>(.*?)</a>', re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
 CHAPTER_HINT = re.compile(r"/(?:chapter|chap|read|view|episode|ep-)[^/]*", re.I)
-WORK_HINT = re.compile(r"/(?:manga|manhua|manhwa|comic|series|book)/", re.I)
+WORK_HINT = re.compile(r"/(?:manga|manhua|manhwa|comic|series|book|story|novel|novels)/", re.I)
 # 笔下文学类镜像：作品页 /b/<分类>/<书号>/，章节 /b/<分类>/<书号>/<章节号>.html
 BXWORK_PATH = re.compile(r"^/b/\d+/\d+/?$")
 # MangaBZ（dm5 家族）：作品页 /<mid>bz/，章节 /m<cid>/

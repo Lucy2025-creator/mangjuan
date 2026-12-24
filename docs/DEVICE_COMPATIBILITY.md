@@ -1,6 +1,6 @@
-# 多厂商 / 真机兼容性清单（5.0.0-alpha.12）
+# 多厂商 / 真机兼容性清单（5.0.0-alpha.13）
 
-- 更新日期：2026-12-24
+- 更新日期：2026-12-24（alpha.13 轮次）
 - 适用包名：`com.mangjuan.reader`；minSdk 24 / targetSdk 34 / compileSdk 34
 - 本轮口径：**无真机连接**（`adb devices` 物理机列表为空），下列真机行为项均为**待真机验证**，不标记为已通过；代码侧已做的兼容性锁定如实列出，未实测项标注限制根因。
 - 自动化入口：`audit-loop/work-5.0.0-alpha.12/beta/evidence/real_device_smoke.ps1`（枚举物理机 + 采集厂商指纹 + 调 `scripts/android_smoke.ps1` 冒烟）；模拟器回归见 M4/M9 相关证据。
@@ -55,6 +55,19 @@
 8. **后台/保活**：切后台再回前台，WebView 状态与断点保留；相机/清理工具杀掉后冷启可恢复上次阅读。
 9. **网络**：Wi-Fi 与蜂窝切换后页面可恢复；离线状态下不崩，离线队列正常。
 10. **厂商指纹留档**：品牌/型号/Android SDK/WebView 版本/ABI 写入 `real-device-smoke.json`。
+
+## 3.5 运行态多规格剖面（alpha.13，模拟器内，非真机）
+
+工具链现状：仅在位 android-34/36 default x86_64 系统镜像，无额外平板/折叠系统镜像，`adb devices` 无物理/云真机。用运行态 `wm size` / `wm density` 跑四组视口剖面，脚本 `audit-loop/work-5.0.0-alpha.13/beta/evidence/m5_profile_matrix.ps1`，结果 `evidence/m5-profiles/m5-profile-matrix.json`。
+
+| 剖面 | 尺寸 / 密度 | 启动 | 渲染 | FATAL |
+|---|---|---|---|---|
+| phone | 720×1280 @320 | 成功 | 手机竖屏布局，底部 Dock | 0 |
+| tablet | 1200×800 @240 | 成功 | 宽屏顶栏导航 + 全宽搜索条 | 0 |
+| fold | 720×640 @320 | 成功 | 短屏布局，Dock 与内容有轻微重叠，不崩 | 0 |
+| phablet | 1080×2400 @420 | 成功 | 高 dpi 竖屏布局 | 0 |
+
+限制：以上为 AOSP 默认镜像运行态剖面，**不等同于**华为/荣耀/小米/OPPO/vivo/三星真机 WebView、OEM 皮肤、字体缩放、后台保活与电池管控表现；剖面结束已 `wm size/density reset` 恢复基线。阅读器两栏/窄栏切换在宽屏剖面未做逐手势验证，post-build 复测覆盖。
 
 ## 4. 本轮未做的加固（避免改坏现有功能，列为后续 Should）
 

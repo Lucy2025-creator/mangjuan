@@ -36,6 +36,7 @@ LOCK = threading.Lock()
 SUGGEST_TTL = 600
 _TITLE_CACHE = {"at": 0.0, "rows": []}
 _SUGGEST_CACHE = {}
+_ALIAS_CACHE = {"at": 0.0, "by_name": {}}
 # 5.0.0-alpha.1：推荐缓存分层（内存 LRU + 磁盘 JSON），兼容旧 recommend-cache.json。
 _RECOMMEND_CACHE = recommend_cache.RecommendCache(RECOMMEND_FILE)
 _UPDATES_CACHE = {"at": 0.0, "payload": None}
@@ -125,6 +126,48 @@ def _clean(text):
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
 
+def _alias_key(value):
+    """别名归一化：去空白、大小写折叠、保留字母数字与 CJK，供精确命中。"""
+    text = str(value or "").casefold().replace("&", "and")
+    return "".join(c for c in text if c.isalnum())
+
+
+def _alias_groups():
+    """懒读 aliases.json（600s 缓存）；坏文件退化为空表，不阻断联想。"""
+    now = time.time()
+    if now - _ALIAS_CACHE["at"] < SUGGEST_TTL and _ALIAS_CACHE["by_name"]:
+        return _ALIAS_CACHE["by_name"]
+    by_name = {}
+    try:
+        raw = json.loads((ROOT / "aliases.json").read_text(encoding="utf-8"))
+        groups = raw if isinstance(raw, list) else []
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            names = [n for n in (group.get("zh"), group.get("hant"), group.get("ja"),
+                                  group.get("en"), *(group.get("other") or [])) if n]
+            for name in names:
+                key = _alias_key(name)
+                if key:
+                    by_name.setdefault(key, group)
+    except (OSError, ValueError, TypeError, AttributeError):
+        by_name = {}
+    _ALIAS_CACHE.update({"at": now, "by_name": by_name})
+    return by_name
+
+
+def _alias_canonical_names(group):
+    """按 zh / ja / en / hant / other 顺序取出可读规范名，去空去重。"""
+    out, seen = [], set()
+    for name in (group.get("zh"), group.get("ja"), group.get("en"), group.get("hant"),
+                 *(group.get("other") or [])):
+        clean = _clean(name)
+        if clean and _alias_key(clean) not in seen:
+            seen.add(_alias_key(clean))
+            out.append(clean)
+    return out
+
+
 def _titles():
     """本地书目里的标题池，用来做错别字纠正（首次调用后常驻）。"""
     if time.time() - _TITLE_CACHE["at"] < 3600 and _TITLE_CACHE["rows"]:
@@ -199,6 +242,13 @@ def suggest(query):
         if local:
             corrected = local[0]
 
+    # aliases.json 精确别名/译名命中：给出规范名（中/日/英），不做模糊猜测。
+    # 本地书目命中若就是查询本身（别名已在书目里），也用规范名覆盖。
+    alias_group = _alias_groups().get(_alias_key(query))
+    alias_names = _alias_canonical_names(alias_group) if alias_group else []
+    if alias_names and (not corrected or _alias_key(corrected) == _alias_key(query)):
+        corrected = alias_names[0]
+
     # 同音字错别字：链剧人 → 链锯人。先用本地书目精确命中，再让 Bangumi
     # 对少量同音变体做一次在线核对，避免把普通联想词硬当成纠错。
     if not corrected and len(query) >= 3:
@@ -251,7 +301,7 @@ def suggest(query):
             corrected = max(candidates, key=lambda row: row[0])[1]
 
     items, seen = [], set()
-    for value in [*external, *local]:
+    for value in [*external, *alias_names, *local]:
         value = _clean(value)
         if not value or value.lower() == query.lower() or value.lower() in seen:
             continue

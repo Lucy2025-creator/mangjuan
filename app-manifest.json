@@ -1,11 +1,11 @@
 {
-  "versionCode": 50012,
-  "versionName": "5.0.0-alpha.12",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.12/mangjuan-5.0.0-alpha.12.apk",
-  "sha256": "d958e15746d5036252bc32f8ab3515f967ceda0736b920651ad2d5f91581860b",
-  "size": 61157320,
-  "changelog": "5.0.0-alpha.12：阅读器/Android：修复译文面板拖高——CSS 显式 height/max-height + 把手 32px 命中区/touch-action none/指针捕获容错，空译文列表也可被撑高，PointerEvent 缺失回落 touch 事件并落盘高度；MainActivity 返回键与安全桥保持；M10 签名决策落档：alpha/beta 沿用现有 pinned 调试证书，docs/RELEASE_SIGNING.md 新增稳定版正式密钥生成/备份/ACL/口令注入/恢复演练与三路径迁移方案；新增 docs/DEVICE_COMPATIBILITY.md 与真机枚举冒烟脚本（本机无真机，如实留未实测）；sync_app.ps1 不再盲拷内嵌 app-manifest.json（改由构建期 prepare 生成占位摘要快照）并增加同步后镜像哈希核对；来源平台：新增 iReader 自定义规则适配器 irule.py（统一 dict 协议、Xpath substring-after/before/@regex/concat/_1/_list、GET/POST+%@ 替换、正文阈值、站外 host 拒绝）及离线 fixture；100 条候选先做成人/谨慎/不可达前置筛除，18 个 iReader 站与 5 个 alive_clean 定向四段 0 通过（根因：不可达/SSL/停放/登录墙/成人/占位），novel 维持 81，不虚报新增；闸门 registered 1093 / searchable 494 / readable 331 / novel 81 / pass=true；固定 12 部 12/12；5.0 路线图：搜索结果可解释排序元数据（严格可读/置信度/完整度/语言匹配/理由）与前端徽章 tooltip；搜索结局分类 no_results/partial/network_failed 区分无结果与网络失败；翻译错误分类 kind 透传与 /api/translate/quality 术语条目/问题口径；推荐缓存 500 条基准预热 P95 0.0016ms、冷启动 P95 0.0018ms；测试：新增 tests/test_sources_alpha12.py、test_irule_alpha12.py、test_reader_alpha12.py、test_signing_alpha12.py、test_sync_alpha12.py、test_roadmap_alpha12.py 等，全量 880 tests OK（6 skipped）；限制：本机无真机（仅 API34/API36 模拟器），中文小说本轮 0 新增（候选池受不可达/WAF/登录/成人聚合限制），M8 应用内更新下载/安装与回滚、M9 真机/模拟器触摸拖高实证在构建后补测，可复现构建未宣称 bit-for-bit；未进入 beta.1。",
+  "versionCode": 50013,
+  "versionName": "5.0.0-alpha.13",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.13/mangjuan-5.0.0-alpha.13.apk",
+  "sha256": "8bfff53d68f24cf14c88d967781dce0e56f0382e103d7afac3ec6fd58a7e702c",
+  "size": 61158968,
+  "changelog": "5.0.0-alpha.13：来源平台策略改为 Legado/LNReader/Keiyoushi/公开翻译目录与轻小说/scanlation 多语源发现：LNReader multisrc 81 候选先做成人/谨慎/不可达前置过滤，33 个结构详查，严格四段（搜索→目录→双章节正文）真通过 7 个、入账 5 个新英文小说源（lazygirltranslations/dobynovels/ossantl/peachpuff/divinedaolibrary），拒绝 2 个（混合/弱正文/装饰图误判），闸门 registered 1098 / searchable 499 / readable 336 / novel 86 pass=true，固定 12 部 12/12；补作品路径 /story/ /novel/ /novels/ /books/ 与广告/缩略图/导航/付费锁假阳性测试；beta M9 根因闭环：实测为旧驱动漏算状态栏 48px(24 CSS) inset 把 CSS 坐标当物理像素导致落点误到 IMG；校正后真实 adb swipe 命中 32px 把手，空列表 245→364、长列表 364→444 面板高度与 --panel-height 可观测变化（50013 设备复测随发布补验）；beta M8：离线决策矩阵 8 场景与本地清单/APK 服务/往返驱动就位，baseline alpha.12 摘要核对一致；升级 50013/回滚 50012 设备端到端在发布后以真实 https 资产补验；M5：无物理/云真机，API34/API36 模拟器增加 phone/tablet/fold/phablet 四组运行态 wm 剖面 0 FATAL，docs/DEVICE_COMPATIBILITY.md 补充说明；5.0 路线图：搜索联想接入 aliases.json 别名/译名精确归一命中（106 组 475 别名），翻译链路遥测计数器（缓存命中/未命中、provider/model 回退、严格重试、成功/失败、最近 provider/model/error）经 /api/translate/quality stats 暴露，推荐缓存持久化/SWR 500 条基准预热 P95 0.0029ms、冷启动 P95 0.0021ms/冷加载 10.503ms；测试：新增 test_sources_alpha13、test_reader_alpha13、test_roadmap_alpha13，全量 899 tests OK（skipped=6）；限制：本轮仅接入 LNReader 国际小说目录，Keiyoushi/scanlation 漫画索引未展开、未补新中文小说源；本机无真机，M8 设备端升级/回滚与 M9 50013 复测见发布后 beta 报告；可复现构建未宣称 bit-for-bit；未进入 beta.1。",
   "published": "2026-12-24",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.12/mangjuan-5.0.0-alpha.12.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.12"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.13/mangjuan-5.0.0-alpha.13.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.13"
 }

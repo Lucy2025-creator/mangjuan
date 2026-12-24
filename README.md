@@ -9,16 +9,16 @@ python server.py --open
 
 [打开漫卷](http://127.0.0.1:8765/) · [我的书架](http://127.0.0.1:8765/reader) · [漫画来源清单](http://127.0.0.1:8765/sources) · [来源接口](http://127.0.0.1:8765/api/sources) · [书目核验](http://127.0.0.1:8765/api/coverage)
 
-## 当前版本：5.0.0-alpha.12（源码包 2026-12-24）
+## 当前版本：5.0.0-alpha.13（源码包 2026-12-24）
 
-- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.12.apk`（versionCode 50012，arm64/x86_64，调试证书可覆盖安装，SHA-256 `d958e15746d5036252bc32f8ab3515f967ceda0736b920651ad2d5f91581860b`，61,157,320 bytes）  
-  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.12>  
+- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.13.apk`（versionCode 50013，arm64/x86_64，调试证书可覆盖安装，SHA-256 `8bfff53d68f24cf14c88d967781dce0e56f0382e103d7afac3ec6fd58a7e702c`，61,158,968 bytes）  
+  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.13>  
   远端更新清单：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 - **完整源码包**：每个 Release 同时上传 `mangjuan-source-<version>.zip`（含源码、LICENSE、README、BUILDING 构建说明与 SOURCE_MANIFEST 校验清单）；仓库源码同步至 GitHub `main`。
-- **阅读器/Android/签名**：修复译文面板拖高（显式 height/max-height、把手 32px 命中区与 touch-action:none、pointer capture 容错、touch 回落，空译文列表也可撑高）；`sync_app.ps1` 不再盲拷内嵌清单并做镜像哈希核对；`docs/RELEASE_SIGNING.md` 落档 2026-12-24 决策——alpha/beta 沿用现有 pinned 调试证书（`04b5c519…6eb8ed`），稳定版正式密钥生成/备份/恢复演练与迁移三路径排 stable 前；新增 `docs/DEVICE_COMPATIBILITY.md` 与真机冒烟脚本；API34/API36 双模拟器安装/冷启/更新提示/取消留存回归通过，0 FATAL（本机无真机，真机与厂商项如实未实测）。
-- **来源平台**：新增 iReader 自定义规则适配器 `irule.py`（字典协议统一、Xpath substring/regex/concat/_1/_list、GET/POST+`%@` 替换、正文阈值、站外 host 拒绝）及离线测试；100 条候选先做成人/谨慎/不可达前置筛除，定向四段 0 通过，不虚报新增；闸门 **registered 1093 / searchable 494 / readable 331 / novel 81 / audited 742，pass=true**，固定 12 部 **12/12 PASS**。
-- **5.0 路线图**：搜索结果可解释排序元数据与前端徽章 tooltip；搜索结局分类 `no_results`/`partial`/`network_failed`；翻译错误 `kind` 透传与 `/api/translate/quality` 术语/问题口径；推荐缓存 500 条基准预热 P95 0.0016ms、冷启动 P95 0.0018ms。
-- **测试/验收**：全量 **880 tests OK（skipped=6）**；固定 12 部 12/12；来源闸门 pass；UI 回归/交互回归 pass；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.12/`。
+- **来源平台（策略切换）**：改从 LNReader 国际小说插件目录批量发现，81 候选经成人/谨慎/不可达前置清洗与 33 个结构详查，严格四段（搜索→目录→双章节正文）真通过 7 个、入账 5 个新英文小说源（lazygirltranslations / dobynovels / ossantl / peachpuff / divinedaolibrary），拒绝 2 个混合/弱正文/装饰图误判；补 `/story/ /novel/ /novels/ /books/` 作品路径与广告/缩略图/导航/付费锁假阳性测试；闸门 **registered 1098 / searchable 499 / readable 336 / novel 86 / audited 747，pass=true**，固定 12 部 **12/12 PASS**。
+- **beta / Android**：M9 根因闭环——真实触摸探针定位为旧驱动漏算状态栏 48px(24 CSS) inset 导致落点误到 IMG，校正坐标后真实 adb swipe 命中 32px 把手，空列表高度 245→364、长列表 364→444；M8 离线决策矩阵 8 场景 PASS，本地清单/APK 服务与往返驱动就位，50013 设备端升级/回滚以 Release 资产补验；M5 无真机，API34/API36 模拟器增加 phone/tablet/fold/phablet 四组 wm 剖面 0 FATAL（`docs/DEVICE_COMPATIBILITY.md` §3.5）。
+- **5.0 路线图**：搜索联想接入 `aliases.json` 别名/译名精确归一命中（106 组/475 别名）；翻译链路遥测计数器经 `/api/translate/quality` 追加 `stats`；推荐缓存持久化/SWR 500 条基准预热 P95 0.0029ms、冷启动 P95 0.0021ms/冷加载 10.503ms。
+- **测试/验收**：全量 **899 tests OK（skipped=6）**；固定 12 部 12/12；来源闸门 pass；UI 回归 pass、交互回归 20/20；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.13/`。
 - **构建**：桌面端 `pip install -r requirements.txt` 后 `python server.py --open`；Android 在 `mobile/pyapp/` 用 Gradle wrapper `gradlew.bat` 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。
 - **源码包结构**：
 
@@ -338,3 +338,5 @@ python audit_coverage.py --kadokawa --per-period 2 --sample audit-kadokawa-sampl
 逐项证据见 [主样本结果](audit-results.current.json)、[扩展样本结果](audit-expanded-results.current.json) 和 [四套角川文库结果](audit-kadokawa-results.json)。主样本里有 2 项公开试读。扩展样本的 5 项和四套角川文库样本的 2 项小说均为网文原作。主样本里的《废柴风纪委员和迷你裙JK》在书架接入搜索后单独复测。
 
 Comic Essay 剩余两部各有两张图的公开章节，四张均实际解码。以上抽样只核验能开始阅读，完整章节和卷册的覆盖仍需逐项核验。[Comic Essay 逐项结果](audit-essay-results.json)
+
+
