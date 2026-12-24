@@ -1,11 +1,11 @@
 {
-  "versionCode": 50014,
-  "versionName": "5.0.0-alpha.14",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.14/mangjuan-5.0.0-alpha.14.apk",
-  "sha256": "635fad73b24fbf8e158d26f199f385bb783dec509dabe6d2f542104649dd8871",
-  "size": 61212835,
-  "changelog": "5.0.0-alpha.14：登录能力专项（站点清单/内嵌 WebView 登录/会话落盘/脱敏状态/本地真实登录 E2E）+ 体验优化（Dock/缓存/推荐精简/搜索状态保留/搜索召回别名跨源归并接入）+ 阅读与外观（手势跟手/HDR-SDR 模拟/护眼/连续打卡）+ manga-translator-ui 真实 sidecar 集成与 10 页 76/76 真实译文实测 + 反馈端到端可读渠道/本地兜底 + 固定验收 12→20 部 20/20 + 来源闸门 1099/500/337/87 pass=true；全量测试全绿；仍按 alpha.14（未宣称 beta.1，因无真机）。限制如实标注：无真实站点账号故登录后四段未测；设备级登录/跨重启/跨更新/退出与 M8/M9 回归见发布后补验；MyMemory 适配器仅测试用，产品默认 Ollama 无模型；vivid 为 CSS 模拟非硬件 HDR；无真机帧率；GitHub feedback issue 无 token 仅桩测试。",
+  "versionCode": 50015,
+  "versionName": "5.0.0-alpha.15",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk",
+  "sha256": "5b2cbc49c91f88f541e15d6d0a29ecc3a41f90ba165dbc6790c2441aa536f01c",
+  "size": 61223019,
+  "changelog": "5.0.0-alpha.15：系统 BUG 测试与根因修复（登录安全 11 项、后端 API/存储 8 项、search_recall 别名缓存自愈、前端搜索崩溃、阅读器/成就容错 3 项、Android 生命周期 4 项、wpsites ReDoS 与图片 scheme 过滤）+ 旧功能回归 11 项全 PASS + 固定 20 部严格验收 20/20（每部多话多页真实图片）+ 来源闸门 1099/500/337/87 pass=true + MTU 真实持久后端 Ollama qwen2.5:7b 10 页 83 区域 81 条真实译文（不再依赖 MyMemory 测试桩）+ 全量 1118 tests passed；仍按 alpha.15（无真机/无真实站点账号，不宣称 beta.1）。",
   "published": "2026-12-24",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.14/mangjuan-5.0.0-alpha.14.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.14"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15"
 }
