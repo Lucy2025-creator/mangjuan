@@ -1,45 +1,68 @@
-# 漫卷
+# 漫卷 · Mangjuan
 
-在本机聚合搜索漫画和轻小说，打开可内读的章节，保存到书架。双击 `启动漫卷.cmd`，或在项目目录运行下面的命令。需要 Python 3.10 或以上。
+> 面向漫画与轻小说的一站式聚合阅读器：多源搜索、严格可读来源、沉浸阅读、AI 视觉翻译、离线缓存与桌面 / Android 双端同步。
+
+漫卷把分散在各站的漫画、轻小说与文字小说统一到一个干净、快速、可验证的阅读入口。它支持按作品聚合搜索、逐话换源、图片与文字阅读、阅读进度与书架同步，并通过**严格四段验收（搜索 → 目录 → 章节 → 首图 / 正文）**保证来源真实可用，而不是只看“能搜到”。
+
+## 核心能力
+
+- **多源聚合搜索**：聚合漫画、轻小说与文字小说来源，支持别名 / 译名 / 多语言召回、纠错提示、搜索状态保留与分层结果展示。
+- **严格来源平台**：来源包导入 / 导出、健康度与隔离机制、适配器契约测试；只接纳真实可读来源，自动过滤广告页、导航页、封面与缩略图等假阳性，不绕过付费墙、DRM、登录或验证码。
+- **沉浸式阅读器**：左右点按翻页、跟手滑动、断点续读、邻居页预取、图片 / 文本阅读、纸色与护眼模式、亮度与暖度调节、HDR / SDR 观感增强、译文面板折叠与拖高。
+- **AI 视觉翻译**：接入视觉语言模型与 `manga-translator-ui` 桥接，支持生肉漫画 OCR + 翻译、自动 / 按需翻译、翻译缓存、模型推荐与回退链、术语表与质量评分。
+- **离线 / 同步 / 阅读数据**：SQLite 默认启用的内容中枢，支持备份与回滚、zip / JSON 导出导入、口令完整性校验、批量离线队列、续传与来源偏好同步。
+- **桌面 + Android**：桌面端基于 Python 本地服务与 Web 前端；Android 端使用 Gradle + Chaquopy 打包完整本地引擎，内置更新提示、下载与安装链路。
+- **反馈与可观测性**：软件内免登录反馈通道、本地 outbox 兜底、诊断日志与崩溃首因落盘。
+
+## 下载与快速开始
+
+当前版本：**5.0.0-alpha.15**（2026-12-24）
+
+- **Android APK**：[`mangjuan-5.0.0-alpha.15.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk)（versionCode 50015，arm64-v8a / x86_64）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.15.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-source-5.0.0-alpha.15.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15>
+- **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
+
+### 桌面端运行
+
+需要 Python 3.10 或以上：
 
 ```powershell
 python -m pip install -r requirements.txt
 python server.py --open
 ```
 
-[打开漫卷](http://127.0.0.1:8765/) · [我的书架](http://127.0.0.1:8765/reader) · [漫画来源清单](http://127.0.0.1:8765/sources) · [来源接口](http://127.0.0.1:8765/api/sources) · [书目核验](http://127.0.0.1:8765/api/coverage)
+打开 <http://127.0.0.1:8765/> 即可使用。
 
-## 当前版本：5.0.0-alpha.15（源码包 2026-12-24）
+### Android 构建
 
-- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.15.apk`（versionCode 50015，arm64/x86_64，调试证书可覆盖安装，SHA-256 `eedb86616366da033f54e9e31d0165c049b179109805ada0b7c5a03497f06fb2`，61,223,387 bytes）  
-  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15>  
-  远端更新清单：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
-- **完整源码包**：每个 Release 同时上传 `mangjuan-source-<version>.zip`（含源码、LICENSE、README、BUILDING 构建说明与 SOURCE_MANIFEST 校验清单）；仓库源码同步至 GitHub `main`。
-- **旧功能回归矩阵**：11 项全部 PASS、0 FAIL/退化（登录/登出/持久化、搜索状态保留与别名/译名召回、推荐缓存切 tag、Dock 切页、阅读器翻页/断点/HDR-SDR 模拟/护眼、打卡成就、下载进度 UI、免登录反馈、同步/离线/翻译缓存/MTU 桥、SPA 桥、更新提示）。
-- **系统 BUG 测试与根因修复**：登录安全 11 项（SSRF/回环拒绝、`href` 白名单、容量上限、控制字符清洗、损坏 JSON 恢复、并发 probe 隔离、30 天过期裁剪、XSS/无桥降级）；后端 API/存储 8 项（非法整型 400 不再断连、405+Allow、坏 JSON 400/超大 413、顶层 500 兜底、静态路径穿越 404、原子写、并发导入加锁、拒绝非字典 userdata）与 HTTP backlog 128/地址复用并发加固与 `search_recall` 缓存自愈；前端搜索比较器未知来源空值守卫（修复整轮搜索崩溃）；阅读器空章防御与打卡/成就容错；Android 生命周期回调清理/`LoginActivity` 空判/`UpdateChecker` 存活守卫/安装器 `<queries>`；`wpsites` ReDoS 修复与 `clean_pages` scheme 白名单。全部配回归测试。
-- **MTU 翻译**：真实持久运行时后端已就绪——本机 Ollama 常驻 `qwen2.5:7b`，MTU sidecar `127.0.0.1:8000` 默认 `.env` 直接产出真实译文；10 张真实生肉页 **10/10 页、83 区域、81 条真实简体中文命中、0 页失败**（341.3s），不再使用 MyMemory 测试桩；同时修复桥接会话泄漏/超时/重试/5xx 透传/空译文假成功/回退链与健康缓存令牌隔离。
-- **反馈**：ntfy.sh 可读 topic + 本地 outbox 重试兜底，真实公网 E2E 提交并读回匹配；GitHub Issues 需 `GH_FEEDBACK_TOKEN`，未配置仅桩测试。
-- **验收**：全量 **1143 passed / 1 skipped**（4335 subtests）；固定 20 部严格验收 **20/20 PASS**（漫画每部 ≥2 话 × 每话 ≥2 张真实图片，PIL 解码/尺寸校验）；来源闸门 **registered 1099 / searchable 500 / readable 337 / novel 87，pass=true**（与 alpha.14 持平；本轮候选受 WAF/付费墙/JS 壳/超时阻断新增 0，如实记录）；UI 回归 pass、交互回归 20/20；双模拟器基线 0 FATAL/ANR；APK strict verify OK=8/WARN=0/FAIL=0；证据见 `audit-loop/work-5.0.0-alpha.15/`。仍按 alpha.15（无真机、无真实站点账号，未宣称 beta.1）。
-- **构建**：桌面端 `pip install -r requirements.txt` 后 `python server.py --open`；Android 在 `mobile/pyapp/` 用 Gradle wrapper `gradlew.bat` 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。
-- **源码包结构**：
+Android 工程位于 `mobile/pyapp/`，使用 Gradle wrapper 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。详细构建、签名与发布说明见 [`BUILDING.md`](BUILDING.md) 与 [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)。
+
+## 工程结构
 
 ```
-mangjuan-source-<version>/
-├── server.py / *.py            # 桌面后端与来源适配器
-├── *.html / *.js / *.css       # 桌面 Web 前端
-├── requirements.txt            # 桌面端 Python 依赖
-├── app-manifest.json           # 远端更新清单
-├── sources-extra*.json / aliases.json / catalog.json.gz  # 来源索引快照
-├── docs/                       # 发布签名 / 构建链文档
-├── scripts/                    # 打包 / 校验 / 签名 / 清理发布脚本
-├── tests/                      # 单元与契约测试
-├── source-packs/               # 来源包适配器与配置
-├── mobile/pyapp/               # Android Gradle 工程（Java + Chaquopy Python）
-├── mobile/python-wheels/        # 离线纯 Python 依赖 wheels
-├── BUILDING.md                 # 构建 / 复现 / 签名说明
-├── LICENSE                     # MIT License
-└── SOURCE_MANIFEST.json        # 文件清单、大小、SHA-256、排除摘要
+server.py / *.py              # 桌面后端、来源适配器与 API
+*.html / *.js / *.css         # 桌面 Web 前端与阅读器
+source-packs/                 # 来源包与适配器配置
+sources-extra*.json           # 扩展来源索引
+aliases.json / catalog.json.gz # 别名与目录索引
+tests/                        # 单元、契约与回归测试
+mobile/pyapp/                 # Android Gradle 工程（Java + Chaquopy Python）
+mobile/python-wheels/         # Android 离线 Python wheels
+scripts/                      # 构建、校验、发布与清理脚本
+docs/                         # 构建、签名与兼容性文档
+audit-loop/                   # 验收报告、路线图与发布证据
 ```
+
+## 质量与路线
+
+- 当前基线：**1143 项测试通过**、固定 **20 部作品严格验收 20/20**、来源闸门（注册 1099 / 可搜索 500 / 严格可读 337 / 小说 87）通过、UI 与交互回归通过、API34 / API36 模拟器回归完成。
+- 详细路线、阶段门槛与 Beta / 5.0 稳定目标见 [`audit-loop/ROADMAP-5.0.md`](audit-loop/ROADMAP-5.0.md)。
+- 当前仍为 alpha 版本：真机 OEM 兼容、真实站点登录后复测、正式签名切换与部分更新闭环仍在推进中，项目会持续按严格验收迭代。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。第三方开源组件与外部服务遵循各自许可证。
 
 ### 4.2.5 变更存档
 
