@@ -1,11 +1,11 @@
 {
-  "versionCode": 50013,
-  "versionName": "5.0.0-alpha.13",
-  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.13/mangjuan-5.0.0-alpha.13.apk",
-  "sha256": "8bfff53d68f24cf14c88d967781dce0e56f0382e103d7afac3ec6fd58a7e702c",
-  "size": 61158968,
-  "changelog": "5.0.0-alpha.13：来源平台策略改为 Legado/LNReader/Keiyoushi/公开翻译目录与轻小说/scanlation 多语源发现：LNReader multisrc 81 候选先做成人/谨慎/不可达前置过滤，33 个结构详查，严格四段（搜索→目录→双章节正文）真通过 7 个、入账 5 个新英文小说源（lazygirltranslations/dobynovels/ossantl/peachpuff/divinedaolibrary），拒绝 2 个（混合/弱正文/装饰图误判），闸门 registered 1098 / searchable 499 / readable 336 / novel 86 pass=true，固定 12 部 12/12；补作品路径 /story/ /novel/ /novels/ /books/ 与广告/缩略图/导航/付费锁假阳性测试；beta M9 根因闭环：实测为旧驱动漏算状态栏 48px(24 CSS) inset 把 CSS 坐标当物理像素导致落点误到 IMG；校正后真实 adb swipe 命中 32px 把手，空列表 245→364、长列表 364→444 面板高度与 --panel-height 可观测变化（50013 设备复测随发布补验）；beta M8：离线决策矩阵 8 场景与本地清单/APK 服务/往返驱动就位，baseline alpha.12 摘要核对一致；升级 50013/回滚 50012 设备端到端在发布后以真实 https 资产补验；M5：无物理/云真机，API34/API36 模拟器增加 phone/tablet/fold/phablet 四组运行态 wm 剖面 0 FATAL，docs/DEVICE_COMPATIBILITY.md 补充说明；5.0 路线图：搜索联想接入 aliases.json 别名/译名精确归一命中（106 组 475 别名），翻译链路遥测计数器（缓存命中/未命中、provider/model 回退、严格重试、成功/失败、最近 provider/model/error）经 /api/translate/quality stats 暴露，推荐缓存持久化/SWR 500 条基准预热 P95 0.0029ms、冷启动 P95 0.0021ms/冷加载 10.503ms；测试：新增 test_sources_alpha13、test_reader_alpha13、test_roadmap_alpha13，全量 899 tests OK（skipped=6）；限制：本轮仅接入 LNReader 国际小说目录，Keiyoushi/scanlation 漫画索引未展开、未补新中文小说源；本机无真机，M8 设备端升级/回滚与 M9 50013 复测见发布后 beta 报告；可复现构建未宣称 bit-for-bit；未进入 beta.1。",
+  "versionCode": 50014,
+  "versionName": "5.0.0-alpha.14",
+  "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.14/mangjuan-5.0.0-alpha.14.apk",
+  "sha256": "635fad73b24fbf8e158d26f199f385bb783dec509dabe6d2f542104649dd8871",
+  "size": 61212835,
+  "changelog": "5.0.0-alpha.14：登录能力专项（站点清单/内嵌 WebView 登录/会话落盘/脱敏状态/本地真实登录 E2E）+ 体验优化（Dock/缓存/推荐精简/搜索状态保留/搜索召回别名跨源归并接入）+ 阅读与外观（手势跟手/HDR-SDR 模拟/护眼/连续打卡）+ manga-translator-ui 真实 sidecar 集成与 10 页 76/76 真实译文实测 + 反馈端到端可读渠道/本地兜底 + 固定验收 12→20 部 20/20 + 来源闸门 1099/500/337/87 pass=true；全量测试全绿；仍按 alpha.14（未宣称 beta.1，因无真机）。限制如实标注：无真实站点账号故登录后四段未测；设备级登录/跨重启/跨更新/退出与 M8/M9 回归见发布后补验；MyMemory 适配器仅测试用，产品默认 Ollama 无模型；vivid 为 CSS 模拟非硬件 HDR；无真机帧率；GitHub feedback issue 无 token 仅桩测试。",
   "published": "2026-12-24",
-  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.13/mangjuan-5.0.0-alpha.13.apk",
-  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.13"
+  "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.14/mangjuan-5.0.0-alpha.14.apk",
+  "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.14"
 }
