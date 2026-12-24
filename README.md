@@ -9,16 +9,17 @@ python server.py --open
 
 [打开漫卷](http://127.0.0.1:8765/) · [我的书架](http://127.0.0.1:8765/reader) · [漫画来源清单](http://127.0.0.1:8765/sources) · [来源接口](http://127.0.0.1:8765/api/sources) · [书目核验](http://127.0.0.1:8765/api/coverage)
 
-## 当前版本：5.0.0-alpha.13（源码包 2026-12-24）
+## 当前版本：5.0.0-alpha.14（源码包 2026-12-24）
 
-- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.13.apk`（versionCode 50013，arm64/x86_64，调试证书可覆盖安装，SHA-256 `8bfff53d68f24cf14c88d967781dce0e56f0382e103d7afac3ec6fd58a7e702c`，61,158,968 bytes）  
-  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.13>  
+- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.14.apk`（versionCode 50014，arm64/x86_64，调试证书可覆盖安装，SHA-256 `635fad73b24fbf8e158d26f199f385bb783dec509dabe6d2f542104649dd8871`，61,212,835 bytes）  
+  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.14>  
   远端更新清单：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 - **完整源码包**：每个 Release 同时上传 `mangjuan-source-<version>.zip`（含源码、LICENSE、README、BUILDING 构建说明与 SOURCE_MANIFEST 校验清单）；仓库源码同步至 GitHub `main`。
-- **来源平台（策略切换）**：改从 LNReader 国际小说插件目录批量发现，81 候选经成人/谨慎/不可达前置清洗与 33 个结构详查，严格四段（搜索→目录→双章节正文）真通过 7 个、入账 5 个新英文小说源（lazygirltranslations / dobynovels / ossantl / peachpuff / divinedaolibrary），拒绝 2 个混合/弱正文/装饰图误判；补 `/story/ /novel/ /novels/ /books/` 作品路径与广告/缩略图/导航/付费锁假阳性测试；闸门 **registered 1098 / searchable 499 / readable 336 / novel 86 / audited 747，pass=true**，固定 12 部 **12/12 PASS**。
-- **beta / Android**：M9 根因闭环——真实触摸探针定位为旧驱动漏算状态栏 48px(24 CSS) inset 导致落点误到 IMG，校正坐标后真实 adb swipe 命中 32px 把手，空列表高度 245→364、长列表 364→444；M8 离线决策矩阵 8 场景 PASS，本地清单/APK 服务与往返驱动就位，50013 设备端升级/回滚以 Release 资产补验；M5 无真机，API34/API36 模拟器增加 phone/tablet/fold/phablet 四组 wm 剖面 0 FATAL（`docs/DEVICE_COMPATIBILITY.md` §3.5）。
-- **5.0 路线图**：搜索联想接入 `aliases.json` 别名/译名精确归一命中（106 组/475 别名）；翻译链路遥测计数器经 `/api/translate/quality` 追加 `stats`；推荐缓存持久化/SWR 500 条基准预热 P95 0.0029ms、冷启动 P95 0.0021ms/冷加载 10.503ms。
-- **测试/验收**：全量 **899 tests OK（skipped=6）**；固定 12 部 12/12；来源闸门 pass；UI 回归 pass、交互回归 20/20；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.13/`。
+- **登录能力专项**：458 条站点登录清单（公开可读 441 / 仅预览 5 / 需登录 6 / 拒绝 6，不绕过验证码/付费墙/DRM/成人站）；`site_login.py` 会话 0600 原子落盘/跨重启保留/脱敏状态/退出；Android `LoginActivity` 真实 WebView 仅回读 CookieManager+localStorage；本地真实 HTTP 登录 E2E 7/7、HTTP 路由 7/7、15 tests；本机无真实站点账号，登录后四段未测，设备级登录/跨重启/跨更新随发布后复测。
+- **体验/搜索/阅读**：Dock 空闲预取与流式 rAF、推荐 SWR（10 组/10 分钟 TTL）、搜索状态（关键词/结果/滚动位置，30 分钟）保留、设置六分区；`search_recall.py` 别名/译名归并已接入 `server.stream_search`；reader 手势跟手/`display-mode`（standard / vivid CSS 模拟，非硬件 HDR）/护眼/连续打卡；固定验收 20 部 20/20，闸门 **registered 1099 / searchable 500 / readable 337 / novel 87，pass=true**。
+- **MTU 翻译**：`manga-translator-ui` GPL-3.0 不可内嵌 APK，按独立 sidecar + HTTP 桥接真实集成，`mtu_first` 策略与可达强制链首/失败回退接线；10 张真实生肉原图检测+OCR 76 区域，通过仅测试用 MyMemory 适配器获得真实简体译文 **76/76**（产品默认仍需可用 Ollama/OpenAI 兼容译文后端）。
+- **反馈**：ntfy.sh 可读 topic + 本地 outbox 重试兜底，真实公网 E2E 提交并读回匹配；GitHub Issues 需 `GH_FEEDBACK_TOKEN`，未配置仅桩测试。
+- **测试/验收**：全量 **1002 passed / 1 skipped**（4335 subtests）；20 部 20/20；来源闸门 pass；UI 回归 pass、交互回归 20/20；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.14/`。仍按 alpha.14，未宣称 beta.1。
 - **构建**：桌面端 `pip install -r requirements.txt` 后 `python server.py --open`；Android 在 `mobile/pyapp/` 用 Gradle wrapper `gradlew.bat` 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。
 - **源码包结构**：
 

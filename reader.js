@@ -906,6 +906,9 @@ function pageFigure(index, lazy, decoded, item = chapter) {
   figure.dataset.page = index;
   const sheet = node('div', 'page-sheet');
   figure.append(sheet);
+  // 5.0.0-alpha.14：入场只动画 opacity/transform 合成层，结束后摘除 will-change。
+  figure.classList.add('mj-reveal');
+  figure.addEventListener('animationend', () => figure.classList.remove('mj-reveal'), { once: true });
   if (decoded) {
     sheet.append(decoded);
     return figure;
@@ -1357,27 +1360,39 @@ function showImages() {
   }, options);
   // 5.0.0-alpha.6：边缘点击翻页 + 横向滑动翻页。命中判定只用坐标，不叠加
   // CSS zoom/transform，避免 Android WebView 触摸点与可视位置错位。
-  let touch;
-  let touchAxis = '';
+  // 5.0.0-alpha.14：手势判定抽成纯函数；touchmove 经 rAF 合并，视口矩形在
+  // touchstart 缓存复用（500ms 内），避免每次移动/点击都读布局；点击/滑动/
+  // 纵向滚动/长条漫判定口径与 alpha.12 一致，不叠加 zoom/transform 位移。
+  let gestureStart = null;
+  let gestureRect = null;
+  let gestureRectAt = 0;
+  let moveFrame = 0;
+  let pendingMove = null;
   pages.addEventListener('touchstart', event => {
-    touch = !picking && event.touches.length === 1 ? event.touches[0] : null;
-    touchAxis = '';
+    gestureStart = !picking && event.touches.length === 1
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    gestureRect = pages.getBoundingClientRect();
+    gestureRectAt = performance.now();
+    pendingMove = null;
+    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; }
   }, { ...options, passive: true });
   pages.addEventListener('touchmove', event => {
-    if (!touch || picking) return;
-    const move = event.touches[0];
-    const dx = move.clientX - touch.clientX, dy = move.clientY - touch.clientY;
-    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    touchAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (!gestureStart || picking) return;
+    pendingMove = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    if (moveFrame) return;
+    moveFrame = requestAnimationFrame(() => { moveFrame = 0; pendingMove = null; });
   }, { ...options, passive: true });
   pages.addEventListener('touchend', event => {
-    if (!touch || picking || layout.value === 'scroll' || zoom.value !== '100') return;
+    if (!gestureStart || picking || layout.value === 'scroll' || zoom.value !== '100') return;
     const end = event.changedTouches[0];
-    const dx = end.clientX - touch.clientX, dy = end.clientY - touch.clientY;
-    touch = null;
-    if (touchAxis === 'y' || Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx) / 2) return;
-    const forward = direction.value === 'rtl' ? dx > 0 : dx < 0;
-    stepPage(forward);
+    const res = classifyPageGesture(gestureStart, { x: end.clientX, y: end.clientY }, {
+      rtl: direction.value === 'rtl',
+    });
+    gestureStart = null;
+    pendingMove = null;
+    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; }
+    if (!res.active) return;
+    stepPage(res.direction > 0);
   }, { ...options, passive: true });
   // 漫画图页长按不呼出系统上下文菜单；正文选区操作不受影响。
   pages.addEventListener('contextmenu', event => {
@@ -1387,9 +1402,10 @@ function showImages() {
   pages.addEventListener('click', event => {
     if (picking || layout.value === 'scroll') return;
     if (event.target.closest('button, a, input, select, label, .region-box')) return;
-    const rect = pages.getBoundingClientRect();
-    if (!rect.width) return;
-    const dir = zoneTapDirection(event.clientX, rect, direction.value === 'rtl');
+    const fresh = gestureRect && performance.now() - gestureRectAt < 500
+      ? gestureRect : pages.getBoundingClientRect();
+    if (!fresh.width) return;
+    const dir = zoneTapDirection(event.clientX, fresh, direction.value === 'rtl');
     if (dir !== 0) stepPage(dir > 0);
   }, options);
 }
@@ -2184,6 +2200,28 @@ function zoneTapDirection(clientX, rect, rtl) {
   return rtl ? -dir : dir;
 }
 
+// 5.0.0-alpha.14：翻页滑动手势纯判定（便于离线单测/基准）。
+// 返回 {active, axis, direction, dx, dy}；axis 为 x/y，direction 1 下一页 / -1 上一页。
+function classifyPageGesture(start, end, opts = {}) {
+  const axisThreshold = Number(opts.axisThreshold ?? 8);
+  const swipeThreshold = Number(opts.swipeThreshold ?? 45);
+  if (!start || !end) return { active: false, axis: '', direction: 0, dx: 0, dy: 0 };
+  const dx = end.x - start.x, dy = end.y - start.y;
+  if (Math.abs(dx) < axisThreshold && Math.abs(dy) < axisThreshold) {
+    return { active: false, axis: '', direction: 0, dx, dy };
+  }
+  const axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  if (axis === 'y' || Math.abs(dx) < swipeThreshold || Math.abs(dy) > Math.abs(dx) / 2) {
+    return { active: false, axis, direction: 0, dx, dy };
+  }
+  const forward = opts.rtl ? dx > 0 : dx < 0;
+  return { active: true, axis, direction: forward ? 1 : -1, dx, dy };
+}
+
+// 显示模式：标准 SDR / 高动态（模拟色彩风格，WebView 无真 HDR 色调映射）。非法值回退标准。
+const DISPLAY_MODES = new Set(['standard', 'vivid']);
+function normalizeDisplayMode(raw) { return DISPLAY_MODES.has(raw) ? raw : 'standard'; }
+
 // 滚动位置记忆：比例夹到 0~1，非法值回退 0。
 function clampScrollRatio(ratio) {
   const n = Number(ratio);
@@ -2201,7 +2239,7 @@ function clampPanelHeight(height, viewport) {
 }
 
 window.MJReader3 = { layoutTranslationBoxes, boxToPx, rectIou, estimateTranslationBox, findFreeSlot,
-  zoneTapDirection, clampScrollRatio, clampPanelHeight,
+  zoneTapDirection, classifyPageGesture, normalizeDisplayMode, clampScrollRatio, clampPanelHeight,
   validTextCheckpoint, recordTextCheckpoint, dropTextCheckpoint };
 
 function selectLine(index, focusText) {
@@ -3066,6 +3104,23 @@ initialize();
   }
 
   // ---------- 阅读外观 ----------
+  // 5.0.0-alpha.14：显示模式（标准 SDR / 高动态模拟），沿用既有 localStorage 口径；
+  // WebView 无硬件 HDR 色调映射，vivid 仅为饱和度/对比/亮度的色彩风格模拟。
+  const displayMode = $('display-mode');
+  function applyDisplayMode() {
+    const mode = normalizeDisplayMode(setting('display-mode'));
+    if (displayMode) displayMode.value = mode;
+    document.documentElement.dataset.displayMode = mode;
+  }
+  if (displayMode) {
+    displayMode.value = normalizeDisplayMode(setting('display-mode'));
+    displayMode.addEventListener('change', () => {
+      setting('display-mode', normalizeDisplayMode(displayMode.value));
+      applyDisplayMode();
+    });
+  }
+  applyDisplayMode();
+
   const controls = {
     fontFamily: $('font-family'), lineHeight: $('line-height'), lineHeightValue: $('line-height-value'),
     fontWeight: $('font-weight'), contrast: $('contrast'), contrastValue: $('contrast-value'),

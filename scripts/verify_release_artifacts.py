@@ -221,6 +221,7 @@ REQUIRED_WEBROOT = [
     "index.html", "app.js", "reader.js", "reader.html", "settings.js",
     "settings.html", "book.js", "book.html", "discover.js", "sources.js",
     "appearance.js", "share.js", "dock.js", "season.js", "merge.js",
+    "login.html", "login.js", "feedback.html", "feedback.js", "feedback.css",
 ]
 REQUIRED_DATA = [
     "sources-extra.json", "manga-sources.json", "aliases.json",
@@ -239,6 +240,8 @@ REQUIRED_DEX_CLASSES = [
     "Lcom/mangjuan/reader/MlKitTranslator;",
     "Lcom/mangjuan/reader/CrashActivity;",
     "Lcom/mangjuan/reader/RecoveryActivity;",
+    "Lcom/mangjuan/reader/LoginActivity;",
+    "Lcom/mangjuan/reader/LoginBridge;",
 ]
 
 

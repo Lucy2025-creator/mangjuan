@@ -104,6 +104,28 @@
     }
   }
 
+  // 连续天数状态：中断/补签可续/距下一档进度；节点按需动态创建，不依赖入口 HTML。
+  function renderStreakStatus(data) {
+    let status = document.querySelector('#checkin-status');
+    const anchor = document.querySelector('#checkin-streak');
+    if (!status) {
+      if (!anchor) return;
+      status = document.createElement('p');
+      status.id = 'checkin-status';
+      status.className = 'checkin-status';
+      const host = anchor.closest('.checkin-row, .checkin-card, div') || anchor.parentElement;
+      host?.append(status);
+    }
+    if (data.checked) { status.textContent = '今日已打卡，继续保持。'; return; }
+    if (data.streak_broken) {
+      status.textContent = data.makeup_saveable ? '有补签卡可续上连续天数。' : '连续已中断，下次打卡重新累计。';
+      return;
+    }
+    const toTarget = Number(data.streak_to_target || 0);
+    if (toTarget > 0) status.textContent = `距下一档连续 ${data.next_streak_target} 天还差 ${toTarget} 天。`;
+    else status.textContent = '已达成最高连续里程碑。';
+  }
+
   function render(data) {
     state = data;
     const pages = Math.max(0, Number(data.pages || 0));
@@ -115,6 +137,7 @@
     const checked = Boolean(data.checked);
     const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
     set('#checkin-streak', `连续 ${streak} 天`);
+    renderStreakStatus(data);
     set('#checkin-points', `${points} 积分`);
     set('#checkin-pages', `今日 ${pages} / ${targetPages} 页`);
     set('#checkin-time', `今日 ${Math.floor(seconds / 60)} / ${Math.floor(targetSeconds / 60)} 分钟`);

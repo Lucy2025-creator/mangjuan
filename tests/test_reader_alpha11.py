@@ -100,9 +100,10 @@ class ReaderFrontendAlpha11Tests(unittest.TestCase):
         self.assertRegex(java, r"consumed[\s\S]*legacyBack\(\)")
         # 固定表达式只引用页内钩子，不含任意 JS 通道
         self.assertIn("window.MJReaderBack.handleBack", java)
-        # 本轮返回键接线不新增 JavascriptInterface；既有的 MjUpdate 更新检查桥为既有注册项。
-        self.assertEqual(java.count("addJavascriptInterface"), 1, "本轮不应新增 JavascriptInterface")
+        # 既有 MjUpdate 更新检查桥保留；alpha14 另注册 MjLogin 站点登录桥（共 2 个）。
+        self.assertEqual(java.count("addJavascriptInterface"), 2, "JavascriptInterface 应为 MjUpdate + MjLogin")
         self.assertIn('"MjUpdate"', java, "既有 MjUpdate 更新检查桥注册丢失")
+        self.assertIn('"MjLogin"', java, "alpha14 MjLogin 登录桥未注册")
         self.assertNotIn("loadUrl(\"javascript:", java, "不应以 javascript: URL 开放任意脚本")
 
     def test_webbridge_safety_untouched(self):

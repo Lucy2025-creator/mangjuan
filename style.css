@@ -249,10 +249,7 @@ html,body{max-width:100%;overflow-x:hidden}
 img,svg,video,pre,table{max-width:100%}
 @media(max-width:430px){h1{font-size:30px}.hero{padding:34px 0 26px}.search-box button{font-size:12px;padding:0 14px}.quick-picks button{font-size:11px}}
 
-
-.update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;padding:9px 12px 9px 15px;background:var(--accent);color:#12231c;border-radius:999px;font:600 12px var(--sans);box-shadow:0 10px 30px #0009}
-.update-bar[hidden]{display:none}
-.update-bar button{border:0;border-radius:999px;background:#12231c;color:#d8f7b4;font:600 12px var(--sans);padding:6px 12px;cursor:pointer}
+/* alpha.14：顶层悬浮更新提示条已移除；下载进度只保留 #app-update 卡片内的展示。 */
 
 
 .discover-row { display: flex; gap: 8px; margin: 10px 0 4px; }

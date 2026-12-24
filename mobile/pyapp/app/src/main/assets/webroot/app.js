@@ -115,6 +115,99 @@ function mediaSrc(href) {
   return safe ? '/api/image?url=' + encodeURIComponent(safe) : '';
 }
 
+// alpha.14：幂等 GET 双层缓存（内存 + sessionStorage）+ 并发去重；独立暴露给 discover.js 复用。
+(() => {
+  if (window.MjUXCache) return;
+  const STORE = 'mangjuan:ux-cache';
+  const mem = new Map();
+  const inflight = new Map();
+  const MAX_ENTRIES = 12;
+
+  function readSession() {
+    try { return JSON.parse(sessionStorage.getItem(STORE) || '{}'); }
+    catch { return {}; }
+  }
+  function writeSession(obj) {
+    try { sessionStorage.setItem(STORE, JSON.stringify(obj)); } catch { /* 存储不可用 */ }
+  }
+  function cacheGet(key, ttl) {
+    const now = Date.now();
+    const m = mem.get(key);
+    if (m && now - m.t < ttl) return m.v;
+    const s = readSession()[key];
+    if (s && now - s.t < ttl) {
+      mem.set(key, { t: s.t, v: s.v });
+      return s.v;
+    }
+    return undefined;
+  }
+  function cacheSet(key, v) {
+    const entry = { t: Date.now(), v };
+    mem.set(key, entry);
+    const s = readSession();
+    s[key] = entry;
+    const keys = Object.keys(s).slice(-MAX_ENTRIES);
+    const trimmed = {};
+    for (const k of keys) trimmed[k] = s[k];
+    writeSession(trimmed);
+  }
+  async function getJSON(url, opts = {}) {
+    const ttl = Number.isFinite(opts.ttl) ? opts.ttl : 60_000;
+    const cached = cacheGet(url, ttl);
+    if (cached !== undefined) return cached;
+    if (inflight.has(url)) return inflight.get(url);
+    const p = fetch(url, { cache: opts.cache || 'no-store', headers: opts.headers })
+      .then(async response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const v = await response.json();
+        cacheSet(url, v);
+        inflight.delete(url);
+        return v;
+      })
+      .catch(error => { inflight.delete(url); throw error; });
+    inflight.set(url, p);
+    return p;
+  }
+  function prefetch(url) {
+    if (!url) return;
+    try {
+      if (document.querySelector(`link[rel="prefetch"][href="${CSS.escape(url)}"]`)) return;
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = url;
+      link.as = 'document';
+      document.head.append(link);
+    } catch { /* 旧浏览器忽略 */ }
+  }
+  window.MjUXCache = { getJSON, prefetch, invalidate: () => { mem.clear(); inflight.clear(); try { sessionStorage.removeItem(STORE); } catch { /* 忽略 */ } } };
+})();
+
+// alpha.14：幂等 GET 走双层缓存；缓存不可用时退回普通 fetch。
+async function cachedJSON(url, ttl = 60_000, opts = {}) {
+  if (window.MjUXCache) return window.MjUXCache.getJSON(url, { ttl, headers: opts.headers });
+  const response = await fetch(url, { cache: 'no-store', headers: opts.headers });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
+
+// alpha.14：非关键初始化放到空闲时段，避免首屏主线程被同步布局/请求阻塞。
+function whenIdle(callback, timeout = 1200) {
+  const run = () => { try { callback(); } catch { /* 空闲任务失败不影响主流程 */ } };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout });
+  else window.setTimeout(run, 200);
+}
+
+// alpha.14：流式结果期间合并 renderResults，避免每条来源事件都触发一次整杯布局回流。
+let resultsRenderQueued = false;
+function scheduleRenderResults() {
+  if (resultsRenderQueued) return;
+  resultsRenderQueued = true;
+  requestAnimationFrame(() => {
+    resultsRenderQueued = false;
+    renderResults();
+  });
+}
+
 // 封面补抓：很多书源搜索页只给标题和链接，不给封面。
 // 看到卡片才抓，最多 6 路并发；900px 预取让滚动时下一屏封面已经就位。
 const coverQueue = [];
@@ -694,14 +787,14 @@ function handleEvent(event) {
     if (event.items.length) items.push(...event.items);
     updateSearchProgress('run');
     statusText.textContent = `${finished}/${active} 个来源 · ${items.length} 条${finished === active ? ' · 正在抽查阅读入口' : ''}`;
-    renderResults();
+    scheduleRenderResults();
   } else if (event.type === 'reading') {
     const item = items.find(row => row.source === event.source && row.url === event.url);
     if (item) {
       item.verified = event.verified;
       item.chapter = event.chapter;
       item.scope = event.scope;
-      renderResults();
+      scheduleRenderResults();
     }
   } else if (event.type === 'end') {
     pending = false;
@@ -781,11 +874,12 @@ function rememberQuery(query) {
 const STATE_KEY = 'mangjuan:search-state';
 function saveSearchState() {
   try {
-    if (!currentQuery || pending) return;
+    if (!currentQuery) return;
     sessionStorage.setItem(STATE_KEY, JSON.stringify({
       q: currentQuery, items, filter, readerOnly: readerOnly.checked,
       wide: wideToggle?.checked, catalog: catalogToggle.checked, scope: sourceScope?.value || 'all',
-      states: [...sourceStates.entries()], ts: Date.now(),
+      states: [...sourceStates.entries()], pending: pending,
+      scrollY: Math.round(window.scrollY || 0), ts: Date.now(),
     }));
   } catch { /* 存储满了就算了 */ }
 }
@@ -794,6 +888,8 @@ function restoreSearchState(query) {
     const raw = sessionStorage.getItem(STATE_KEY);
     if (!raw) return false;
     const state = JSON.parse(raw);
+    // alpha.14：返回首页时即使 URL 没带 q 也沿用缓存关键词恢复结果。
+    if (!query) query = state.q;
     if (state.q !== query || !Array.isArray(state.items) || !state.items.length) return false;
     if (Date.now() - state.ts > 30 * 60 * 1000) return false;  // 半小时过期
     currentQuery = state.q;
@@ -812,21 +908,23 @@ function restoreSearchState(query) {
     statusText.textContent = `${items.length} 条结果（已恢复，未重新搜索）`;
     renderResults();
     renderSources();
+    const restoreY = Number(state.scrollY) || 0;
+    if (restoreY) requestAnimationFrame(() => window.scrollTo(0, restoreY));
     return true;
   } catch {
     return false;
   }
 }
 window.addEventListener('pagehide', saveSearchState);
+window.addEventListener('beforeunload', saveSearchState);
 
 // ---- 我的面板：续读 / 收藏 / 最近搜索 / 统计 ----
 async function loadMe() {
   const panel = document.querySelector('#me-panel');
   if (!panel) return;
   try {
-    const response = await fetch('/api/me');
-    if (!response.ok) return;
-    const data = await response.json();
+    const data = await cachedJSON('/api/me', 60_000);
+    if (!data) return;
     const stats = data.stats || {};
     document.querySelector('#me-stats').textContent =
       `搜索 ${stats.searches || 0} · 阅读 ${stats.reads || 0} · 收藏 ${stats.favorite_count || 0}`;
@@ -968,9 +1066,8 @@ function setSourceFold(folded) {
 
 async function loadCoverage() {
   try {
-    const response = await fetch('/api/coverage');
-    if (!response.ok) return;
-    const { verified_body_titles: titles, complete_coverage: coverage, fixed_title_coverage: baseline } = await response.json();
+    const response = await cachedJSON('/api/coverage', 5 * 60_000);
+    const { verified_body_titles: titles, complete_coverage: coverage, fixed_title_coverage: baseline } = response;
     const count = value => (value || 0).toLocaleString('zh-CN');
     const results = document.querySelector('#coverage-counts');
     const full = (kind, label) => {
@@ -1015,9 +1112,8 @@ function applyPersonal(personal) {
 
 async function initialize() {
   renderResults();  try {
-    const response = await fetch('/api/sources');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    Object.assign(sources, await response.json());
+    const data = await cachedJSON('/api/sources', 5 * 60_000);
+    Object.assign(sources, data);
   } catch (error) {
     resultGrid.replaceChildren(empty('本地服务连接失败', error.message));
     return;
@@ -1038,18 +1134,15 @@ async function initialize() {
   sourceMore.classList.toggle('visible', total > 8);
   setSourceFold(true);
   renderSources();
-  loadCoverage();
+  whenIdle(loadCoverage);
 
   const params = new URLSearchParams(location.search);
   catalogToggle.checked = params.get('catalog') === '1';
   try {
-    const response = await fetch('/api/settings', { headers: { 'X-Mangjuan': 'reader' } });
-    if (response.ok) {
-      const saved = await response.json();
-      if (wideToggle && saved.search && saved.search.wide !== false) wideToggle.checked = true;
-      networkProxy = (saved.network && saved.network.proxy) || '';
-      applyPersonal(saved.personal);
-    }
+    const saved = await cachedJSON('/api/settings', 60_000, { headers: { 'X-Mangjuan': 'reader' } });
+    if (wideToggle && saved.search && saved.search.wide !== false) wideToggle.checked = true;
+    networkProxy = (saved.network && saved.network.proxy) || '';
+    applyPersonal(saved.personal);
   } catch { /* 设置读不到就按默认开启候选源 */ }
   if (wideToggle && params.get('wide') !== '0') wideToggle.checked = true;
   catalogToggle.addEventListener('change', () => { if (currentQuery) search(currentQuery); });
@@ -1058,7 +1151,7 @@ async function initialize() {
   if (sourceScope) sourceScope.addEventListener('change', () => { if (currentQuery) search(currentQuery); });
   if (resultSort) resultSort.addEventListener('change', renderResults);
   renderRecent();
-  loadMe();
+  whenIdle(loadMe);
   readerOnly.addEventListener('change', renderResults);
   document.querySelectorAll('[data-query]').forEach(button =>
     button.addEventListener('click', () => search(button.dataset.query)));
@@ -1077,11 +1170,12 @@ async function initialize() {
   [sourceToggle, sourceMore].forEach(button => button.addEventListener('click', () =>
     setSourceFold(!sourceCard.classList.contains('folded'))));
   const startQuery = params.get('q');
-  if (startQuery && restoreSearchState(startQuery)) {
-    // 从阅读器返回：命中缓存，直接恢复结果，不重新搜索
+  if (restoreSearchState(startQuery)) {
+    // 从阅读器/详情返回：命中缓存，直接恢复结果与滚动位置，不重新搜索
     raiseExplorer();
     const page = new URL(location.href);
-    page.searchParams.set('q', startQuery);
+    if (startQuery) page.searchParams.set('q', startQuery);
+    else page.searchParams.set('q', currentQuery);
     history.replaceState(null, '', page);
   } else if (startQuery) {
     search(startQuery);
@@ -1089,32 +1183,6 @@ async function initialize() {
 }
 
 // 网页端也享受"热更新"：服务端资源一改，前端提示刷新，不必重装 App。
-function watchAppVersion() {
-  if (window.__mjVersionWatch) return;
-  window.__mjVersionWatch = true;
-  let current = null;
-  const bar = document.createElement('div');
-  bar.className = 'update-bar';
-  bar.hidden = true;
-  bar.innerHTML = '<span class="update-text"></span><button type="button" class="update-refresh">刷新页面</button>';
-  bar.querySelector('.update-refresh').addEventListener('click', () => window.location.reload());
-  document.body.append(bar);
-  const tick = async () => {
-    try {
-      const res = await fetch('/api/app-version', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!current) { current = data.version; return; }
-      if (data.version !== current) {
-        bar.querySelector('.update-text').textContent = `页面已更新到 ${data.version}`;
-        bar.hidden = false;
-      }
-    } catch { /* 服务重启中，下一轮再试 */ }
-  };
-  tick();
-  setInterval(tick, 60000);
-}
-
 // App 版本提醒：清单来自 /api/app-update；下载由原生桥执行，进度回传到这张卡片。
 function watchAppUpdate() {
   if (window.__mjAppUpdateWatch) return;
@@ -1171,9 +1239,8 @@ function watchAppUpdate() {
 
   const check = async () => {
     try {
-      const response = await fetch('/api/app-update?ts=' + Date.now(), { cache: 'no-store' });
-      if (!response.ok) return;
-      showRemote(await response.json());
+      const data = await cachedJSON('/api/app-update', 5 * 60_000);
+      showRemote(data);
     } catch { /* 离线时保留上一次提醒 */ }
   };
 
@@ -1235,7 +1302,6 @@ function watchAppUpdate() {
 }
 
 initialize();
-watchAppVersion();
 watchAppUpdate();
 
 

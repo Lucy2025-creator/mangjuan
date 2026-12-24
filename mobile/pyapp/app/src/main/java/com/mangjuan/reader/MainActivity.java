@@ -188,6 +188,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setUserAgentString(settings.getUserAgentString() + " MangjuanApp/" + UpdateChecker.versionName(this));
         web.addJavascriptInterface(new UpdateChecker.Bridge(this), "MjUpdate");
+        web.addJavascriptInterface(new LoginBridge(this), "MjLogin");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override

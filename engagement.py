@@ -11,6 +11,26 @@ import userdata
 TARGET_PAGES = 30
 TARGET_SECONDS = 15 * 60
 
+# 连续打卡下一档里程碑（天）；用于前端展示进度，不改变既有奖励规则。
+STREAK_MILESTONES = (3, 7, 30, 100)
+
+
+def _days_since(day_str):
+    """距上次打卡的自然日数；非法日期返回 99。"""
+    if not day_str:
+        return 0
+    try:
+        return (date.today() - date.fromisoformat(day_str)).days
+    except ValueError:
+        return 99
+
+
+def _next_streak_target(streak):
+    for target in STREAK_MILESTONES:
+        if streak < target:
+            return target
+    return STREAK_MILESTONES[-1]
+
 # 积分奖励铺：补签卡是实际权益，主题/字体是永久解锁。
 REWARD_ITEMS = {
     "makeup": {"name": "补签卡", "cost": 25, "kind": "consumable", "icon": "↩",
@@ -38,13 +58,24 @@ def _state(data):
     last = eng.get("last") or ""
     checked = last == today
     streak = int(eng.get("streak", 0) or 0)
-    if not checked and last and last != _yesterday() and last != today:
-        # 展示时中断后的连续天数在下次打卡时重置，这里先显示旧值
-        pass
+    days_since_last = _days_since(last) if last and not checked else 0
+    # 中断：上次不是今天也不是昨天，下次打卡会从 1 重新累计；展示仍保留旧值。
+    broken = bool(last and not checked and last != _yesterday())
+    next_target = _next_streak_target(streak)
+    streak_progress = round(min(1.0, streak / next_target), 3) if next_target else 1.0
+    makeup = int((data.get("rewards") or {}).get("makeup", 0) or 0)
+    # 补签卡可续档：恰好中断 1 天（gap==2）且持有补签卡，checkin() 会自动续上。
+    makeup_saveable = not checked and days_since_last == 2 and makeup > 0
     stats = data.get("stats") or {}
     return {
         "checked": checked,
         "streak": streak,
+        "streak_broken": broken,
+        "days_since_last": days_since_last,
+        "next_streak_target": next_target,
+        "streak_to_target": max(0, next_target - streak),
+        "streak_progress": streak_progress,
+        "makeup_saveable": makeup_saveable,
         "points": int(eng.get("points", 0) or 0),
         "total_checkins": int(eng.get("total_checkins", 0) or 0),
         "today": today,
@@ -62,7 +93,7 @@ def _state(data):
         ],
         "checkins": {day: value for day, value in (eng.get("checkins") or {}).items()
                      if day >= time.strftime("%Y-%m-%d", time.localtime(time.time() - 6 * 86400))},
-        "makeup": int((data.get("rewards") or {}).get("makeup", 0) or 0),
+        "makeup": makeup,
         "unlocked_rewards": list((data.get("rewards") or {}).get("unlocked") or []),
     }
 

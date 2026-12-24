@@ -5127,5 +5127,25 @@
    "audited_at": "2026-12-24 13:57:18"
   },
   "note": "alpha.13 四段验收：搜索→目录→双章节正文回读；国际轻小说/翻译站。"
+ },
+ {
+  "id": "ws-a14-universalnovel-com",
+  "name": "Universal Novel · Chasing the Phoenix",
+  "lang": "en",
+  "home": "https://universalnovel.com",
+  "host": "universalnovel.com",
+  "theme": "wpsites",
+  "verified": true,
+  "query": "Chasing The Phoenix",
+  "evidence": {
+   "work": "https://universalnovel.com/series/chasing-the-phoenix/",
+   "chapters": 120,
+   "chapter": "https://universalnovel.com/chasing-the-phoenix-chapter-1/",
+   "mode": "text",
+   "text_len": 4057,
+   "han": 0,
+   "audited_at": "2026-12-24 16:21:48"
+  },
+  "note": "alpha.14 四段验收：搜索→目录→双章节正文回读；国际翻译小说站。"
  }
 ]

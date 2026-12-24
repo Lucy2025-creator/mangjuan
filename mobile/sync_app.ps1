@@ -16,7 +16,7 @@ $modules = @(
   "mangafamily.py", "network.py", "publisher_catalogs.py",
   "mangapill.py", "novelfull.py", "mangaread.py", "toonily.py", "tlsdirect.py",
   "biquge365.py", "wysc.py", "discovery.py", "mergedbooks.py", "legado.py", "source_health.py",
-  "account.py", "season.py", "achievements.py", "engagement.py", "comick.py", "sourcepack.py", "reader2.py", "qrcodegen.py", "storage.py", "content_graph.py", "recommend_cache.py", "mtu_bridge.py", "irule.py"
+  "account.py", "season.py", "achievements.py", "engagement.py", "comick.py", "sourcepack.py", "reader2.py", "qrcodegen.py", "storage.py", "content_graph.py", "recommend_cache.py", "mtu_bridge.py", "mtu_service.py", "site_login.py", "feedback.py", "search_recall.py", "irule.py"
 )
 $pages = @(
   "index.html", "app.js", "style.css", "discover.js",
@@ -27,7 +27,8 @@ $pages = @(
   "book.html", "book.js",
   "mobile-preview.html", "dock.js", "dock.css", "appearance.js", "appearance.css",
   "season.html", "season.js", "season.css",
-  "achievements.js", "engagement.js", "share.js"
+  "achievements.js", "engagement.js", "share.js",
+  "login.html", "login.js", "feedback.html", "feedback.js", "feedback.css"
 )
 
 foreach ($name in $modules) {

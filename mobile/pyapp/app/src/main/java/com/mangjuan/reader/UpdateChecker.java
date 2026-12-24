@@ -2,7 +2,6 @@ package com.mangjuan.reader;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.ProgressDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -208,7 +207,8 @@ public final class UpdateChecker {
     }
 
     /**
-     * 下载并安装更新。原生进度对话框 + 向网页派发 mj-update-progress，主页也能显示同一条进度。
+     * 下载并安装更新。alpha.14 起不再弹原生顶层进度对话框（去掉灰色悬浮层），
+     * 进度只通过 {@code mj-update-progress} 派发到页面内更新卡片显示。
      * 只接受 https 地址，避免被网页层注入 http 明文包。
      */
     private static void downloadAndInstall(final Activity activity, final String apkUrl,
@@ -222,18 +222,6 @@ public final class UpdateChecker {
             toast(activity, "更新地址必须是 HTTPS");
             return;
         }
-        final ProgressDialog dialog = new ProgressDialog(activity);
-        dialog.setTitle("正在更新漫卷" + (versionName == null || versionName.isEmpty() ? "" : " " + versionName));
-        dialog.setMessage("准备下载…");
-        dialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
-        dialog.setMax(100);
-        dialog.setProgress(0);
-        dialog.setCancelable(false);
-        try {
-            dialog.show();
-        } catch (Exception ignored) {
-            // 容器不允许对话框时仍然继续下载，网页上的进度条仍可用
-        }
         final long[] lastDispatch = {0L};
         new Thread(() -> {
             File target = new File(activity.getExternalCacheDir() != null
@@ -241,11 +229,6 @@ public final class UpdateChecker {
             try {
                 download(apkUrl, target, (percent, done, total) -> {
                     MAIN.post(() -> {
-                        try {
-                            dialog.setProgress(percent);
-                            dialog.setMessage(formatProgress(percent, done, total));
-                        } catch (Exception ignored) {
-                        }
                         long now = System.currentTimeMillis();
                         if (now - lastDispatch[0] >= 250 || percent >= 100) {
                             lastDispatch[0] = now;
@@ -255,26 +238,11 @@ public final class UpdateChecker {
                     });
                 });
                 MAIN.post(() -> {
-                    try {
-                        dialog.setProgress(100);
-                        dialog.setMessage("下载完成，正在打开安装程序…");
-                    } catch (Exception ignored) {
-                    }
                     dispatchProgress(webView, 100, "安装中", "下载完成，正在打开安装程序…");
                     install(activity, target);
-                    MAIN.postDelayed(() -> {
-                        try {
-                            dialog.dismiss();
-                        } catch (Exception ignored) {
-                        }
-                    }, 900);
                 });
             } catch (Exception e) {
                 MAIN.post(() -> {
-                    try {
-                        dialog.dismiss();
-                    } catch (Exception ignored) {
-                    }
                     dispatchProgress(webView, 0, "失败", "更新下载失败：" + e.getMessage());
                     toast(activity, "下载更新失败：" + e.getMessage());
                 });

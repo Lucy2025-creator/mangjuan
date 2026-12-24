@@ -110,6 +110,10 @@ html[data-mj-eye="1"] canvas { filter: sepia(calc(var(--mj-eye-warmth, .45) * .1
 html { -webkit-tap-highlight-color: transparent; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 
+/* 5.0.0-alpha.14：打卡连续状态提示（中断/补签可续/距下一档），移动端可点区域不缩水。 */
+.checkin-status { margin: 4px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted, #9fb6b0); }
+.checkin-status:empty { display: none; }
+
 /* 平板布局：设置卡片两列，首页/来源列表更充分利用横向空间。 */
 @media (min-width: 700px) and (max-width: 1100px) {
   .settings-quick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

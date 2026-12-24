@@ -510,6 +510,22 @@ html[data-eye-mode="1"] body { background: #17130f; }
 
 /* C) 护眼/深色：亮度与暖度过渡覆盖到图片，深色下译文框保持对比 */
 .pages img { transition: filter .25s ease; }
+
+/* 5.0.0-alpha.14：翻页/切章入场只动 opacity 与 transform 合成层；
+   will-change 仅在过渡期间挂在新插入页上，animationend 后由 JS 摘除，避免常驻占显存。 */
+.page.mj-reveal { will-change: opacity, transform; animation: mjPageIn .18s ease-out both; }
+@keyframes mjPageIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .page.mj-reveal { animation: none; } }
+
+/* 5.0.0-alpha.14：高动态（模拟）显示模式。Android WebView 无真 HDR 色调映射，
+   这里仅用饱和度/对比/亮度做色彩风格模拟，不是硬件 HDR；标准模式下不挂滤镜。 */
+:root[data-display-mode="vivid"] #pages,
+:root[data-display-mode="vivid"] #prose {
+  filter: saturate(1.12) contrast(1.06) brightness(1.03);
+}
 :root[data-reader-theme="dark"] .translation-marker.side,
 :root[data-reader-theme="night"] .translation-marker.side {
   background: #2a251c; border-color: #b76e15; color: #f4e6cf;

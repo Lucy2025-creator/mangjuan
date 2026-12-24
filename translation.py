@@ -17,6 +17,7 @@ from typing import Dict, List, Optional
 import requests
 
 import mtu_bridge
+import mtu_service
 import providers as p
 import reading
 import settings as prefs
@@ -475,6 +476,18 @@ def _device_ready():
         return False
 
 
+def _mtu_ready():
+    """MTU sidecar 当前是否可达且鉴权通过；探测失败一律按不可用处理（不抛异常）。
+
+    结果由 ``mtu_service`` 短 TTL 缓存；不可达时回退既有提供方链，不会阻断翻译。
+    """
+    try:
+        state = mtu_service.health(_mtu_base(), token=_key(), timeout=3)
+        return bool(state.get("ok"))
+    except Exception:  # noqa: BLE001 - 健康探测绝不影响主链路
+        return False
+
+
 def ask_openai(prompt, image, model):
     """OpenAI 兼容端点（硅基流动 / 豆包 / 通义 / 自建 one-api 都能用）。"""
     host = _ollama_host().rstrip("/")
@@ -845,6 +858,10 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
             # 不在此处预判端侧可用性：保留端侧在链尾，由 ask_vision 调用时探测，
             # 不可用则按链继续回退（与原有异常链路一致）。
             chain = translation_policy.provider_chain(strategy, configured)
+            # MTU sidecar 可达时强制提到链首优先使用；device_first 策略仍以端侧为先。
+            # 不可达时保持原链，由后续提供方合规回退，绝不用 mock 结果顶替。
+            if strategy != "device_first":
+                chain = translation_policy.prioritize_mtu(chain, _mtu_ready())
             glossary = _glossary()
             max_retries = _quality_retries()
 

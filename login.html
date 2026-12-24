@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点登录 · 漫卷</title>
+  <link rel="stylesheet" href="/style.css?v=20261224a">
+  <link rel="stylesheet" href="/dock.css?v=20261224a">
+  <link rel="stylesheet" href="/appearance.css?v=20261224a">
+  <script src="/appearance.js?v=20261224a"></script>
+  <style>
+    .login-row{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line,#2c2d27);border-radius:10px;margin:8px 0;background:#1c1e22}
+    .login-row-top{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .login-title{font-size:13px;font-weight:600;color:#e6e6dc}
+    .login-home{font-size:10px;color:#8f9184;word-break:break-all}
+    .login-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:10px;color:#9b9c90}
+    .login-badge{padding:1px 8px;border-radius:99px;border:1px solid #3d3e36;font-size:9px}
+    .login-badge.ok{color:#4ec98c;border-color:#2f5d43;background:#16251b}
+    .login-badge.muted{color:#9b9c90}
+    .login-actions{display:flex;flex-wrap:wrap;gap:6px}
+    .login-import{margin-top:4px}
+    .login-import summary{font-size:10px;color:#8f9184;cursor:pointer}
+    .login-import textarea{width:100%;min-height:48px;margin:6px 0;padding:8px;border:1px solid #3d3e36;border-radius:8px;background:#141619;color:#e6e6dc;font:10px var(--mono,monospace)}
+    .login-import .discover-state{margin-left:8px;font-size:10px}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">漫</span><span>漫卷</span></a>
+    <nav class="topbar-right" aria-label="导航">
+      <a class="action-link" href="/">搜漫画</a>
+      <a class="action-link" href="/sources">来源</a>
+      <a class="action-link" href="/settings">设置</a>
+    </nav>
+  </header>
+  <main class="page-shell inventory">
+    <h1>站点登录</h1>
+    <p class="intro" id="login-summary" role="status">正在读取站点清单…</p>
+    <details class="side-card inventory-requested" open>
+      <summary>关于本机登录态</summary>
+      <p class="inventory-hint">
+        这里只在本机私有目录保存各站点的 Cookie / localStorage 快照，用于需要登录态的漫画 / 轻小说 / 小说站点。
+        凭据由你在内嵌登录页手动输入或扫码；漫卷 <b>不记录密码明文</b>，不注入读取表单的脚本，
+        不绕过验证码、付费墙或 DRM，也不接入成人站。退出会清空该站已保存的会话。
+      </p>
+      <p class="inventory-hint" id="login-bridge-note" hidden>
+        当前环境没有原生登录桥（浏览器内打开）；可手动粘贴 Cookie 导入，内嵌登录页仅在 App 内可用。
+      </p>
+    </details>
+    <div class="inventory-filters" role="search">
+      <label class="search-box">
+        <input type="search" id="login-query" aria-label="搜索站名或域名" placeholder="搜索站名、域名">
+      </label>
+      <label class="inventory-field">状态
+        <select id="login-status">
+          <option value="">全部</option>
+          <option value="in">已登录</option>
+          <option value="out">未登录</option>
+        </select>
+      </label>
+    </div>
+    <p class="inventory-count" id="login-count" role="status"></p>
+    <ul class="source-list" id="login-site-list"></ul>
+  </main>
+  <script src="/login.js?v=20261224a" defer></script>
+  <script src="/dock.js" defer></script>
+</body>
+</html>

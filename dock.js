@@ -40,6 +40,24 @@
   if (!nav.isConnected) document.body.append(nav);
   document.body.classList.add('mj-has-dock');
 
+  // alpha.14：空闲时预取其他 Dock 目标页面，降低切页等待；当前页不重复预取。
+  const dockTargets = ['/', '/merge', '/reader', '/settings#me'];
+  const prefetchDock = () => {
+    for (const href of dockTargets) {
+      if (href === active) continue;
+      try {
+        if (document.querySelector(`link[rel="prefetch"][href="${CSS.escape(href)}"]`)) continue;
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = href;
+        link.as = 'document';
+        document.head.append(link);
+      } catch { /* 旧浏览器忽略 */ }
+    }
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(prefetchDock, { timeout: 1500 });
+  else window.setTimeout(prefetchDock, 250);
+
   // 3.9.12：Dock 统一由 dock.css 管；这里只负责键盘时收起。
   // 旧逻辑用 visualViewport.height 当基线，键盘弹过一次后基线被永久改小，
   // 之后切页面 Dock 就会误判成“键盘还开着”而消失/跳动。改为 window.innerHeight

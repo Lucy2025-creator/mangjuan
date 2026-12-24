@@ -46,6 +46,9 @@ import wpsites
 import legado
 import source_health
 import account
+import site_login
+import feedback
+import search_recall
 import webbridge
 import webview_bridge
 import spa_sources
@@ -2817,8 +2820,14 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
                   preferred_only=False):
     webbridge.refresh()
     key = normalize(query)
-    group = matching_alias(key)
+    recall_exp = search_recall.expand_query(query)
+    group = recall_exp.get("group") or matching_alias(key)
     variants, corrected, translations = smart_query_variants(query)
+    variants = set(variants) | set(recall_exp.get("variants") or [])
+    if not corrected and recall_exp.get("match_level") == "fuzzy" and recall_exp.get("canonical"):
+        corrected = recall_exp["canonical"][0]
+    if recall_exp.get("translations"):
+        translations = {**translations, **recall_exp["translations"]}
     scope = prefs.load()["search"]["languages"]
     preferred = set(prefs.load()["search"].get("preferred") or [])
     wanted_langs = LANGUAGE_SCOPE.get(scope)
@@ -2917,6 +2926,19 @@ def stream_search(query, include_catalogs, only="", verify=False, wide=False, tu
         # 可解释排序元数据：只追加 rank（可读/置信度/完整度/语言匹配），不改原字段。
         if event["items"]:
             event["items"] = discovery.annotate_rank(event["items"], query, lang=scope)
+            try:
+                readable_ids = _readable_extras()
+                scored = []
+                for row in event["items"]:
+                    row = search_recall.score_result(
+                        row, recall_exp, lang=scope,
+                        readable=(row.get("source") or source) in readable_ids)
+                    scored.append(row)
+                scored.sort(key=lambda r: (r.get("recall", {}).get("score", 0),
+                                           r.get("score", 0)), reverse=True)
+                event["items"] = scored
+            except Exception:  # noqa: BLE001 — 召回排序失败不影响原搜索
+                pass
         stats["items"] += len(event["items"])
         add_audit_evidence(event["source"], event["items"])
         return {"type": "source", **event}
@@ -3349,6 +3371,10 @@ class Handler(BaseHTTPRequestHandler):
                   "/appearance.js": ("appearance.js", "text/javascript"),
                   "/settings": ("settings.html", "text/html"), "/settings.js": ("settings.js", "text/javascript"),
                   "/settings.css": ("settings.css", "text/css"),
+                  "/login": ("login.html", "text/html"), "/login.html": ("login.html", "text/html"),
+                  "/login.js": ("login.js", "text/javascript"),
+                  "/feedback": ("feedback.html", "text/html"), "/feedback.html": ("feedback.html", "text/html"),
+                  "/feedback.js": ("feedback.js", "text/javascript"), "/feedback.css": ("feedback.css", "text/css"),
                   "/merge": ("merge.html", "text/html"), "/merge.js": ("merge.js", "text/javascript"),
                   "/book": ("book.html", "text/html"), "/book.js": ("book.js", "text/javascript"),
                   "/dock.js": ("dock.js", "text/javascript"),
@@ -3366,6 +3392,9 @@ class Handler(BaseHTTPRequestHandler):
             body = (ROOT / filename).read_bytes()
             self.send_content_headers(content_type + "; charset=utf-8", len(body))
             self.wfile.write(body)
+        elif url.path.startswith("/api/feedback") and feedback.handle_feedback_request(
+                self, url.path, None, method="GET", args=args):
+            return
         elif url.path == "/api/settings":
             return self.settings(args, None)
         elif url.path == "/api/sources/audit-all/status":
@@ -3469,6 +3498,14 @@ class Handler(BaseHTTPRequestHandler):
             self.json(network.auto_suggestions(max(1, min(12, int(args.get("limit", "8") or 8)))))
         elif url.path == "/api/account":
             self.json(account.status())
+        elif url.path == "/api/site-login/sites":
+            registry = [(key, row[0], row[3], row[1])
+                        for key, row in SOURCES.items()]
+            self.json(site_login.list_sources(registry))
+        elif url.path == "/api/site-login/status":
+            self.json(site_login.status(args.get("id", "")))
+        elif url.path == "/api/site-login/probe":
+            self.json(site_login.probe(args.get("id", ""), args.get("proxy", "")))
         elif url.path == "/api/storage":
             self.json(storage.status())
         elif url.path == "/api/storage/export":
@@ -3876,8 +3913,36 @@ class Handler(BaseHTTPRequestHandler):
                             "/api/account/auto", "/api/account/sync-key", "/api/account/lan/pair",
                             "/api/account/lan/sync", "/api/account/lan/bundle",
                             "/api/account/backups/restore", "/api/account/conflicts/resolve",
+                            "/api/site-login/cookie", "/api/site-login/import",
+                            "/api/site-login/logout", "/api/feedback", "/api/feedback/retry",
                             "/api/storage/migrate", "/api/storage/rollback", "/api/storage/import"}:
             return self.json({"error": "页面不存在"}, 404)
+        if url.path in ("/api/feedback", "/api/feedback/retry"):
+            body = self.read_json_body(65536) or {}
+            if not isinstance(body, dict):
+                return self.json({"ok": False, "error": "请求格式错误"}, 400)
+            if feedback.handle_feedback_request(self, url.path, body, method="POST"):
+                return
+        if url.path.startswith("/api/site-login/"):
+            body = self.read_json_body(32768) or {}
+            sid = str(body.get("id") or "").strip()
+            name = str(body.get("name") or "").strip()
+            home = str(body.get("home") or "").strip()
+            kind = str(body.get("kind") or "multi").strip()
+            cookies = body.get("cookies")
+            local_storage = body.get("localStorage") or body.get("local_storage") or {}
+            try:
+                if url.path == "/api/site-login/logout":
+                    return self.json(site_login.clear_session(sid))
+                if url.path == "/api/site-login/cookie":
+                    return self.json(site_login.save_from_webview(
+                        sid, name, home, cookies, local_storage, kind))
+                if url.path == "/api/site-login/import":
+                    return self.json(site_login.save_session(
+                        sid, name, home, cookies, local_storage, source="manual", kind=kind))
+                return self.json({"error": "未知站点登录操作"}, 404)
+            except (RuntimeError, ValueError) as exc:
+                return self.json({"error": str(exc)}, 400)
         key = parse_qs(url.query).get("id", [""])[0]
         if url.path.startswith("/api/account/"):
             return self.account_action(url.path)

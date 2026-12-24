@@ -190,3 +190,19 @@ html{scroll-padding-bottom:96px}
 .storage-meta { font-size: 12px; opacity: .78; line-height: 1.55; word-break: break-all; margin: 8px 0 4px; }
 .storage-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .storage-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+
+/* alpha.14：设置页分区排版（阅读与外观 / 来源与搜索 / 翻译 / 网络与更新 / 账户与登录 / 反馈与关于） */
+.settings-section { margin: 14px 0; }
+.settings-section-head { margin: 16px 2px 10px; }
+.settings-section-head h2 { margin: 4px 0 0; font-size: 17px; letter-spacing: -.02em; }
+.settings-section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-entry { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.settings-entry-note { font-size: 10px; color: var(--muted); }
+.settings-entry-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font: 12px var(--sans); text-decoration: none; }
+@media (max-width: 900px) { .settings-section-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .settings-section-grid { grid-template-columns: 1fr; }
+  .settings-card .quiet, .settings-group .quiet, .account-sync-actions .quiet, .settings-entry-link { min-height: 44px; }
+  .settings-field input[type=text], .settings-field input[type=url], .settings-field input[type=password],
+  .settings-field input[type=number], .settings-field select { min-height: 44px; }
+}

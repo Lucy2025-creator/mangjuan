@@ -13,7 +13,11 @@
   const updatesRefresh = $('updates-refresh');
 
   const FALLBACK_TAGS = ['热血','冒险','奇幻','恋爱','喜剧','悬疑','科幻','日常','治愈','校园','战斗','推理','恐怖','音乐','体育','美食','后宫','纯爱','女性向','异世界','转生','复仇','犯罪','青春','职场','历史','机战','魔法','超能力','生存','末日','吸血鬼','妖怪','恋爱喜剧','百合','耽美'];
-  const FALLBACK_LANGS = [{code:'all',label:'全部'},{code:'ja',label:'日语'},{code:'ko',label:'韩语'},{code:'zh',label:'中文'},{code:'hant',label:'繁中'},{code:'en',label:'英语'},{code:'es',label:'西语'},{code:'fr',label:'法语'},{code:'de',label:'德语'},{code:'it',label:'意语'},{code:'pt',label:'葡语'},{code:'ru',label:'俄语'},{code:'id',label:'印尼'},{code:'th',label:'泰语'},{code:'vi',label:'越南'}]
+  // alpha.14：只保留主流语种；西/法/德/意/葡/俄/印尼/泰/越等冷门语种不在分类与卡片中展示。
+  const MAIN_LANGS = new Set(['zh', 'hant', 'ja', 'ko', 'en', 'multi']);
+  const FALLBACK_LANGS = [{code:'all',label:'全部'},{code:'ja',label:'日语'},{code:'ko',label:'韩语'},{code:'zh',label:'中文'},{code:'hant',label:'繁中'},{code:'en',label:'英语'}]
+
+  const isMainLang = code => !code || code === 'all' || MAIN_LANGS.has(code);
 
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -129,9 +133,31 @@
   let currentTag = '为你推荐';
   let currentLang = 'all';
   let recommendSeq = 0;
-  // 5.0.0-alpha.1：前端内存缓存。切 tag 先渲染缓存首屏，后台再刷新；不阻塞、不留骨架。
+  // alpha.14：内存 + localStorage SWR 双层缓存，同 key 并发请求去重；命中先渲染后台再刷新。
   const localRecCache = new Map();
+  const inflight = new Map();
+  const REC_STORE = 'mangjuan:recommend-swr';
+  const SWR_TTL = 10 * 60_000;
   const PERSONAL_TAG = '为你推荐';
+
+  function swrRead(key) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(REC_STORE) || '{}');
+      const entry = saved[key];
+      if (entry && Date.now() - entry.t < SWR_TTL) return entry.v;
+    } catch { /* 存储不可用 */ }
+    return undefined;
+  }
+  function swrWrite(key, value) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(REC_STORE) || '{}');
+      saved[key] = { t: Date.now(), v: value };
+      const keys = Object.keys(saved).slice(-10);
+      const trimmed = {};
+      for (const k of keys) trimmed[k] = saved[k];
+      localStorage.setItem(REC_STORE, JSON.stringify(trimmed));
+    } catch { /* 存储满了就算了 */ }
+  }
   const tagChoices = tags => [{ code: PERSONAL_TAG, label: '为你' },
     ...(tags || []).map(name => ({ code: name, label: name }))];
 
@@ -177,7 +203,8 @@
   function renderRecommend(payload) {
     currentTag = payload.tag || currentTag;
     currentLang = payload.lang || currentLang;
-    const items = payload.items || [];
+    // alpha.14：冷门语种卡片不展示；语种分类只保留主流语种。
+    const items = (payload.items || []).filter(item => isMainLang(item.lang || item.language));
     // 卡片上出现过的题材也必须出现在标签栏/全部标签里，不能出现“看得到却点不到”。
     const tagNames = [];
     for (const name of payload.tags || []) {
@@ -189,7 +216,8 @@
       }
     }
     const tags = tagChoices(tagNames);
-    const langs = (payload.languages || []).map(row => ({ code: row.code, label: row.label }));
+    const langs = (payload.languages || []).filter(row => isMainLang(row.code))
+      .map(row => ({ code: row.code, label: row.label }));
     renderChoiceRow(tagRow, tags, currentTag === PERSONAL_TAG ? PERSONAL_TAG : currentTag, 'tag-chip',
       tag => loadRecommend(tag === PERSONAL_TAG ? PERSONAL_TAG : tag, currentLang, true), '推荐标签');
     renderChoiceRow(langRow, langs, currentLang, 'lang-chip', lang => loadRecommend(currentTag, lang, true), '推荐语言');
@@ -230,7 +258,7 @@
       const meta = el('div', 'rc-meta');
       const ratings = item.ratings || [];
       if (ratings.length) {
-        for (const rating of ratings.slice(0, 5)) {
+        for (const rating of ratings.slice(0, 3)) {
           const chip = el('span', 'rc-score', `${rating.short || rating.source} ${rating.score}`);
           chip.title = `${rating.source} 评分 ${rating.score}`;
           meta.append(chip);
@@ -242,7 +270,8 @@
       body.append(meta);
       if (item.genres && item.genres.length) {
         const genres = el('div', 'rc-tags');
-        for (const genre of item.genres) {
+        // alpha.14：卡片只保留前 3 个题材标签，避免 tag 堆叠。
+        for (const genre of item.genres.slice(0, 3)) {
           const chip = el('button', 'rc-tag', genre);
           chip.type = 'button';
           chip.title = `按「${genre}」推荐`;
@@ -272,19 +301,32 @@
   }
 
   async function fetchRecommend(tag, lang, withRefresh) {
-    const response = await fetch('/api/recommend?' + recommendParams(tag, lang, withRefresh),
-      { cache: 'no-store' });
-    if (!response.ok) throw new Error('recommend http ' + response.status);
-    return await response.json();
+    // 同 key 并发去重：刷新标记只影响本次请求，不参与去重键。
+    const dedupKey = '/api/recommend?' + recommendParams(tag, lang, false) + '|' + (withRefresh ? 'refresh' : 'quick');
+    if (inflight.has(dedupKey)) return inflight.get(dedupKey);
+    const p = fetch('/api/recommend?' + recommendParams(tag, lang, withRefresh), { cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok) throw new Error('recommend http ' + response.status);
+        const data = await response.json();
+        inflight.delete(dedupKey);
+        return data;
+      })
+      .catch(error => {
+        inflight.delete(dedupKey);
+        throw error;
+      });
+    inflight.set(dedupKey, p);
+    return p;
   }
 
   async function loadRecommend(tag = currentTag, lang = currentLang, refresh = false) {
     if (!grid) return;
     const seq = ++recommendSeq;
     const cacheKey = tag + '|' + lang;
-    // 切 tag：先把已有缓存首屏画出来，不阻塞等待网络；冷启动/无缓存才走骨架。
-    const cached = localRecCache.get(cacheKey);
+    // 切 tag：先把内存/localStorage 缓存首屏画出来，不阻塞等待网络；冷启动/无缓存才走骨架。
+    const cached = localRecCache.get(cacheKey) || swrRead(cacheKey);
     if (cached) {
+      localRecCache.set(cacheKey, cached);
       renderRecommend(cached);
     } else {
       skeletonGrid();
@@ -296,6 +338,7 @@
       if (seq !== recommendSeq) return;
       if ((quickData.items || []).length) {
         localRecCache.set(cacheKey, quickData);
+        swrWrite(cacheKey, quickData);
         renderRecommend(quickData);
       }
       if (!refresh) {
@@ -306,6 +349,7 @@
       if (seq !== recommendSeq) return;
       if ((data.items || []).length || !(quickData.items || []).length) {
         localRecCache.set(cacheKey, data);
+        swrWrite(cacheKey, data);
         renderRecommend(data);
       }
       if (tag !== PERSONAL_TAG) window.MjAchievements?.record?.('tag');
@@ -379,8 +423,10 @@
     if (!updatesList) return;
     updatesRefresh?.classList.add('spin');
     try {
-      const response = await fetch('/api/updates?limit=12' + (force ? '&force=1' : ''));
-      const data = await response.json();
+      const url = '/api/updates?limit=12' + (force ? '&force=1' : '');
+      const data = window.MjUXCache
+        ? await window.MjUXCache.getJSON(url, { ttl: force ? 0 : 5 * 60_000 })
+        : await (await fetch(url)).json();
       userUpdates = data.items || [];
       renderUpdates();
     } catch {
@@ -394,8 +440,10 @@
   async function loadHot(force = false) {
     if (!updatesList) return;
     try {
-      const response = await fetch('/api/hot?limit=6' + (force ? '&force=1' : ''));
-      const data = await response.json();
+      const url = '/api/hot?limit=6' + (force ? '&force=1' : '');
+      const data = window.MjUXCache
+        ? await window.MjUXCache.getJSON(url, { ttl: force ? 0 : 5 * 60_000 })
+        : await (await fetch(url)).json();
       hotUpdates = data.items || [];
       renderUpdates();
     } catch {
@@ -404,9 +452,11 @@
   }
 
   updatesRefresh?.addEventListener('click', () => { loadUpdates(true); loadHot(true); });
-  loadRecommend(currentTag, currentLang, true);
-  loadUpdates(false);
-  loadHot(false);
+  // alpha.14：首屏只拉推荐；追更/热门榜空闲再加载，避免首屏并发请求堆叠。
+  loadRecommend(currentTag, currentLang, false);
+  const deferUpdates = () => { loadUpdates(false); loadHot(false); };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(deferUpdates, { timeout: 1500 });
+  else window.setTimeout(deferUpdates, 250);
   window.addEventListener('pageshow', () => { if (updatesPanel?.hidden) loadUpdates(false); });
 })();
 

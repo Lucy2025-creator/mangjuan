@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101819">
+<meta name="mj-version" content="5.0.0-alpha.14">
+<title>意见反馈 · 漫卷</title>
+<link rel="stylesheet" href="/style.css?v=20261224a">
+<link rel="stylesheet" href="/dock.css?v=20261224a">
+<link rel="stylesheet" href="/appearance.css?v=20261224a">
+<link rel="stylesheet" href="/feedback.css?v=20261224a">
+<script src="/appearance.js?v=20261224a"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="/"><span class="mark">漫</span><span>漫卷</span><span class="divider"></span><span class="brand-subtitle">FEEDBACK</span></a>
+  <div class="topbar-right"><a class="action-link" href="/">搜索</a><a class="action-link" href="/reader">书架 ↗</a></div>
+</header>
+
+<main class="page-shell feedback-shell">
+  <section class="feedback-hero">
+    <span class="section-kicker">FEEDBACK</span>
+    <h1>意见反馈</h1>
+    <p>问题、建议或来源报错都可以直接提交；无需登录。反馈内容仅包含你填写的文字与可选联系方式，不会上传阅读历史或书架。</p>
+  </section>
+
+  <section class="feedback-card glass-card" aria-labelledby="feedback-form-title">
+    <h2 id="feedback-form-title">提交反馈</h2>
+
+    <label class="feedback-field">
+      <span>类别</span>
+      <select id="feedback-category" aria-label="反馈类别">
+        <option value="bug">问题反馈</option>
+        <option value="suggestion">功能建议</option>
+        <option value="source">来源问题</option>
+        <option value="other">其他</option>
+      </select>
+    </label>
+
+    <label class="feedback-field">
+      <span>反馈内容 <small id="feedback-count">0 / 2000</small></span>
+      <textarea id="feedback-message" rows="6" maxlength="2000" placeholder="请描述遇到的问题、希望增加的功能，或报错的来源/作品…"></textarea>
+    </label>
+
+    <label class="feedback-field">
+      <span>联系方式（可选）</span>
+      <input id="feedback-contact" type="text" maxlength="200" autocomplete="off" placeholder="邮箱 / 社交账号，方便我们回复你">
+    </label>
+
+    <p class="feedback-meta" id="feedback-meta">版本：— · 页面：—</p>
+
+    <div class="feedback-actions">
+      <button type="button" id="feedback-submit" class="feedback-submit">提交反馈</button>
+      <button type="button" id="feedback-retry" class="quiet">重试本地待发送</button>
+    </div>
+    <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="feedback-card glass-card" aria-labelledby="feedback-history-title">
+    <h2 id="feedback-history-title">本地历史</h2>
+    <p class="feedback-note">公网渠道失败时，反馈会先保存在本机；网络恢复后可点「重试本地待发送」补发。</p>
+    <div id="feedback-history" class="feedback-history"><div class="feedback-loading">正在读取本地反馈…</div></div>
+  </section>
+</main>
+
+<script src="/feedback.js?v=20261224a"></script>
+</body>
+</html>

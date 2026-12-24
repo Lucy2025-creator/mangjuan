@@ -8,14 +8,15 @@
 策略取值（settings.translate.provider_strategy，缺省 ``auto``）：
 - ``auto``：跟随用户配置；配置端侧则远程兜底，配置远程则端侧兜底；
 - ``device_first``：端侧优先，不可用（如桌面）再走远程；
-- ``remote_first``：远程优先，端侧仅作最后兜底。
+- ``remote_first``：远程优先，端侧仅作最后兜底；
+- ``mtu_first``：MTU sidecar 优先，其余远程提供方紧随其后，端侧兜底。
 """
 from __future__ import annotations
 
 import re
 from typing import Dict, List, Optional
 
-STRATEGIES = ("auto", "device_first", "remote_first")
+STRATEGIES = ("auto", "device_first", "remote_first", "mtu_first")
 REMOTE_PROVIDERS = ("ollama", "openai", "mtu")
 REMOTE_PREFERENCE = ("ollama", "openai", "mtu")
 ALL_PROVIDERS = ("device",) + REMOTE_PROVIDERS
@@ -228,6 +229,8 @@ def provider_chain(strategy: str, configured: str, *,
         chain = ["device"] + remotes
     elif strategy == "remote_first":
         chain = remotes + ["device"]
+    elif strategy == "mtu_first":
+        chain = ["mtu"] + [r for r in remotes if r != "mtu"] + ["device"]
     elif configured == "device":
         chain = ["device"] + remotes
     else:
@@ -243,3 +246,18 @@ def provider_chain(strategy: str, configured: str, *,
         if provider not in ready:
             ready.append(provider)
     return ready or ["ollama"]
+
+
+def prioritize_mtu(chain: List[str], mtu_ready: bool) -> List[str]:
+    """把 ``mtu`` 提到链首；MTU 不可达时保持原顺序（由调用方做健康检查）。
+
+    - ``mtu_ready`` 为 True 且链上含 ``mtu``：返回 ``["mtu", ...其余保序]``；
+    - 否则原样返回副本，不改变既有回退顺序。
+
+    纯函数，不访问网络，便于单测。
+    """
+    result = list(chain or [])
+    if not mtu_ready or "mtu" not in result:
+        return result
+    result.remove("mtu")
+    return ["mtu"] + result

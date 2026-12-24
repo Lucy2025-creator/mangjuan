@@ -1,0 +1,64 @@
+/* 5.0.0-alpha.14 反馈页：移动端可用，触控目标 ≥44px，无横向溢出 */
+.feedback-shell{display:flex;flex-direction:column;gap:18px;padding-top:22px}
+.feedback-hero h1{margin:2px 0 8px;font-size:26px}
+.feedback-hero p{color:var(--muted);max-width:640px;line-height:1.6}
+
+.feedback-card{padding:20px;display:flex;flex-direction:column;gap:14px}
+.feedback-card h2{font-size:17px;margin:0}
+
+.feedback-field{display:flex;flex-direction:column;gap:6px}
+.feedback-field>span{font-size:13px;color:var(--muted)}
+.feedback-field>span small{float:right;font-weight:400}
+
+.feedback-field select,
+.feedback-field input,
+.feedback-field textarea{
+  min-height:44px;width:100%;box-sizing:border-box;
+  background:var(--panel-2);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font:inherit;line-height:1.5;
+}
+.feedback-field textarea{min-height:120px;resize:vertical;white-space:pre-wrap;word-break:break-word}
+.feedback-field select:focus,
+.feedback-field input:focus,
+.feedback-field textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+
+.feedback-meta{font-size:12px;color:var(--muted);margin:0}
+.feedback-note{font-size:12px;color:var(--muted);margin:0}
+
+.feedback-actions{display:flex;gap:10px;flex-wrap:wrap}
+.feedback-submit{
+  min-height:44px;padding:0 22px;border:none;border-radius:12px;cursor:pointer;
+  background:var(--accent);color:#06231b;font:inherit;font-weight:600;
+}
+.feedback-submit:disabled{opacity:.55;cursor:not-allowed}
+.quiet{
+  min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;
+  background:transparent;color:var(--text);cursor:pointer;font:inherit;
+}
+.quiet:disabled{opacity:.55;cursor:not-allowed}
+
+.feedback-status{min-height:20px;margin:0;font-size:13px}
+.feedback-feedback-ok,.feedback-status.feedback-ok{color:var(--accent)}
+.feedback-status.feedback-warn{color:#ffb38a}
+
+.feedback-history{display:flex;flex-direction:column;gap:10px}
+.feedback-loading,.feedback-empty,.feedback-item{font-size:13px;color:var(--muted)}
+.feedback-empty{padding:8px 0}
+
+.feedback-item{
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;background:var(--panel);
+}
+.feedback-item.feedback-pending{border-color:#5a4632}
+.feedback-item-meta{font-size:12px;color:var(--muted)}
+.feedback-item-message{color:var(--text);white-space:pre-wrap;word-break:break-word}
+.feedback-contact{font-size:12px;color:var(--muted)}
+.feedback-last-error{font-size:12px;color:#ffb38a}
+
+@media(max-width:600px){
+  .feedback-card{padding:16px}
+  .feedback-hero h1{font-size:22px}
+  .feedback-actions{flex-direction:column}
+  .feedback-submit,.quiet{width:100%}
+}

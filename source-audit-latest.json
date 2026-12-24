@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-24 00:38:47",
  "query": "auto",
- "total": 747,
- "done": 747,
+ "total": 748,
+ "done": 748,
  "reverified": 84,
- "passed": 336,
+ "passed": 337,
  "failed": 411,
  "duration_ms": 5029125,
  "results": [
@@ -21926,6 +21926,37 @@
    "pages": 0,
    "ms": 0,
    "query": "Worthless Profession Dragon Tamer",
+   "reverified": true
+  },
+  {
+   "ok": true,
+   "source": "ws-a14-universalnovel-com",
+   "stages": [
+    {
+     "name": "search",
+     "ok": true,
+     "label": "搜到作品",
+     "detail": "2 条同站"
+    },
+    {
+     "name": "contents",
+     "ok": true,
+     "label": "目录可读",
+     "detail": "120 章"
+    },
+    {
+     "name": "chapter",
+     "ok": true,
+     "label": "正文可读",
+     "detail": "文字作品"
+    }
+   ],
+   "mode": "text",
+   "work": "https://universalnovel.com/series/chasing-the-phoenix/",
+   "chapter": "https://universalnovel.com/chasing-the-phoenix-chapter-1/",
+   "pages": 0,
+   "ms": 0,
+   "query": "Chasing The Phoenix",
    "reverified": true
   }
  ],
