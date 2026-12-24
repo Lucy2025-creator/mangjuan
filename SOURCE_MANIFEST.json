@@ -1,17 +1,17 @@
 {
   "package": "mangjuan-source-5.0.0-alpha.15",
   "version": "5.0.0-alpha.15",
-  "generated_at": "2026-12-24T19:17:29+08:00",
+  "generated_at": "2026-12-24T19:47:57+08:00",
   "source_root": "D:\\DSH\\manga-novel-search",
   "commit": "n/a (local directory is not a git repository)",
-  "file_count": 452,
-  "total_bytes": 32927439,
+  "file_count": 453,
+  "total_bytes": 32941498,
   "excluded_summary": {
-    "excluded_file_count": 106,
+    "excluded_file_count": 107,
     "by_reason": {
       "denylist file": 58,
       "not in root allowlist": 14,
-      "app junk (pip temp leftover)": 34
+      "app junk (pip temp leftover)": 35
     }
   },
   "secret_scan": {
@@ -63,8 +63,8 @@
     },
     {
       "path": "app-manifest.json",
-      "size": 951,
-      "sha256": "534395595b2395449b002279f0390b6f0b9413d663b49e3c88f1a2ce769f8fb8",
+      "size": 1178,
+      "sha256": "eb2f75b06bb081fb9ce9c63db6c302159c34ccd138936a37927112191e2c198a",
       "group": "root-data"
     },
     {
@@ -262,7 +262,7 @@
     {
       "path": "feedback.html",
       "size": 3184,
-      "sha256": "0c4e81d945df1b241744fbc10d309aa6128f2c032177fcf1eb230a7d22ecc716",
+      "sha256": "bdd56581a206d2e3bc2033f424948c16783f4b981227f5e8bc41e85562e7b44f",
       "group": "root"
     },
     {
@@ -531,8 +531,8 @@
     },
     {
       "path": "README.md",
-      "size": 46582,
-      "sha256": "bf34723763f9b896b9869b34b47ab35c0827170facd8adda8a30f2d1748abf84",
+      "size": 46627,
+      "sha256": "4dd5b58afd7fa3843afd21c4260d44fc23d96b3b10ec919a26834f685b964121",
       "group": "root"
     },
     {
@@ -579,8 +579,8 @@
     },
     {
       "path": "server.py",
-      "size": 267541,
-      "sha256": "8c812089072dd4977c961a8295f8fe48618552bce9d1302521a41fc0ba87125b",
+      "size": 267807,
+      "sha256": "d9ba8eb7900ffdd0c22cf93700997cb7ad66eb382fbdbc414e4b5bd5aa95bdc1",
       "group": "root"
     },
     {
@@ -645,8 +645,8 @@
     },
     {
       "path": "source-health.json",
-      "size": 233872,
-      "sha256": "3132f0a865544e150c1b948864c80c17f9928a7136ea653ac38a4f215281a16d",
+      "size": 232070,
+      "sha256": "c5f4ea10ebe4e5de7d8d39ec67ee826dbbe180a11d4359a98542fecfc86f3847",
       "group": "root-data"
     },
     {
@@ -1109,6 +1109,12 @@
       "path": "tests/test_flamecomics_4_2_1.py",
       "size": 3757,
       "sha256": "9e7887d0f892d0552f12b730702967e19b1ae36bf07cf2316c3638b7e3966197",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_frontend_bug_alpha15.py",
+      "size": 14845,
+      "sha256": "c2dd993ecd22b4155fbf40490b7a90dfcec56e1f308acc41573c963fff8ebb6c",
       "group": "tests"
     },
     {
@@ -1744,7 +1750,7 @@
     {
       "path": "source-packs/state.json",
       "size": 99,
-      "sha256": "6b7edb69995c687cc127df1ec3b2cf2db22670094328ee0a524a6127c4c9608f",
+      "sha256": "801da84154bee53ea9d79d70017c1cd0b497ba25437e78076893ed0dbfe12d1f",
       "group": "source-packs"
     },
     {
@@ -2085,8 +2091,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/server.py",
-      "size": 267541,
-      "sha256": "8c812089072dd4977c961a8295f8fe48618552bce9d1302521a41fc0ba87125b",
+      "size": 267807,
+      "sha256": "d9ba8eb7900ffdd0c22cf93700997cb7ad66eb382fbdbc414e4b5bd5aa95bdc1",
       "group": "android-app"
     },
     {
@@ -2217,8 +2223,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/data/app-manifest.json",
-      "size": 1053,
-      "sha256": "a270aa052f051375abd4e83448d00fac808b555e7ca4356250db9f26342278d5",
+      "size": 1280,
+      "sha256": "b31041190729fed483be792deecc808822cbb5a2d8dfe47ee9bed946f57f114d",
       "group": "android-app"
     },
     {
@@ -2271,8 +2277,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/data/source-health.json",
-      "size": 232085,
-      "sha256": "f4c997a963ee7c595a679406af87efec98c434f0d2665dcfc242237c69297240",
+      "size": 232070,
+      "sha256": "c5f4ea10ebe4e5de7d8d39ec67ee826dbbe180a11d4359a98542fecfc86f3847",
       "group": "android-app"
     },
     {
@@ -2374,7 +2380,7 @@
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/feedback.html",
       "size": 3184,
-      "sha256": "0c4e81d945df1b241744fbc10d309aa6128f2c032177fcf1eb230a7d22ecc716",
+      "sha256": "bdd56581a206d2e3bc2033f424948c16783f4b981227f5e8bc41e85562e7b44f",
       "group": "android-app"
     },
     {
@@ -2506,7 +2512,7 @@
     {
       "path": "mobile/pyapp/app/src/main/assets/data/source-packs/state.json",
       "size": 99,
-      "sha256": "25905cbe2f9bdab607c2aa1d79498a132c2474fc478d0319f1189fecef34584f",
+      "sha256": "a316e682080010d5c053f986c8f2da9f900cfe02f6420d237004f6fa410ad1ef",
       "group": "android-app"
     },
     {

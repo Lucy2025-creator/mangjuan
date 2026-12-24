@@ -5085,6 +5085,13 @@ def _sync_storage_source(key, enabled=True, *, deleted=False):
         pass
 
 
+class MangjuanHTTPServer(ThreadingHTTPServer):
+    """默认 backlog=5 在并发页面加载/图片代理突发时会触发连接拒绝，扩大并开启地址复用。"""
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 128
+
+
 def main():
     parser = argparse.ArgumentParser(description="本地漫画与轻小说聚合搜索")
     parser.add_argument("--port", type=int, default=8765)
@@ -5100,7 +5107,7 @@ def main():
     threading.Thread(target=fuzzy_title_pool, name="title-pool-warmup", daemon=True).start()
     # 每次启动刷新一次标签推荐；先读磁盘缓存，不会卡首页。
     threading.Thread(target=discovery.warm_recommendations, name="recommend-warmup", daemon=True).start()
-    with ThreadingHTTPServer((os.environ.get("MJ_HOST", "0.0.0.0"), args.port), Handler) as server:
+    with MangjuanHTTPServer((os.environ.get("MJ_HOST", "0.0.0.0"), args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"漫画与轻小说聚合搜索 · {url}", flush=True)
         if args.open:
