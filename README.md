@@ -9,17 +9,17 @@ python server.py --open
 
 [打开漫卷](http://127.0.0.1:8765/) · [我的书架](http://127.0.0.1:8765/reader) · [漫画来源清单](http://127.0.0.1:8765/sources) · [来源接口](http://127.0.0.1:8765/api/sources) · [书目核验](http://127.0.0.1:8765/api/coverage)
 
-## 当前版本：5.0.0-alpha.14（源码包 2026-12-24）
+## 当前版本：5.0.0-alpha.15（源码包 2026-12-24）
 
-- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.14.apk`（versionCode 50014，arm64/x86_64，调试证书可覆盖安装，SHA-256 `635fad73b24fbf8e158d26f199f385bb783dec509dabe6d2f542104649dd8871`，61,212,835 bytes）  
-  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.14>  
+- **Android 安装包**：`mobile/mangjuan-5.0.0-alpha.15.apk`（versionCode 50015，arm64/x86_64，调试证书可覆盖安装，SHA-256 `5b2cbc49c91f88f541e15d6d0a29ecc3a41f90ba165dbc6790c2441aa536f01c`，61,223,019 bytes）  
+  GitHub Release：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15>  
   远端更新清单：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 - **完整源码包**：每个 Release 同时上传 `mangjuan-source-<version>.zip`（含源码、LICENSE、README、BUILDING 构建说明与 SOURCE_MANIFEST 校验清单）；仓库源码同步至 GitHub `main`。
-- **登录能力专项**：458 条站点登录清单（公开可读 441 / 仅预览 5 / 需登录 6 / 拒绝 6，不绕过验证码/付费墙/DRM/成人站）；`site_login.py` 会话 0600 原子落盘/跨重启保留/脱敏状态/退出；Android `LoginActivity` 真实 WebView 仅回读 CookieManager+localStorage；本地真实 HTTP 登录 E2E 7/7、HTTP 路由 7/7、15 tests；本机无真实站点账号，登录后四段未测，设备级登录/跨重启/跨更新随发布后复测。
-- **体验/搜索/阅读**：Dock 空闲预取与流式 rAF、推荐 SWR（10 组/10 分钟 TTL）、搜索状态（关键词/结果/滚动位置，30 分钟）保留、设置六分区；`search_recall.py` 别名/译名归并已接入 `server.stream_search`；reader 手势跟手/`display-mode`（standard / vivid CSS 模拟，非硬件 HDR）/护眼/连续打卡；固定验收 20 部 20/20，闸门 **registered 1099 / searchable 500 / readable 337 / novel 87，pass=true**。
-- **MTU 翻译**：`manga-translator-ui` GPL-3.0 不可内嵌 APK，按独立 sidecar + HTTP 桥接真实集成，`mtu_first` 策略与可达强制链首/失败回退接线；10 张真实生肉原图检测+OCR 76 区域，通过仅测试用 MyMemory 适配器获得真实简体译文 **76/76**（产品默认仍需可用 Ollama/OpenAI 兼容译文后端）。
+- **旧功能回归矩阵**：11 项全部 PASS、0 FAIL/退化（登录/登出/持久化、搜索状态保留与别名/译名召回、推荐缓存切 tag、Dock 切页、阅读器翻页/断点/HDR-SDR 模拟/护眼、打卡成就、下载进度 UI、免登录反馈、同步/离线/翻译缓存/MTU 桥、SPA 桥、更新提示）。
+- **系统 BUG 测试与根因修复**：登录安全 11 项（SSRF/回环拒绝、`href` 白名单、容量上限、控制字符清洗、损坏 JSON 恢复、并发 probe 隔离、30 天过期裁剪、XSS/无桥降级）；后端 API/存储 8 项（非法整型 400 不再断连、405+Allow、坏 JSON 400/超大 413、顶层 500 兜底、静态路径穿越 404、原子写、并发导入加锁、拒绝非字典 userdata）与 `search_recall` 缓存自愈；前端搜索比较器未知来源空值守卫（修复整轮搜索崩溃）；阅读器空章防御与打卡/成就容错；Android 生命周期回调清理/`LoginActivity` 空判/`UpdateChecker` 存活守卫/安装器 `<queries>`；`wpsites` ReDoS 修复与 `clean_pages` scheme 白名单。全部配回归测试。
+- **MTU 翻译**：真实持久运行时后端已就绪——本机 Ollama 常驻 `qwen2.5:7b`，MTU sidecar `127.0.0.1:8000` 默认 `.env` 直接产出真实译文；10 张真实生肉页 **10/10 页、83 区域、81 条真实简体中文命中、0 页失败**（341.3s），不再使用 MyMemory 测试桩；同时修复桥接会话泄漏/超时/重试/5xx 透传/空译文假成功/回退链与健康缓存令牌隔离。
 - **反馈**：ntfy.sh 可读 topic + 本地 outbox 重试兜底，真实公网 E2E 提交并读回匹配；GitHub Issues 需 `GH_FEEDBACK_TOKEN`，未配置仅桩测试。
-- **测试/验收**：全量 **1002 passed / 1 skipped**（4335 subtests）；20 部 20/20；来源闸门 pass；UI 回归 pass、交互回归 20/20；APK strict verify OK=8/WARN=0/FAIL=0；发布记录与证据见 `audit-loop/work-5.0.0-alpha.14/`。仍按 alpha.14，未宣称 beta.1。
+- **验收**：全量 **1118 passed / 7 skipped**（4335 subtests）；固定 20 部严格验收 **20/20 PASS**（漫画每部 ≥2 话 × 每话 ≥2 张真实图片，PIL 解码/尺寸校验）；来源闸门 **registered 1099 / searchable 500 / readable 337 / novel 87，pass=true**（与 alpha.14 持平；本轮候选受 WAF/付费墙/JS 壳/超时阻断新增 0，如实记录）；UI 回归 pass、交互回归 20/20；双模拟器基线 0 FATAL/ANR；APK strict verify OK=8/WARN=0/FAIL=0；证据见 `audit-loop/work-5.0.0-alpha.15/`。仍按 alpha.15（无真机、无真实站点账号，未宣称 beta.1）。
 - **构建**：桌面端 `pip install -r requirements.txt` 后 `python server.py --open`；Android 在 `mobile/pyapp/` 用 Gradle wrapper `gradlew.bat` 构建，纯 Python 依赖走 `mobile/python-wheels/` 本地 wheels。
 - **源码包结构**：
 

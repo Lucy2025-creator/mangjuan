@@ -24,8 +24,37 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parent
 ALIAS_FILE = ROOT / "aliases.json"
 
-_ALIAS_CACHE: Dict[str, Any] = {"at": 0.0, "groups": [], "index": {}}
 _ALIAS_TTL = 600  # 秒，与 discovery 侧一致
+
+
+def _empty_cache() -> Dict[str, Any]:
+    """规范空缓存状态：字段齐全，避免外部清空/替换后取键 KeyError。"""
+    return {"at": 0.0, "groups": [], "index": {}}
+
+
+_ALIAS_CACHE: Dict[str, Any] = _empty_cache()
+
+
+def reset_alias_cache() -> None:
+    """清空别名索引缓存（测试隔离 / 配置热更新用），恢复规范空状态。"""
+    global _ALIAS_CACHE
+    _ALIAS_CACHE = _empty_cache()
+
+
+def _normalize_cache() -> Dict[str, Any]:
+    """容错：外部把缓存清空、替换成缺键/非字典对象后，自动补齐规范字段。
+
+    跨测试同进程运行时，别名索引是模块级共享状态；任何一方清空缓存后，
+    后续读取必须能自愈重载，而不是在 ``at/groups/index`` 上抛 KeyError。
+    """
+    global _ALIAS_CACHE
+    if not isinstance(_ALIAS_CACHE, dict):
+        _ALIAS_CACHE = _empty_cache()
+    else:
+        _ALIAS_CACHE.setdefault("at", 0.0)
+        _ALIAS_CACHE.setdefault("groups", [])
+        _ALIAS_CACHE.setdefault("index", {})
+    return _ALIAS_CACHE
 
 
 # --------------------------------------------------------------------------- #
@@ -82,9 +111,10 @@ def alias_values(group: Dict[str, Any]) -> List[str]:
 
 def load_alias_groups() -> List[Dict[str, Any]]:
     """懒读 aliases.json；坏文件 / 非列表退化为空表。"""
+    cache = _normalize_cache()
     now = time.time()
-    if now - _ALIAS_CACHE["at"] < _ALIAS_TTL and _ALIAS_CACHE["groups"]:
-        return _ALIAS_CACHE["groups"]
+    if now - cache["at"] < _ALIAS_TTL and cache["groups"]:
+        return cache["groups"]
     groups: List[Dict[str, Any]] = []
     index: Dict[str, Dict[str, Any]] = {}
     try:
@@ -104,13 +134,13 @@ def load_alias_groups() -> List[Dict[str, Any]]:
                         index.setdefault(key, group)
     except (OSError, ValueError, TypeError, AttributeError):
         groups, index = [], {}
-    _ALIAS_CACHE.update({"at": now, "groups": groups, "index": index})
+    cache.update({"at": now, "groups": groups, "index": index})
     return groups
 
 
 def alias_index() -> Dict[str, Dict[str, Any]]:
     load_alias_groups()
-    return dict(_ALIAS_CACHE["index"])
+    return dict(_normalize_cache()["index"])
 
 
 def _bigrams(text: str) -> set:

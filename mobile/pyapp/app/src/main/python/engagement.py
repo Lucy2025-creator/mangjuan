@@ -31,6 +31,23 @@ def _next_streak_target(streak):
             return target
     return STREAK_MILESTONES[-1]
 
+
+def _safe_int(value, default=0):
+    """容错整数解析：损坏/旧数据里的 None、空串、非法数值一律回退默认值，不抛错。"""
+    try:
+        n = int(value)
+        return n if n >= 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
+def _rewards_dict(data):
+    rewards = data.get("rewards")
+    if not isinstance(rewards, dict):
+        rewards = {"makeup": 0, "unlocked": []}
+        data["rewards"] = rewards
+    return rewards
+
 # 积分奖励铺：补签卡是实际权益，主题/字体是永久解锁。
 REWARD_ITEMS = {
     "makeup": {"name": "补签卡", "cost": 25, "kind": "consumable", "icon": "↩",
@@ -57,13 +74,14 @@ def _state(data):
     stat = daily.get(today) or {}
     last = eng.get("last") or ""
     checked = last == today
-    streak = int(eng.get("streak", 0) or 0)
+    streak = _safe_int(eng.get("streak"))
     days_since_last = _days_since(last) if last and not checked else 0
     # 中断：上次不是今天也不是昨天，下次打卡会从 1 重新累计；展示仍保留旧值。
     broken = bool(last and not checked and last != _yesterday())
     next_target = _next_streak_target(streak)
     streak_progress = round(min(1.0, streak / next_target), 3) if next_target else 1.0
-    makeup = int((data.get("rewards") or {}).get("makeup", 0) or 0)
+    rewards = _rewards_dict(data)
+    makeup = _safe_int(rewards.get("makeup"))
     # 补签卡可续档：恰好中断 1 天（gap==2）且持有补签卡，checkin() 会自动续上。
     makeup_saveable = not checked and days_since_last == 2 and makeup > 0
     stats = data.get("stats") or {}
@@ -76,25 +94,25 @@ def _state(data):
         "streak_to_target": max(0, next_target - streak),
         "streak_progress": streak_progress,
         "makeup_saveable": makeup_saveable,
-        "points": int(eng.get("points", 0) or 0),
-        "total_checkins": int(eng.get("total_checkins", 0) or 0),
+        "points": _safe_int(eng.get("points")),
+        "total_checkins": _safe_int(eng.get("total_checkins")),
         "today": today,
-        "pages": int(stat.get("pages", 0) or 0),
-        "seconds": int(stat.get("seconds", 0) or 0),
-        "total_pages": int(stats.get("pages", 0) or 0),
-        "total_seconds": int(stats.get("seconds", 0) or 0),
-        "total_reads": int(stats.get("reads", 0) or 0),
+        "pages": _safe_int(stat.get("pages")),
+        "seconds": _safe_int(stat.get("seconds")),
+        "total_pages": _safe_int(stats.get("pages")),
+        "total_seconds": _safe_int(stats.get("seconds")),
+        "total_reads": _safe_int(stats.get("reads")),
         "target_pages": TARGET_PAGES,
         "target_seconds": TARGET_SECONDS,
         "history": [
-            {"day": day, "pages": int((daily.get(day) or {}).get("pages", 0) or 0),
-             "seconds": int((daily.get(day) or {}).get("seconds", 0) or 0)}
+            {"day": day, "pages": _safe_int((daily.get(day) or {}).get("pages")),
+             "seconds": _safe_int((daily.get(day) or {}).get("seconds"))}
             for day in sorted(daily.keys())[-7:]
         ],
         "checkins": {day: value for day, value in (eng.get("checkins") or {}).items()
                      if day >= time.strftime("%Y-%m-%d", time.localtime(time.time() - 6 * 86400))},
         "makeup": makeup,
-        "unlocked_rewards": list((data.get("rewards") or {}).get("unlocked") or []),
+        "unlocked_rewards": list(rewards.get("unlocked") or []),
     }
 
 
@@ -119,9 +137,12 @@ def redeem(item_id):
         return {"ok": False, "error": "unknown_reward"}
     with userdata.LOCK:
         data = userdata._load()
-        rewards = data.setdefault("rewards", {"makeup": 0, "unlocked": []})
-        eng = data["engagement"]
-        points = int(eng.get("points", 0) or 0)
+        rewards = _rewards_dict(data)
+        eng = data.setdefault("engagement", {})
+        if not isinstance(eng, dict):
+            eng = {}
+            data["engagement"] = eng
+        points = _safe_int(eng.get("points"))
         unlocked = list(rewards.get("unlocked") or [])
         if item["kind"] == "permanent" and item_id in unlocked:
             return {"ok": False, "error": "already_unlocked"}
@@ -130,7 +151,7 @@ def redeem(item_id):
                     "points": points, "cost": item["cost"]}
         eng["points"] = points - item["cost"]
         if item["kind"] == "consumable":
-            rewards["makeup"] = int(rewards.get("makeup", 0) or 0) + 1
+            rewards["makeup"] = _safe_int(rewards.get("makeup")) + 1
         else:
             unlocked.append(item_id)
         rewards["unlocked"] = unlocked
@@ -147,25 +168,28 @@ def checkin():
     makeup_used = False
     with userdata.LOCK:
         data = userdata._load()
-        eng = data["engagement"]
+        eng = data.setdefault("engagement", {})
+        if not isinstance(eng, dict):
+            eng = {}
+            data["engagement"] = eng
         if eng.get("last") == today:
             state = _state(data)
             state["already"] = True
         else:
             daily = (data.get("stats") or {}).get("daily") or {}
             stat = daily.get(today) or {}
-            pages = int(stat.get("pages", 0) or 0)
-            seconds = int(stat.get("seconds", 0) or 0)
-            streak = int(eng.get("streak", 0) or 0)
-            rewards = data.setdefault("rewards", {"makeup": 0, "unlocked": []})
+            pages = _safe_int(stat.get("pages"))
+            seconds = _safe_int(stat.get("seconds"))
+            streak = _safe_int(eng.get("streak"))
+            rewards = _rewards_dict(data)
             last = str(eng.get("last") or "")
             if last and last != today and last != _yesterday():
                 try:
                     gap = (date.today() - date.fromisoformat(last)).days
                 except ValueError:
                     gap = 99
-                if gap == 2 and int(rewards.get("makeup", 0) or 0) > 0:
-                    rewards["makeup"] = int(rewards.get("makeup", 0) or 0) - 1
+                if gap == 2 and _safe_int(rewards.get("makeup")) > 0:
+                    rewards["makeup"] = _safe_int(rewards.get("makeup")) - 1
                     eng["last"] = _yesterday()
                     makeup_used = True
             if eng.get("last") == _yesterday():
@@ -183,9 +207,11 @@ def checkin():
                 reward += 3
             eng["streak"] = streak
             eng["last"] = today
-            eng["points"] = int(eng.get("points", 0) or 0) + reward
-            eng["total_checkins"] = int(eng.get("total_checkins", 0) or 0) + 1
-            eng.setdefault("checkins", {})[today] = {
+            eng["points"] = _safe_int(eng.get("points")) + reward
+            eng["total_checkins"] = _safe_int(eng.get("total_checkins")) + 1
+            if not isinstance(eng.get("checkins"), dict):
+                eng["checkins"] = {}
+            eng["checkins"][today] = {
                 "pages": pages, "seconds": seconds, "reward": reward,
                 "streak": streak, "at": time.time(), "makeup": makeup_used,
             }

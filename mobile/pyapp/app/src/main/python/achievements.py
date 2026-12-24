@@ -283,13 +283,16 @@ def _ctx(data):
     engagement = data.get("engagement") or {}
     stats["progress_count"] = len(data.get("progress") or {})
     stats["favorite_count"] = len(data.get("favorites") or [])
+    achievements_state = data.get("achievements") or {}
+    if not isinstance(achievements_state, dict):
+        achievements_state = {}
     return {
         "stats": stats,
         "daily": stats.get("daily") or {},
         "today": time.strftime("%Y-%m-%d"),
-        "engagement": engagement,
-        "events": (data.get("achievements") or {}).get("events") or {},
-        "unlocked": (data.get("achievements") or {}).get("unlocked") or {},
+        "engagement": engagement if isinstance(engagement, dict) else {},
+        "events": achievements_state.get("events") or {},
+        "unlocked": achievements_state.get("unlocked") or {},
     }
 
 
@@ -299,8 +302,14 @@ def check():
     new = []
     with userdata.LOCK:
         data = userdata._load()
-        state = data["achievements"]
-        unlocked = state.setdefault("unlocked", {})
+        state = data.get("achievements")
+        if not isinstance(state, dict):
+            state = {}
+            data["achievements"] = state
+        unlocked = state.get("unlocked")
+        if not isinstance(unlocked, dict):
+            unlocked = {}
+            state["unlocked"] = unlocked
         context = _ctx(data)
         for spec in DEFINITIONS:
             if spec["id"] in unlocked:
@@ -322,7 +331,9 @@ def unlocked():
     check()
     with userdata.LOCK:
         data = userdata._load()
-    state = data["achievements"]["unlocked"]
+    state = (data.get("achievements") or {}).get("unlocked")
+    if not isinstance(state, dict):
+        state = {}
     by_id = {spec["id"]: spec for spec in DEFINITIONS}
     rows = []
     for key, value in state.items():
@@ -339,7 +350,14 @@ def record_event(event):
         return []
     with userdata.LOCK:
         data = userdata._load()
-        events = data["achievements"].setdefault("events", {})
+        achievements_state = data.get("achievements")
+        if not isinstance(achievements_state, dict):
+            achievements_state = {}
+            data["achievements"] = achievements_state
+        events = achievements_state.get("events")
+        if not isinstance(events, dict):
+            events = {}
+            achievements_state["events"] = events
         events[event] = int(events.get(event, 0) or 0) + 1
         hour = time.localtime().tm_hour
         if 0 <= hour < 5:

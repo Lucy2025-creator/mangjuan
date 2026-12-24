@@ -53,7 +53,7 @@ _HEALTH_TTL = 8.0
 #: 进程句柄引用，避免被 GC 回收。
 _PROCESS: Optional[subprocess.Popen] = None
 
-#: 进程内健康检查缓存：{base: (ts, result)}。
+#: 进程内健康检查缓存：{base|token: (ts, result)}。
 _HEALTH_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 
 
@@ -168,8 +168,10 @@ def health(base: Optional[str] = None, token: str = "", timeout: float = 5) -> d
     缓存仅在 ``ok`` 状态下复用；不可达结果不缓存，以便服务恢复后立即感知。
     """
     target = base or default_base()
+    # 缓存键纳入令牌：令牌更换后不能复用旧会话的 ok 结果。
+    cache_key = f"{target}|{token or ''}"
     now = time.monotonic()
-    cached = _HEALTH_CACHE.get(target)
+    cached = _HEALTH_CACHE.get(cache_key)
     if cached is not None:
         ts, result = cached
         if result.get("ok") and now - ts < _HEALTH_TTL:
@@ -177,7 +179,7 @@ def health(base: Optional[str] = None, token: str = "", timeout: float = 5) -> d
 
     result = mtu_bridge.health(target, token=token, timeout=timeout)
     if result.get("ok"):
-        _HEALTH_CACHE[target] = (now, result)
+        _HEALTH_CACHE[cache_key] = (now, result)
     return dict(result)
 
 
@@ -186,7 +188,9 @@ def invalidate_cache(base: Optional[str] = None) -> None:
     if base is None:
         _HEALTH_CACHE.clear()
     else:
-        _HEALTH_CACHE.pop(base, None)
+        stale = [k for k in _HEALTH_CACHE if k.startswith(base)]
+        for key in stale:
+            _HEALTH_CACHE.pop(key, None)
 
 
 def launch_command(install: Optional[str] = None, host: str = "127.0.0.1",
@@ -199,14 +203,23 @@ def launch_command(install: Optional[str] = None, host: str = "127.0.0.1",
     return [python, "-m", "manga_translator", "web", "--host", host, "--port", str(port)]
 
 
+def active_child() -> Optional[subprocess.Popen]:
+    """返回由本模块拉起的 sidecar 子进程句柄（未拉起或已回收为 None）。"""
+    return _PROCESS
+
+
 def start_sidecar(install: Optional[str] = None, host: Optional[str] = None,
-                  port: Optional[int] = None, timeout: float = 20.0) -> dict[str, Any]:
+                  port: Optional[int] = None, timeout: float = 20.0,
+                  log_file: Optional[str] = None) -> dict[str, Any]:
     """尽力拉起本机 MTU sidecar（桌面/服务器；不在 APK 内调用）。
 
     行为：
     1. 若目标端口已在监听，直接返回 ``already_running``；
     2. 否则尝试定位安装目录与解释器，用独立子进程启动 ``web`` 模式；
     3. 在 ``timeout`` 内轮询健康检查；超时不视为致命错误，如实回传状态。
+
+    ``log_file`` 可选：给出路径时把子进程 stdout/stderr 落盘，便于排查 early-exit；
+    缺省丢弃到 DEVNULL。子进程若提前退出会被回收，避免残留句柄。
 
     返回::
 
@@ -238,18 +251,24 @@ def start_sidecar(install: Optional[str] = None, host: Optional[str] = None,
     env = dict(os.environ)
     # sidecar 子进程继承当前环境；确保 UTF-8 与工作目录可被上游读取。
     env.setdefault("PYTHONUTF8", "1")
+    log_handle = None
+    global _PROCESS
     try:
-        global _PROCESS
+        if log_file:
+            Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+            log_handle = open(log_file, "a", encoding="utf-8", errors="ignore")
         _PROCESS = subprocess.Popen(
             cmd,
             cwd=root,
             env=env,
             stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stdout=log_handle if log_handle else subprocess.DEVNULL,
+            stderr=subprocess.STDOUT if log_handle else subprocess.DEVNULL,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except OSError as exc:
+        if log_handle:
+            log_handle.close()
         status["state"] = "failed"
         status["detail"] = f"启动子进程失败: {type(exc).__name__}: {exc}"
         return status
@@ -257,8 +276,12 @@ def start_sidecar(install: Optional[str] = None, host: Optional[str] = None,
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if _PROCESS.poll() is not None:
+            code = _PROCESS.returncode
+            _PROCESS = None
+            if log_handle:
+                log_handle.close()
             status["state"] = "failed"
-            status["detail"] = f"子进程提前退出，code={_PROCESS.returncode}"
+            status["detail"] = f"子进程提前退出，code={code}"
             return status
         if is_listening(host, port):
             status["state"] = "launched"

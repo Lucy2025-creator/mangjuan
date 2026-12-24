@@ -42,12 +42,18 @@ def _ollama_host():
 
 
 def _mtu_base():
-    """Manga Translator UI 外部 Web 服务地址（settings.host / 环境变量 / 本机 8000）。"""
-    try:
-        host = prefs.translate_host()
-    except Exception:  # noqa: BLE001
-        host = ""
-    host = host or os.environ.get("MANGJUAN_MTU") or "http://127.0.0.1:8000"
+    """Manga Translator UI 外部 Web 服务地址。
+
+    优先级：环境变量 ``MANGJUAN_MTU`` > 设置里的 host > 本机默认 8000。
+    环境变量可在 Ollama 与 MTU 地址不同时把 sidecar 单独指到别处。
+    """
+    host = os.environ.get("MANGJUAN_MTU")
+    if not host:
+        try:
+            host = prefs.translate_host()
+        except Exception:  # noqa: BLE001
+            host = ""
+    host = host or "http://127.0.0.1:8000"
     try:
         return mtu_bridge.normalize_base(host)
     except ValueError:
@@ -915,6 +921,14 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                         _bump_stat("model_fallbacks")
                         _record_last(provider=provider, model=model, error=str(exc))
                         continue
+                    except Exception as exc:  # noqa: BLE001 - 单 provider 异常不掐断整条回退链
+                        # QueueFull / 选区输入类 SourceError 不属于翻译失败，原样上抛，不被回退链吞掉。
+                        if isinstance(exc, p.SourceError) and not isinstance(exc, (InvalidTranslation, Unavailable)):
+                            raise
+                        last_error = InvalidTranslation(f"{type(exc).__name__}: {exc}")
+                        _bump_stat("model_fallbacks")
+                        _record_last(provider=provider, model=model, error=str(exc))
+                        continue
                     candidate = clean_lines(raw_lines, region, language)
                     # 端侧 ML Kit 的离线译文质量有限：保留它的 OCR 行框，再用 Google
                     # 批量重译原文；网络/代理不可用时 google_polish 会原样返回，不影响离线。
@@ -960,6 +974,13 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
 
             if not lines and existing:
                 return {**existing, "retained": True}
+            if not lines:
+                # 所有提供方都未产出有效译文：明确失败，不返回空/源文冒充译文。
+                _bump_stat("failures")
+                if last_error is not None:
+                    _record_last(error=str(last_error))
+                    raise last_error
+                raise Unavailable("所有翻译后端均未返回有效译文（未使用占位/源文冒充译文）")
             result = {"lines": lines, "model": used_model, "cached": False}
             if quality_report is not None:
                 result["quality"] = quality_report

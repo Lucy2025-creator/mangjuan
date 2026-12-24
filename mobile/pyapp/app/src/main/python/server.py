@@ -11,6 +11,7 @@ import shutil
 import sqlite3
 import threading
 import time
+import traceback
 import unicodedata
 import webbrowser
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
@@ -70,6 +71,17 @@ from dm5_reader import JISU, JISU_WORK, jisu_search, paged_directory as dm5_dire
 from publisher_catalogs import CATALOGS, ENGLISH_CATALOGS, KADOKAWA, kadokawa_search
 
 ROOT = Path(os.environ.get("MJ_ROOT") or Path(__file__).resolve().parent)
+
+
+class _RequestError(Exception):
+    """可映射为 HTTP 响应的请求侧错误（400/405/413 等）。"""
+
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+        self.message = message
+
+
 IMAGE_CACHE = {}
 IMAGE_LOCK = threading.Lock()
 OPEN_MANIFEST_CACHE = {}
@@ -3357,7 +3369,55 @@ class Handler(BaseHTTPRequestHandler):
         self.send_content_headers("application/json; charset=utf-8", len(body), status)
         self.wfile.write(body)
 
+    def _arg_int(self, args, key, default, low, high):
+        """解析并夹紧整型 query/body 参数；非法输入抛 400，不把 ValueError 泄漏成断连。"""
+        raw = args.get(key)
+        if raw is None or str(raw).strip() == "":
+            return default
+        try:
+            value = int(str(raw).strip())
+        except (TypeError, ValueError):
+            raise _RequestError(400, f"参数 {key} 不是有效整数")
+        return max(low, min(high, value))
+
+    def _method_not_allowed(self):
+        body = json.dumps({"error": "方法不被允许"}, ensure_ascii=False).encode("utf-8")
+        self.send_response(405)
+        self.send_header("Allow", "GET, POST")
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_PUT(self):
+        self._method_not_allowed()
+
+    def do_DELETE(self):
+        self._method_not_allowed()
+
+    def do_PATCH(self):
+        self._method_not_allowed()
+
+    def do_OPTIONS(self):
+        self._method_not_allowed()
+
+    def do_HEAD(self):
+        self._method_not_allowed()
+
     def do_GET(self):
+        try:
+            self._handle_get()
+        except _RequestError as exc:
+            self.json({"error": exc.message}, exc.status)
+        except Exception:  # noqa: BLE001 未预期异常回 JSON 500，不允许直接断开连接
+            traceback.print_exc()
+            try:
+                self.json({"error": "服务器内部错误"}, 500)
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _handle_get(self):
         if not self.local_host():
             return self.json({"error": "仅接受本地请求"}, 403)
         url = urlsplit(self.path)
@@ -3389,7 +3449,10 @@ class Handler(BaseHTTPRequestHandler):
                   "/splash.js": ("splash.js", "text/javascript")}
         if url.path in assets:
             filename, content_type = assets[url.path]
-            body = (ROOT / filename).read_bytes()
+            try:
+                body = (ROOT / filename).read_bytes()
+            except OSError:
+                return self.json({"error": "资源不存在"}, 404)
             self.send_content_headers(content_type + "; charset=utf-8", len(body))
             self.wfile.write(body)
         elif url.path.startswith("/api/feedback") and feedback.handle_feedback_request(
@@ -3492,10 +3555,10 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/api/bridge/probe":
             return self.bridge_probe(args)
         elif url.path == "/api/network/diagnose":
-            limit = max(8, min(48, int(args.get("limit", "28") or 28)))
+            limit = self._arg_int(args, "limit", 28, 8, 48)
             self.json(network.diagnose(args.get("proxy", ""), source_diagnostic_sites(limit)))
         elif url.path == "/api/network/suggest":
-            self.json(network.auto_suggestions(max(1, min(12, int(args.get("limit", "8") or 8)))))
+            self.json(network.auto_suggestions(self._arg_int(args, "limit", 8, 1, 12)))
         elif url.path == "/api/account":
             self.json(account.status())
         elif url.path == "/api/site-login/sites":
@@ -3517,7 +3580,8 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as exc:  # noqa: BLE001
                 self.json({"ok": False, "error": str(exc)}, 500)
         elif url.path == "/api/shelf":
-            self.json(storage.list_shelf(args.get("limit", "200"), args.get("offset", "0")))
+            self.json(storage.list_shelf(self._arg_int(args, "limit", 200, 1, 500),
+                                         self._arg_int(args, "offset", 0, 0, 10 ** 9)))
         elif url.path == "/api/graph":
             self.json(storage.graph_neighbors(args.get("id", "")) or {"error": "作品不存在"})
         elif url.path == "/api/account/pairing":
@@ -3525,7 +3589,7 @@ class Handler(BaseHTTPRequestHandler):
             if not (host.startswith("127.0.0.1") or host.startswith("localhost") or host.startswith("[::1]")):
                 self.json({"ok": False, "error": "配对码只允许在本机页面查看"}, 403)
                 return
-            port = int(args.get("port", self.server.server_address[1]) or self.server.server_address[1])
+            port = self._arg_int(args, "port", self.server.server_address[1], 1, 65535)
             self.json(account.pairing_info(port))
         elif url.path == "/api/account/lan/ping":
             code = args.get("code", "")
@@ -3560,11 +3624,11 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 if args.get("personal") == "1":
                     self.json(discovery.personal_recommend(
-                        max(4, min(18, int(args.get("limit", "12")))),
+                        self._arg_int(args, "limit", 12, 4, 18),
                         args.get("lang", "all"), refresh=args.get("refresh") == "1"))
                 else:
                     self.json(discovery.recommend(args.get("tag", ""),
-                                                  max(4, min(18, int(args.get("limit", "12")))),
+                                                  self._arg_int(args, "limit", 12, 4, 18),
                                                   args.get("lang", "all"), refresh=args.get("refresh") == "1"))
             except (OSError, ValueError) as exc:
                 self.json({"error": str(exc) or "推荐暂时取不到"}, 200)
@@ -3620,13 +3684,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.json({"items": [], "error": str(exc)}, 200)
         elif url.path == "/api/updates":
             try:
-                self.json(discovery.updates(max(4, min(24, int(args.get("limit", "12")))),
+                self.json(discovery.updates(self._arg_int(args, "limit", 12, 4, 24),
                                             force=args.get("force") == "1"))
             except (OSError, ValueError) as exc:
                 self.json({"items": [], "error": str(exc)}, 200)
         elif url.path == "/api/hot":
             try:
-                self.json(discovery.hot_updates(max(3, min(10, int(args.get("limit", "6")))),
+                self.json(discovery.hot_updates(self._arg_int(args, "limit", 6, 3, 10),
                                                force=args.get("force") == "1"))
             except (OSError, ValueError) as exc:
                 self.json({"items": [], "error": str(exc)}, 200)
@@ -3834,11 +3898,11 @@ class Handler(BaseHTTPRequestHandler):
             payload["new"] = achievements.check()
             self.json(payload)
         elif url.path == "/api/progress":
-            self.json({"items": userdata.continue_reading(int(args.get("limit", "20")))})
+            self.json({"items": userdata.continue_reading(self._arg_int(args, "limit", 20, 1, 500))})
         elif url.path == "/api/favorites":
             self.json({"items": userdata.favorites()})
         elif url.path == "/api/history":
-            self.json({"items": userdata.search_history(int(args.get("limit", "20")))})
+            self.json({"items": userdata.search_history(self._arg_int(args, "limit", 20, 1, 500))})
         elif url.path == "/api/translate/prefetch-status":
             self.json(t.prefetch_status(args.get("id", "")))
         elif url.path == "/api/offline/status":
@@ -3880,6 +3944,18 @@ class Handler(BaseHTTPRequestHandler):
             r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})", name))
 
     def do_POST(self):
+        try:
+            self._handle_post()
+        except _RequestError as exc:
+            self.json({"error": exc.message}, exc.status)
+        except Exception:  # noqa: BLE001 未预期异常回 JSON 500，不允许直接断开连接
+            traceback.print_exc()
+            try:
+                self.json({"error": "服务器内部错误"}, 500)
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _handle_post(self):
         origin = self.headers.get("Origin")
         if (not self.local_host() or self.headers.get("X-Mangjuan") != "reader"
                 or (origin and origin != f'http://{self.headers.get("Host")}')):
@@ -4075,7 +4151,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/sources/audit-all":
             body = self.read_json_body(8192) or {}
             query = str(body.get("query") or "auto").strip()[:80] or "auto"
-            limit = body.get("limit", 120)
+            limit = self._arg_int(body, "limit", 120, 1, 500)
             result = start_source_audit(query, limit,
                                         f"http://127.0.0.1:{self.server.server_address[1]}")
             return self.json(result, 200 if result.get("ok") else 409)
@@ -4157,7 +4233,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(result)
         if url.path == "/api/network/diagnose":
             body = self.read_json_body(8192) or {}
-            limit = max(8, min(48, int(body.get("limit") or 28)))
+            limit = self._arg_int(body, "limit", 28, 8, 48)
             return self.json(network.diagnose(str(body.get("proxy") or ""), source_diagnostic_sites(limit)))
         if url.path == "/api/translate":
             return self.translate()
@@ -4358,13 +4434,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_json_body(self, limit=4096):
         try:
-            size = int(self.headers.get("Content-Length", 0))
-            if not 0 < size <= limit:
-                return None
-            raw = self.rfile.read(size)
-            return json.loads(raw.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError, TypeError):
+            size = int(self.headers.get("Content-Length", 0) or 0)
+        except (TypeError, ValueError):
+            size = 0
+        if size > limit:
+            raise _RequestError(413, "请求体超过大小上限")
+        if size <= 0:
             return None
+        raw = self.rfile.read(size)
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError, TypeError) as exc:
+            raise _RequestError(400, "请求体不是有效的 JSON") from exc
 
     def offline_action(self, path):
         """3.11.0 离线下载：入队/取消/删除/配额/清空。"""

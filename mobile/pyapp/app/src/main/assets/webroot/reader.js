@@ -428,7 +428,8 @@ async function openTarget(source, target) {
 
 function startPage(item) {
   const saved = setting(item.id) ?? (item.previous_id ? setting(item.previous_id) : null);
-  let index = Math.max(0, Math.min(Number(saved ?? item.opening_page) || 0, item.count - 1));
+  const total = Math.max(0, item.count || 0);
+  let index = Math.max(0, Math.min(Number(saved ?? item.opening_page) || 0, total - 1));
   if (layoutFor(item) === 'spread' && index > 0) index -= (index - 1) % 2;
   return index;
 }
@@ -1000,7 +1001,8 @@ function notePageFailure(item, index) {
 function setPage(index) {
   const oldPage = currentPage;
   const oldTranslationPage = translationPage;
-  currentPage = Math.max(0, Math.min(chapter.count - 1, index));
+  const total = Math.max(0, chapter.count || 0);
+  currentPage = Math.max(0, Math.min(total - 1, index));
   if ($('layout').value === 'spread' && currentPage > 0) currentPage -= (currentPage - 1) % 2;
   const end = spreadEnd();
   $('translate-other').hidden = end === currentPage;
@@ -1085,7 +1087,8 @@ async function showPage(index, scroll = false) {
   const item = chapter;
   const layout = $('layout').value;
   const turn = ++pageTurn;
-  index = Math.max(0, Math.min(item.count - 1, index));
+  const total = Math.max(0, item.count || 0);
+  index = Math.max(0, Math.min(total - 1, index));
   if (layout === 'spread' && index > 0) index -= (index - 1) % 2;
   requestedPage = index;
   const missingScrollPage = layout === 'scroll' && scroll && !pages.children[index]?.querySelector('img')?.naturalWidth;
@@ -1419,7 +1422,7 @@ function showText() {
   $('font-label').hidden = $('theme-label').hidden = false;
   prose.hidden = false;
   const lines = document.createDocumentFragment();
-  for (const [i, line] of chapter.text.split('\n').entries()) {
+  for (const [i, line] of String(chapter.text || '').split('\n').entries()) {
     const paragraph = node('p', '', line);
     paragraph.dataset.paragraph = String(i);
     if (chapter.text_contents?.length) paragraph.id = `paragraph-${i + 1}`;

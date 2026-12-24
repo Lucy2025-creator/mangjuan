@@ -102,6 +102,12 @@ public final class UpdateChecker {
             if (manual) toast(activity, "正在检查更新…");
             return;
         }
+        // Activity 已销毁（退后台被回收 / 已 finish）就不再沿用它的上下文读写偏好与弹 toast，
+        // 避免后台线程长期持有已销毁 Activity。
+        if (activity == null || activity.isFinishing()) {
+            checking.set(false);
+            return;
+        }
         try {
             JSONObject manifest = manifestUrl.isEmpty() ? fromGitHub(repo) : fetchJson(manifestUrl);
             int remoteCode = manifest.optInt("versionCode", 0);
@@ -229,6 +235,7 @@ public final class UpdateChecker {
             try {
                 download(apkUrl, target, (percent, done, total) -> {
                     MAIN.post(() -> {
+                        if (!alive(activity)) return;
                         long now = System.currentTimeMillis();
                         if (now - lastDispatch[0] >= 250 || percent >= 100) {
                             lastDispatch[0] = now;
@@ -238,11 +245,13 @@ public final class UpdateChecker {
                     });
                 });
                 MAIN.post(() -> {
+                    if (!alive(activity)) return;
                     dispatchProgress(webView, 100, "安装中", "下载完成，正在打开安装程序…");
                     install(activity, target);
                 });
             } catch (Exception e) {
                 MAIN.post(() -> {
+                    if (!alive(activity)) return;
                     dispatchProgress(webView, 0, "失败", "更新下载失败：" + e.getMessage());
                     toast(activity, "下载更新失败：" + e.getMessage());
                 });
@@ -545,8 +554,16 @@ public final class UpdateChecker {
         return out.toByteArray();
     }
 
+    /** 后台线程回到主线程前，确认 Activity 仍在前台存活，避免对已销毁页面弹安装器 / Toast。 */
+    private static boolean alive(Activity activity) {
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
+    }
+
     private static void toast(final Activity activity, final String text) {
-        MAIN.post(() -> Toast.makeText(activity, text, Toast.LENGTH_LONG).show());
+        MAIN.post(() -> {
+            if (activity == null || activity.isFinishing()) return;
+            Toast.makeText(activity, text, Toast.LENGTH_LONG).show();
+        });
     }
 
     /** 注入 WebView 的 JS 桥：设置页 window.MjUpdate.checkUpdate(repo, url) / getVersion()。 */

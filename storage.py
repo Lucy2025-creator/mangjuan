@@ -936,11 +936,18 @@ def _read_prefs_json():
 
 
 def _write_prefs_json(rows):
-    PREFS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = PREFS_PATH.with_suffix(PREFS_PATH.suffix + ".tmp")
-    tmp.write_text(json.dumps({"version": 1, "sources": rows}, ensure_ascii=False, indent=1),
-                   encoding="utf-8")
-    tmp.replace(PREFS_PATH)
+    _write_json_atomic(PREFS_PATH, {"version": 1, "sources": rows}, indent=1)
+
+
+def _write_json_atomic(path, value, indent=None):
+    """原子写 JSON：临时文件 + replace，避免崩溃/断电留下半写坏文件。
+
+    临时文件名带线程编号，Windows 下并发写同一文件不会共用同一个临时句柄。
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=indent), encoding="utf-8")
+    tmp.replace(path)
 
 
 def _upsert_sources(conn, sources):
@@ -1036,6 +1043,8 @@ def _validate_bundle(bundle, passphrase=None):
             return None, "同步包格式不正确（缺少 format 标识）"
     if version is not None and version not in PACKAGE_SUPPORTED_VERSIONS:
         return None, f"同步包版本不兼容（version={version}）"
+    if "userdata" in bundle and not isinstance(bundle["userdata"], dict):
+        return None, "同步包里的个人数据格式不正确"
     ok, checksum_error = _verify_manifest(bundle, passphrase)
     if not ok:
         return None, checksum_error
@@ -1055,8 +1064,7 @@ def _notes_chapters(notes):
 def _apply_settings(settings_data):
     if not isinstance(settings_data, dict):
         return
-    _settings_path().parent.mkdir(parents=True, exist_ok=True)
-    _settings_path().write_text(json.dumps(settings_data, ensure_ascii=False), encoding="utf-8")
+    _write_json_atomic(_settings_path(), settings_data)
     if active():
         conn = _connect()
         try:
@@ -1072,9 +1080,7 @@ def _apply_notes(notes):
     chapters = _notes_chapters(notes)
     if not chapters:
         return
-    _notes_path().parent.mkdir(parents=True, exist_ok=True)
-    _notes_path().write_text(json.dumps({"version": 1, "chapters": chapters}, ensure_ascii=False),
-                          encoding="utf-8")
+    _write_json_atomic(_notes_path(), {"version": 1, "chapters": chapters})
     if active():
         conn = _connect()
         try:
@@ -1195,26 +1201,29 @@ def import_package(bundle=None, merge=True, choices=None, path=None, activate=Fa
     if conflict_policy not in {"last_write_wins", "prefer_local", "prefer_remote"}:
         conflict_policy = "last_write_wins"
     sources_applied = bool(apply_sources)
-    if activate and not active():
-        seed_sources = bundle.get("sources") if apply_sources else []
-        activation = ensure_enabled(sources=seed_sources)
-        if not activation.get("ok"):
-            return {"ok": False, "error": f"启用 SQLite 中枢失败：{activation.get('error')}",
-                    "conflicts": [], "checksum_verified": True}
-    import userdata as _userdata  # noqa: PLC0415
-    result = _userdata.import_data(remote, merge=merge, choices=choices, policy=conflict_policy)
-    if not result.get("ok"):
+    # 整段导入串行化：并发导入会竞争 settings/notes/prefs 落盘文件，Windows 下
+    # 无锁并发 replace 临时文件会抛 PermissionError 13。
+    with LOCK:
+        if activate and not active():
+            seed_sources = bundle.get("sources") if apply_sources else []
+            activation = ensure_enabled(sources=seed_sources)
+            if not activation.get("ok"):
+                return {"ok": False, "error": f"启用 SQLite 中枢失败：{activation.get('error')}",
+                        "conflicts": [], "checksum_verified": True}
+        import userdata as _userdata  # noqa: PLC0415
+        result = _userdata.import_data(remote, merge=merge, choices=choices, policy=conflict_policy)
+        if not result.get("ok"):
+            result["checksum_verified"] = True
+            result["sources_applied"] = sources_applied
+            result["source_prefs_preserved"] = not sources_applied
+            return result
+        _apply_settings(bundle.get("settings"))
+        _apply_notes(bundle.get("reader_notes"))
+        if sources_applied:
+            _apply_sources(bundle.get("sources"))
+        result["package_version"] = PACKAGE_VERSION
         result["checksum_verified"] = True
+        result["conflict_policy"] = conflict_policy
         result["sources_applied"] = sources_applied
         result["source_prefs_preserved"] = not sources_applied
         return result
-    _apply_settings(bundle.get("settings"))
-    _apply_notes(bundle.get("reader_notes"))
-    if sources_applied:
-        _apply_sources(bundle.get("sources"))
-    result["package_version"] = PACKAGE_VERSION
-    result["checksum_verified"] = True
-    result["conflict_policy"] = conflict_policy
-    result["sources_applied"] = sources_applied
-    result["source_prefs_preserved"] = not sources_applied
-    return result

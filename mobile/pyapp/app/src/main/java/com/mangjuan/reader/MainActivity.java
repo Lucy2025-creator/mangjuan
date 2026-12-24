@@ -847,6 +847,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        // 先摘掉主线程上挂着的延时回调（更新检查 / 健康标记 / 返回超时），
+        // 避免 Activity 销毁后回调仍持有 Context/WebView 继续运行，造成泄漏或二次崩溃。
+        handler.removeCallbacksAndMessages(null);
         super.onDestroy();
         // 释放桥接临时上下文（清缓存/cookie/存储并销毁桥接视图），再销毁 UI WebView。
         try {

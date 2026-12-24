@@ -54,6 +54,9 @@ DEFAULT_BASE = "http://127.0.0.1:8000"
 #: health() 默认超时（秒）。
 DEFAULT_TIMEOUT = 5
 
+#: 建立 TCP 连接的超时（秒）；与读超时分开，避免 sidecar 端口未监听时长时间挂起。
+CONNECT_TIMEOUT = 10.0
+
 #: 最多输出的译文条数（与漫卷既有上限口径保持一致）。
 MAX_LINES = 24
 
@@ -308,59 +311,63 @@ def health(
     session = requests.Session()
     session.trust_env = False
     try:
-        resp = session.get(root, headers=headers, timeout=timeout)
-    except requests.RequestException as exc:
-        result["message"] = f"连接失败: {type(exc).__name__}"
-        return result
-
-    result["reachable"] = True
-    result["status"] = resp.status_code
-    result["auth_required"] = resp.status_code in (401, 403)
-    result["authenticated"] = False
-    result["needs_setup"] = False
-
-    # 真实 MTU Web 服务：根路径静态页总是 200，需要读取 /auth/status 与
-    # /auth/check 才能区分「未初始化 / 缺令牌 / 令牌有效 / 旧版无认证服务」。
-    if 200 <= resp.status_code < 300:
         try:
-            status_resp = session.get(root + "auth/status", timeout=timeout)
-            status_json = status_resp.json() if status_resp.status_code == 200 else None
-        except (requests.RequestException, ValueError):
-            status_resp = None
-            status_json = None
-        if isinstance(status_json, dict) and "need_setup" in status_json:
-            result["status"] = status_resp.status_code
-            if status_json.get("need_setup"):
-                result["needs_setup"] = True
-                result["auth_required"] = True
-                result["ok"] = False
-                result["message"] = "MTU 首次使用：请先在 MTU 登录页创建管理员账户并登录"
-                return result
-            try:
-                check_resp = session.get(root + "auth/check", headers=headers, timeout=timeout)
-                check_json = check_resp.json() if check_resp.status_code == 200 else {}
-            except (requests.RequestException, ValueError):
-                check_json = {}
-            valid = bool(isinstance(check_json, dict) and check_json.get("valid"))
-            result["auth_required"] = not valid
-            result["authenticated"] = valid
-            result["ok"] = valid
-            if valid:
-                result["message"] = "服务可达，会话令牌有效"
-            elif token:
-                result["message"] = "服务可达，但会话令牌无效或已过期"
-            else:
-                result["message"] = "服务可达，但需要有效会话令牌（X-Session-Token）"
+            resp = session.get(root, headers=headers,
+                                timeout=(CONNECT_TIMEOUT, timeout))
+        except requests.RequestException as exc:
+            result["message"] = f"连接失败: {type(exc).__name__}"
             return result
 
-    if result["auth_required"]:
-        result["message"] = "服务可达，但需要有效会话令牌或权限"
-    elif 200 <= resp.status_code < 300:
-        result["ok"] = True
-        result["message"] = "服务可达"
-    else:
-        result["message"] = f"服务返回状态码 {resp.status_code}"
-    return result
+        result["reachable"] = True
+        result["status"] = resp.status_code
+        result["auth_required"] = resp.status_code in (401, 403)
+        result["authenticated"] = False
+        result["needs_setup"] = False
+
+        # 真实 MTU Web 服务：根路径静态页总是 200，需要读取 /auth/status 与
+        # /auth/check 才能区分「未初始化 / 缺令牌 / 令牌有效 / 旧版无认证服务」。
+        if 200 <= resp.status_code < 300:
+            try:
+                status_resp = session.get(root + "auth/status", timeout=timeout)
+                status_json = status_resp.json() if status_resp.status_code == 200 else None
+            except (requests.RequestException, ValueError):
+                status_resp = None
+                status_json = None
+            if isinstance(status_json, dict) and "need_setup" in status_json:
+                result["status"] = status_resp.status_code
+                if status_json.get("need_setup"):
+                    result["needs_setup"] = True
+                    result["auth_required"] = True
+                    result["ok"] = False
+                    result["message"] = "MTU 首次使用：请先在 MTU 登录页创建管理员账户并登录"
+                    return result
+                try:
+                    check_resp = session.get(root + "auth/check", headers=headers, timeout=timeout)
+                    check_json = check_resp.json() if check_resp.status_code == 200 else {}
+                except (requests.RequestException, ValueError):
+                    check_json = {}
+                valid = bool(isinstance(check_json, dict) and check_json.get("valid"))
+                result["auth_required"] = not valid
+                result["authenticated"] = valid
+                result["ok"] = valid
+                if valid:
+                    result["message"] = "服务可达，会话令牌有效"
+                elif token:
+                    result["message"] = "服务可达，但会话令牌无效或已过期"
+                else:
+                    result["message"] = "服务可达，但需要有效会话令牌（X-Session-Token）"
+                return result
+
+        if result["auth_required"]:
+            result["message"] = "服务可达，但需要有效会话令牌或权限"
+        elif 200 <= resp.status_code < 300:
+            result["ok"] = True
+            result["message"] = "服务可达"
+        else:
+            result["message"] = f"服务返回状态码 {resp.status_code}"
+        return result
+    finally:
+        session.close()
 
 
 def build_request(
@@ -539,10 +546,22 @@ def translate_image(
         headers["X-Session-Token"] = token
 
     started = time.perf_counter()
+    # 连接超时与读超时分开；连接被拒绝/瞬时抖动时重试一次，其余请求异常直接透传为不可用。
+    connect_timeout = min(CONNECT_TIMEOUT, float(timeout))
+    read_timeout = float(timeout)
+    resp = None
     try:
-        resp = session.post(url, json=body, headers=headers, timeout=timeout)
-    except requests.RequestException as exc:
-        raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}") from exc
+        for attempt in range(2):
+            try:
+                resp = session.post(url, json=body, headers=headers,
+                                    timeout=(connect_timeout, read_timeout))
+                break
+            except (requests.ConnectionError, requests.Timeout) as exc:
+                if attempt == 0:
+                    continue
+                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}") from exc
+            except requests.RequestException as exc:
+                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}") from exc
     finally:
         if own_session:
             session.close()

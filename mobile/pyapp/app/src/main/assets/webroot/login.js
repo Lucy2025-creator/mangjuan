@@ -1,4 +1,4 @@
-/* 站点登录页（5.0.0-alpha.14）：读取 /api/site-login/*，调用 MjLogin 内嵌桥。 */
+/* 站点登录页（5.0.0-alpha.15）：读取 /api/site-login/*，调用 MjLogin 内嵌桥。 */
 "use strict";
 
 const list = document.getElementById("login-site-list");
@@ -8,13 +8,21 @@ const queryInput = document.getElementById("login-query");
 const statusInput = document.getElementById("login-status");
 const bridgeNote = document.getElementById("login-bridge-note");
 
-const BRIDGE = typeof window.MjLogin === "object" && window.MjLogin;
+const BRIDGE = (typeof window.MjLogin === "object" && window.MjLogin &&
+  typeof window.MjLogin.openLogin === "function") ? window.MjLogin : null;
 let sites = [];
 
 function esc(text) {
   return String(text == null ? "" : text).replace(/[&<>"']/g, ch => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
+}
+
+/* 仅放行 http/https 链接，避免 javascript:/data: 等 scheme 造成 DOM/导航注入。 */
+function safeHttpUrl(u) {
+  if (typeof u !== "string") return "";
+  const m = /^https?:\/\/[^\s/$.?#][^\s]*$/i.exec(u.trim());
+  return m ? u.trim() : "";
 }
 
 async function postJson(path, body) {
@@ -46,9 +54,12 @@ function rowTemplate(site) {
   title.textContent = site.name || site.id;
   const home = document.createElement("a");
   home.className = "login-home";
-  home.href = site.home || "#";
-  home.target = "_blank";
-  home.rel = "noopener";
+  const homeUrl = safeHttpUrl(site.home);
+  home.href = homeUrl || "#";
+  if (homeUrl) {
+    home.target = "_blank";
+    home.rel = "noopener";
+  }
   home.textContent = site.home || "无地址";
   top.append(title, home);
 
@@ -81,7 +92,12 @@ function rowTemplate(site) {
   openBtn.disabled = !BRIDGE;
   openBtn.addEventListener("click", () => {
     if (!BRIDGE) return;
-    window.MjLogin.openLogin(site.id, site.name, site.home, site.kind, site.home);
+    const target = safeHttpUrl(site.home);
+    if (!target) {
+      openBtn.title = "站点地址无效，无法打开内嵌登录";
+      return;
+    }
+    BRIDGE.openLogin(site.id, site.name, target, site.kind, target);
   });
 
   const logoutBtn = document.createElement("button");
@@ -91,7 +107,7 @@ function rowTemplate(site) {
   logoutBtn.disabled = !site.logged_in;
   logoutBtn.addEventListener("click", async () => {
     logoutBtn.disabled = true;
-    if (BRIDGE) window.MjLogin.logout(site.id);
+    if (BRIDGE && typeof BRIDGE.logout === "function") BRIDGE.logout(site.id);
     await postJson("/api/site-login/logout", { id: site.id });
     refresh();
   });

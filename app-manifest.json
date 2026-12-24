@@ -2,9 +2,9 @@
   "versionCode": 50015,
   "versionName": "5.0.0-alpha.15",
   "apkUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk",
-  "sha256": "5b2cbc49c91f88f541e15d6d0a29ecc3a41f90ba165dbc6790c2441aa536f01c",
-  "size": 61223019,
-  "changelog": "5.0.0-alpha.15：系统 BUG 测试与根因修复（登录安全 11 项、后端 API/存储 8 项、search_recall 别名缓存自愈、前端搜索崩溃、阅读器/成就容错 3 项、Android 生命周期 4 项、wpsites ReDoS 与图片 scheme 过滤）+ 旧功能回归 11 项全 PASS + 固定 20 部严格验收 20/20（每部多话多页真实图片）+ 来源闸门 1099/500/337/87 pass=true + MTU 真实持久后端 Ollama qwen2.5:7b 10 页 83 区域 81 条真实译文（不再依赖 MyMemory 测试桩）+ 全量 1118 tests passed；仍按 alpha.15（无真机/无真实站点账号，不宣称 beta.1）。",
+  "sha256": "635fad73b24fbf8e158d26f199f385bb783dec509dabe6d2f542104649dd8871",
+  "size": 61212835,
+  "changelog": "5.0.0-alpha.15：系统 BUG 测试与根因修复（登录安全/后端 API 边界/存储原子写/前端搜索崩溃/阅读器空章/Android 生命周期/解析器 ReDoS）+ 旧功能回归 11 项全 PASS + 固定 20 部严格验收 20/20（每部多话多页）+ 来源闸门 1099/500/337/87 pass=true + MTU 真实持久后端 Ollama qwen2.5:7b 10 页 81 真实译文 + 全量测试全绿",
   "published": "2026-12-24",
   "mirrorUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk",
   "releaseUrl": "https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15"

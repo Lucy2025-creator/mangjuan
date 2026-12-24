@@ -228,8 +228,13 @@ public final class LoginActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        // 摘掉主线程上的回调（保存结果回写、evaluateJavascript 延续），避免销毁后继续触达 WebView。
+        main.removeCallbacksAndMessages(null);
         if (web != null) {
-            ((ViewGroup) web.getParent()).removeView(web);
+            android.view.ViewGroup parent = (android.view.ViewGroup) web.getParent();
+            if (parent != null) {
+                parent.removeView(web);
+            }
             web.destroy();
             web = null;
         }

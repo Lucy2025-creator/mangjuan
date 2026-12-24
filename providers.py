@@ -386,6 +386,11 @@ def clean_pages(urls):
     for url in urls or []:
         if not url or url in seen:
             continue
+        # alpha.15 (P2)：scheme 白名单，仅保留相对地址与 http/https；
+        # 过滤 javascript:/data:/blob:/mailto:/tel: 等可执行/内联/非图链，与 media_absolute 收口一致。
+        scheme = urlsplit(url).scheme.lower()
+        if scheme and scheme not in {"http", "https"}:
+            continue
         if url.startswith(("data:", "blob:")):
             continue
         if GY_AD_HOST.search(urlsplit(url).hostname or ""):

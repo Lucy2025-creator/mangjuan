@@ -318,7 +318,7 @@ function ratingRow(item) {
 }
 
 function makeCard(item) {
-  const source = sources[item.source] || { name: item.source, lang: 'multi' };
+  const source = sources[item.source] || { name: item.source, lang: 'multi', catalog: 0, confidence: null, preferred: false, proxy: false, deferred: false };
   const card = element('article', 'recommend-card result-card search-card');
   const cover = element('div', 'rc-cover search-cover');
   const titleText = (item.title || '未命名作品').trim();
@@ -458,7 +458,7 @@ function renderResults() {
   };
   const relevance = (a, b) =>
     (Number(exactTitle(b)) - Number(exactTitle(a))) ||
-    (sources[a.source].catalog - sources[b.source].catalog) || (Number(a.related) - Number(b.related)) ||
+    ((sources[a.source]?.catalog || 0) - (sources[b.source]?.catalog || 0)) || (Number(a.related) - Number(b.related)) ||
     (Boolean(b.local) - Boolean(a.local)) || (Number(Boolean(b.verified)) - Number(Boolean(a.verified))) ||
     (Number(b.reader && b.verified !== false) - Number(a.reader && a.verified !== false)) ||
     (Number(Boolean(sources[b.source]?.preferred)) - Number(Boolean(sources[a.source]?.preferred))) ||
@@ -774,7 +774,8 @@ function handleEvent(event) {
     // 3.9.36：超时补搜会对同一来源再发一次事件，别把它算成“多查了一个来源”。
     if (!sourceStates.has(event.source)) finished += 1;
     const status = event.status || (event.timeout ? 'timeout' : event.error ? 'error' : event.skipped ? 'skipped' : 'empty');
-    const count = event.items.length;
+    const sourceItems = Array.isArray(event.items) ? event.items : [];
+    const count = sourceItems.length;
     const detail = status === 'ok' ? `${count} 条` : status === 'empty' ? '0 条' : sourceStateLabels[status] || '—';
     sourceStates.set(event.source, {
       status, detail, label: sourceStateLabels[status] || '—',
@@ -784,7 +785,7 @@ function handleEvent(event) {
       failedSources.push((sources[event.source] || {}).name || event.source);
       failedKeys.push(event.source);
     }
-    if (event.items.length) items.push(...event.items);
+    if (sourceItems.length) items.push(...sourceItems);
     updateSearchProgress('run');
     statusText.textContent = `${finished}/${active} 个来源 · ${items.length} 条${finished === active ? ' · 正在抽查阅读入口' : ''}`;
     scheduleRenderResults();

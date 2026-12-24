@@ -128,7 +128,9 @@ def _decode_html(raw, content_type=""):
 
 # 部分国内小说模板把属性写成 `href ="..."`（= 前留空格），原有锚点正则要求
 # `href="` 紧贴，导致相对章节链接整批漏判；统一把属性名与 = 之间的空白压掉。
-_ATTR_EQ = re.compile(r'([A-Za-z_:][\w:.-]*)\s*=\s*("|\')')
+# alpha.15 (P1)：属性名量词限量 {0,80}，避免长文本上 [\w:.-]* 贪心回溯 O(n²)；
+# HTML 属性名实际远短于 80 字符，不改变匹配语义。
+_ATTR_EQ = re.compile(r'([A-Za-z_:][\w:.-]{0,80})\s*=\s*("|\')')
 
 
 def _normalize_attrs(text):
