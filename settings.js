@@ -34,6 +34,7 @@
     const local = mode === 'device';
     const mtu = mode === 'mtu';
     $('translate-key-field').hidden = !(cloud || mtu);
+    renderKeyControls();
     $('device-row').hidden = !local;
     $('translate-host').closest('.settings-field').hidden = local;
     $('translate-model').closest('.settings-field').hidden = local;
@@ -205,6 +206,43 @@
     }
   }
 
+  // alpha.17：已有密钥时显示“清除已保存密钥”按钮与状态徽标；未设置时隐藏/禁用。
+  function renderKeyControls() {
+    const tr = state.settings?.translate || {};
+    const keySet = Boolean(tr.api_key_set);
+    const field = $('translate-key-field');
+    const badge = $('translate-key-state');
+    const row = $('translate-key-clear-row');
+    const btn = $('translate-key-clear');
+    if (badge) {
+      badge.hidden = !keySet;
+      badge.textContent = keySet ? (tr.api_key_mask || '已保存') : '未设置';
+    }
+    if (row && btn) {
+      row.hidden = !(keySet && field && !field.hidden);
+      btn.hidden = !keySet;
+      btn.disabled = !keySet;
+    }
+  }
+
+  async function clearApiKey() {
+    const btn = $('translate-key-clear');
+    const tr = state.settings?.translate || {};
+    if (!tr.api_key_set) return;
+    if (!window.confirm('确定要从本机清除已保存的 API Key 吗？清除后不会回显密钥，需要时需重新填写。')) return;
+    if (btn) btn.disabled = true;
+    say('translate-key-hint', '正在清除本机密钥…');
+    try {
+      const { ok, data } = await post({ translate: { clear_api_key: true } });
+      if (!ok) throw new Error((data && data.error) || '清除失败');
+      if (data && data.settings) paint(data.settings);
+      say('translate-key-hint', '已清除已保存的密钥', 'ok');
+    } catch (error) {
+      if (btn) btn.disabled = false;
+      say('translate-key-hint', String(error.message || error), 'bad');
+    }
+  }
+
   function paint(settings) {
     state.settings = settings;
     const tr = settings.translate || {};
@@ -217,6 +255,7 @@
     keyInput.placeholder = tr.api_key_set ? (tr.api_key_mask || '已保存（留空保留）') : 'sk-…';
     $('translate-model').value = tr.model || '';
     syncProviderFields();
+    renderKeyControls();
     renderModelPresets();
     renderVramHint();
     $('translate-language').value = tr.language || 'auto';
@@ -1251,6 +1290,7 @@
   $('download-models').addEventListener('click', downloadModels);
   $('checkpoints-clear-finished')?.addEventListener('click', clearFinishedCheckpoints);
   $('translate-glossary-save')?.addEventListener('click', saveGlossary);
+  $('translate-key-clear')?.addEventListener('click', clearApiKey);
   $('save').addEventListener('click', save);
   $('reset-settings')?.addEventListener('click', resetDefaults);
   document.querySelectorAll('.settings-shell input, .settings-shell select').forEach(node => {

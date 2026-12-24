@@ -33,6 +33,14 @@
 .settings-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 10px}
 .settings-actions .quiet,.settings-publish .quiet,.account-sync-actions .quiet{min-height:30px;padding:0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);color:var(--text);font:10px var(--sans);cursor:pointer}
 .settings-actions .quiet:hover,.account-sync-actions .quiet:hover{border-color:var(--accent);color:var(--accent)}
+/* 5.0.0-alpha.17 清除已保存密钥：危险操作按钮，仅在已有密钥时出现；键盘聚焦可见。 */
+.settings-key-actions{gap:10px}
+.settings-key-actions>span{flex:1}
+.settings-key-actions .quiet{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,99,99,.34);background:rgba(255,99,99,.09);color:#ff9a9a;font:10px var(--sans);cursor:pointer;flex:none}
+.settings-key-actions .quiet:hover{border-color:#ff9a9a;color:#ffb4b4}
+.settings-key-actions .quiet:focus-visible{outline:2px solid #ff9a9a;outline-offset:2px}
+.settings-key-actions .quiet[hidden]{display:none}
+.settings-key-actions .quiet:disabled{opacity:.45;cursor:not-allowed}
 .settings-hint{font:9px var(--mono);color:var(--muted);line-height:1.5;flex:1 1 100%}
 .settings-group{margin:11px 0;border:1px solid var(--glass-stroke,rgba(255,255,255,.12));border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.016));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(calc(var(--glass-strength,72)*.2px)) saturate(140%);backdrop-filter:blur(calc(var(--glass-strength,72)*.2px)) saturate(140%);overflow:hidden}
 .settings-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;list-style:none;user-select:none}

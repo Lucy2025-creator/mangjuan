@@ -544,7 +544,7 @@ def scan_v2ray(force=False):
         # 10808/10809 常被 V2RayN 同时开成 mixed 入口；端口 open 不等于协议正确。
         if primary == "socks5h":
             candidates.append("http")
-        item = {"port": port, "scheme": primary, "proxy": f"{primary}://127.0.0.1:{port}",
+        item = {"port": port, "scheme": primary, "proxy": redact(f"{primary}://127.0.0.1:{port}"),
                 "open": True, "probe": None, "egress": None, "reachable": False,
                 "mode": "port", "vpn": False}
         for scheme in candidates:
@@ -552,8 +552,8 @@ def scan_v2ray(force=False):
             probe_result = probe(candidate, timeout=10)
             egress_result = egress(candidate, timeout=8)
             if probe_result.get("ok") or egress_result.get("ok"):
-                item.update(scheme=scheme, proxy=candidate, probe=probe_result, egress=egress_result,
-                            reachable=True)
+                item.update(scheme=scheme, proxy=redact(candidate), probe=probe_result,
+                            egress=egress_result, reachable=True)
                 break
             if scheme == primary:
                 item["probe"] = probe_result
@@ -586,11 +586,11 @@ def scan_v2ray(force=False):
     elif tunnel_active:
         found.insert(0, {
             "port": 0, "scheme": "tun",
-            "proxy": system_proxy or "系统 TUN", "open": True,
+            "proxy": redact(system_proxy) or "系统 TUN", "open": True,
             "reachable": bool(direct.get("ok")), "probe": None, "egress": direct,
             "mode": "tun", "vpn": False, "country": direct.get("country", ""),
             "latency_ms": direct.get("ms", 0), "transport": "tun",
-            "interface": (tunnel_adapters[0] if tunnel_adapters else system_proxy),
+            "interface": (tunnel_adapters[0] if tunnel_adapters else redact(system_proxy)),
         })
 
     reachable = sum(1 for row in found if row.get("reachable"))
@@ -604,7 +604,7 @@ def scan_v2ray(force=False):
         mode, message = "direct", "未发现本机代理端口，当前直连"
     return {"found": found, "count": len(found), "reachable": reachable,
             "direct": direct, "vpn": vpn, "mode": mode, "message": message,
-            "system_proxy": system_proxy, "tunnel_adapters": tunnel_adapters,
+            "system_proxy": redact(system_proxy), "tunnel_adapters": tunnel_adapters,
             "checked": "系统 VPN + Windows 系统代理 + TUN 网卡 + 代理进程端口 + 真实出口 IP/国家 + 延迟"}
 
 

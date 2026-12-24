@@ -81,7 +81,15 @@ class Retest57Test(unittest.TestCase):
         retest_ids = {r["source"] for r in self.records}
         demoted = [r for r in rows if r["source"] in retest_ids]
         self.assertEqual(len(demoted), 57)
-        self.assertTrue(all(not r.get("ok") for r in demoted),
+        # alpha.17：其中 4 个中文小说源经直连合规复测恢复可读（带 recovery_alpha17 元数据）；
+        # 其余 53 个仍不得计入可读。
+        recovered = {r["source"] for r in demoted if r.get("recovery_alpha17")}
+        self.assertEqual(recovered, {
+            "ws-im-bbc70dd77e", "ws-im-4d173ae494",
+            "ws-im-de4d818175", "ws-im-7fa84823aa",
+        })
+        self.assertTrue(all(r.get("ok") for r in demoted if r["source"] in recovered))
+        self.assertTrue(all(not r.get("ok") for r in demoted if r["source"] not in recovered),
                         "不可达/被拦/SSL 源不得计入可读")
 
     def test_bxwx9_ledger_row(self):

@@ -104,6 +104,24 @@ def _public_translate(block: dict) -> dict:
     return public
 
 
+_PROXY_CRED_RE = re.compile(r"(?i)((?:https?|socks5h?|socks5)://)([^/@\s]+:[^/@\s]+@)")
+
+
+def _redact_proxy(value: str) -> str:
+    """代理 URL 账密脱敏：`http://user:pass@host:port` → `http://***@host:port`。"""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    return _PROXY_CRED_RE.sub(r"\1***@", raw)
+
+
+def _public_network(block: dict) -> dict:
+    """network 块对外视图：代理地址内嵌账密脱敏，其余字段原样保留。"""
+    public = dict(block)
+    public["proxy"] = _redact_proxy(block.get("proxy") or "")
+    return public
+
+
 def _apply_secret_fields(block: dict, current_block: dict) -> dict:
     """把提交块合并到现有 translate 块；密钥按“缺省/掩码/空占位保留，显式清除”处理。
 
@@ -133,6 +151,29 @@ def _apply_secret_fields(block: dict, current_block: dict) -> dict:
     if _is_mask_placeholder(raw, current_block.get("api_key", "")):
         return merged
     merged["api_key"] = raw.strip()[:MAX_KEY_LEN]
+    return merged
+
+
+def _apply_network(block: dict, current_block: dict) -> dict:
+    """network 块合并；代理地址若提交为空/脱敏串则保留本机原值，不被清空。"""
+    merged = dict(current_block)
+    for key, value in block.items():
+        if key == "proxy":
+            continue
+        if key in merged:
+            merged[key] = value
+    if "proxy" not in block:
+        return merged
+    raw = block.get("proxy")
+    if raw is None:
+        return merged
+    if not isinstance(raw, str):
+        return merged
+    stripped = raw.strip()
+    current = str(current_block.get("proxy") or "")
+    if not stripped or stripped == _redact_proxy(current) or "***@" in stripped:
+        return merged
+    merged["proxy"] = stripped[:300]
     return merged
 
 
@@ -284,12 +325,26 @@ def load():
         # 不落盘会以为没配置仓库，自动更新永远不触发。
         try:
             FILE.parent.mkdir(parents=True, exist_ok=True)
-            temporary = FILE.with_suffix(".tmp")
-            temporary.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-            temporary.replace(FILE)
+            _write_json_atomic(FILE, data, indent=1)
         except OSError:
             pass
     return data
+
+
+def _write_json_atomic(target: Path, data: dict, indent: int = 1) -> None:
+    """原子落盘：写临时文件后 replace；Windows 上目标被短暂占用（杀软/并发读）
+    可能返回 PermissionError(WinError 5/32)，做短暂有界重试，仍失败则抛出。"""
+    temporary = target.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=indent), encoding="utf-8")
+    last = None
+    for attempt in range(6):
+        try:
+            temporary.replace(target)
+            return
+        except PermissionError as exc:  # noqa: PERF203 - 仅 Windows 瞬时占用
+            last = exc
+            time.sleep(0.02 * (attempt + 1))
+    raise last  # type: ignore[misc]
 
 
 def save(patch):
@@ -303,22 +358,23 @@ def save(patch):
             if isinstance(block, dict):
                 if scope == "translate":
                     current[scope] = _apply_secret_fields(block, current[scope])
+                elif scope == "network":
+                    current[scope] = _apply_network(block, current[scope])
                 else:
                     current[scope].update({key: value for key, value in block.items()
                                            if key in current[scope]})
         current = _coerce(current)
         current["updated"] = time.strftime("%Y-%m-%d %H:%M:%S")
-        temporary = FILE.with_suffix(".tmp")
-        temporary.write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding="utf-8")
-        temporary.replace(FILE)
+        _write_json_atomic(FILE, current, indent=1)
     return current
 
 
 def public_view():
-    """对外 API 视图：非密钥项原样保留，translate 密钥脱敏为 set 标志 + 掩码。"""
+    """对外 API 视图：非密钥项原样保留，translate 密钥脱敏、代理账密脱敏。"""
     data = load()
     public = dict(data)
     public["translate"] = _public_translate(data.get("translate") or {})
+    public["network"] = _public_network(data.get("network") or {})
     return public
 
 

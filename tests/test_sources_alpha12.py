@@ -119,8 +119,9 @@ class FunnelConsistencyTest(unittest.TestCase):
             if r.get("mode") == "text"
             or any(s.get("name") == "chapter" and s.get("label") == "正文可读"
                    for s in r.get("stages") or []))
-        # alpha.13 收口后 novel 基线 81 → 86；alpha.14 新增 universalnovel.com → 87
-        self.assertEqual(novel, 87)
+        # alpha.13 收口后 novel 基线 81 → 86；alpha.14 新增 universalnovel.com → 87；
+        # alpha.17 直连复测恢复 5 个中文文字小说源（官方审计合入）→ 92
+        self.assertEqual(novel, 92)
 
     def test_extra_ids_unique(self):
         extras = _load(EXTRA)

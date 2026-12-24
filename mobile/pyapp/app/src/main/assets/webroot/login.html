@@ -56,15 +56,20 @@
         下列站点需要登录才能读取，本环境没有公开 / 官方测试账号，均按「需用户合法账号、未实测」标注，
         不会伪造登录结果。复测前请只使用本人合法持有的账号，不要绕过验证码、付费墙或 DRM。
       </p>
+      <p class="inventory-hint">
+        <b>隐私说明：</b>站点密码只在你自己的浏览器 / 内嵌 WebView 内输入或扫码完成；
+        <b>不要把密码、Cookie 或验证码发送给助手</b>，下面的脚本全程只在本机运行，
+        凭据只写入本机私有目录，不进仓库、不写日志、不回显值。
+      </p>
       <ol class="login-cli-steps">
         <li>在浏览器或内嵌 WebView 手动登录目标站点，登录后复制 Cookie 串（无需、也不要填写站点密码）。</li>
-        <li>在仓库根目录运行凭据录入向导（隐藏输入、只存本机私有目录、不写日志）：<code>python login_creds_wizard.py enter --site &lt;站点id&gt;</code>。</li>
-        <li>运行四段复测：<code>python real_login_four_stage.py --site &lt;站点id&gt; --out result.json</code>；输出为脱敏 JSON，不含 Cookie 值或密码。</li>
+        <li>本机录入凭据（隐藏输入、只存本机私有目录、不写日志）：<code>python login_creds_wizard.py enter --site &lt;站点id&gt;</code>。</li>
+        <li>离线校验（不联网、不落盘）：<code>python login_creds_wizard.py validate --creds &lt;凭据.json&gt; --out report.json</code>。</li>
+        <li>本机运行四段复测：<code>python real_login_four_stage.py --site &lt;站点id&gt; --out result.json</code>；输出为脱敏 JSON，不含 Cookie 值或密码。</li>
         <li>离线自检（不联网）：<code>python real_login_four_stage.py --selftest</code>。</li>
       </ol>
       <p class="inventory-hint">
-        脚本位于验收证据目录 <code>audit-loop/work-5.0.0-alpha.16/acceptance/evidence/scripts/</code>；
-        支持先 <code>validate --creds &lt;凭据.json&gt;</code> 离线校验字段与地址。
+        脚本位于验收证据目录 <code>audit-loop/work-5.0.0-alpha.17/acceptance/evidence/scripts/</code>。
       </p>
     </details>
     <div class="inventory-filters" role="search">

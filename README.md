@@ -1,4 +1,4 @@
-## 当前版本：5.0.0-alpha.16（源码包 2026-12-25）
+## 当前版本：5.0.0-alpha.17（源码包 2026-12-25）
 
 # 漫卷 · Mangjuan
 
@@ -18,14 +18,14 @@
 
 ## 下载与快速开始
 
-当前版本：**5.0.0-alpha.16**（2026-12-25）
+当前版本：**5.0.0-alpha.17**（2026-12-25）
 
-- **Android APK**：[`mangjuan-5.0.0-alpha.16.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.16/mangjuan-5.0.0-alpha.16.apk)（versionCode 50016，arm64-v8a / x86_64）
-- **完整源码包**：[`mangjuan-source-5.0.0-alpha.16.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.16/mangjuan-source-5.0.0-alpha.16.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
-- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.16>
+- **Android APK**：[`mangjuan-5.0.0-alpha.17.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.17/mangjuan-5.0.0-alpha.17.apk)（versionCode 50017，arm64-v8a / x86_64）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.17.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.17/mangjuan-source-5.0.0-alpha.17.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.17>
 - **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 
-本版重点：Android API36 早期返回误退根因修复与双机 M8 更新闭环（50015→50016→回滚，数据保留）；`/api/settings` 与导出包密钥脱敏；阅读器/打卡/搜索别名召回/前端 UI 根因修复；20 部严格验收 20/20（18 漫画 + 2 文本小说，补足多章抽检）；MTU 日/英/韩真实链路 31/31；全量 1278 tests passed。来源闸门 pass=true（1099/500/337/87，本轮无新增登记源，限制如实见路线图）；6 个登录站真实复测仍需用户本人合法账号；无真机，仍按 alpha.16 不宣称 beta.1。
+本版重点：来源恢复 5 个中文文字小说源（官方审计合入，novel 87→92，闸门 1099/501/342/92 pass=true）；设置页显式清除密钥控件 + POST 健康探测异步化（不可达后端 3031ms→16ms）+ 代理凭据全面脱敏与 `/api/network` NameError 修复；固定 20 部抽样提升至漫画 5 话/文本 5 章 20/20（17 漫画 + 3 文本小说，新增中文《大唐剑神，一声剑来斩八十一仙》）；MTU 繁简/兼容标点保守归一、6 页 31/31 真实中文、2/3 并发 0 失败；前端骨架残留/焦点环/大字号链路修复与阅读器 58/58 探针；双模拟器 API34/API36 smoke PASS（公网 M8 因宿主 GitHub TLS 不可达 PARTIAL，如实记录）；全量 1406 tests passed。6 个登录站真实复测仍需用户本人合法账号；无真机，仍按 alpha.17 不宣称 beta.1。
 
 ### 桌面端运行
 
@@ -60,7 +60,7 @@ audit-loop/                   # 验收报告、路线图与发布证据
 
 ## 质量与路线
 
-- 当前基线：**1278 项测试通过（4 skipped）、4335 subtests**、固定 **20 部作品（18 漫画 + 2 文本小说）严格验收 20/20**、来源闸门（注册 1099 / 可搜索 500 / 严格可读 337 / 小说 87）通过、MTU 日/英/韩真实链路 6 页 31/31、UI 与交互回归通过、API34 / API36 模拟器 smoke 与 M8 本地镜像更新闭环通过。
+- 当前基线：**1406 项测试通过（4 skipped）、4330 subtests**、固定 **20 部作品（17 漫画 + 3 文本小说）严格验收 20/20（每部 5 话/章抽样）**、来源闸门（注册 1099 / 可搜索 501 / 严格可读 342 / 小说 92）通过、MTU 日/英/韩真实链路 6 页 31/31、UI 与交互回归通过、API34 / API36 模拟器 smoke PASS（公网 M8 因宿主 GitHub TLS 不可达 PARTIAL，本地镜像闭环证据保留）。
 - 详细路线、阶段门槛与 Beta / 5.0 稳定目标见 [`audit-loop/ROADMAP-5.0.md`](audit-loop/ROADMAP-5.0.md)。
 - 当前仍为 alpha 版本：真机 OEM 兼容、真实站点登录后复测、正式签名切换与部分更新闭环仍在推进中，项目会持续按严格验收迭代。
 

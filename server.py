@@ -3353,6 +3353,19 @@ def invalidate_recommend(source_id=None, *, all_sources=False):
         pass
 
 
+#: 翻译后端健康状态：短 TTL 缓存 + 单飞后台刷新，避免保存设置响应被同步网络探测拖住。
+_STATE_LOCK = threading.Lock()
+_STATE_CACHE = {"at": 0.0, "state": None, "busy": False}
+_STATE_TTL = 30.0
+
+
+def _state_pending():
+    """缓存为空且后台尚未探完时的兜底状态：字段形状与 translate_state 保持一致。"""
+    return {"ok": False, "message": "翻译后端探测中", "host": prefs.translate_host(),
+            "catalog": {"provider": "", "models": [], "installed": [], "configured": "",
+                        "default": "", "probe_error": ""}}
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_content_headers(self, media_type, length=None, status=200, cache="no-store"):
         self.send_response(status)
@@ -4213,8 +4226,8 @@ class Handler(BaseHTTPRequestHandler):
                     configured = network.configure({key: body[key] for key in ("mode", "proxy", "auto") if key in body})
                 except ValueError as exc:
                     return self.json({"ok": False, "error": str(exc)}, 400)
-                return self.json({"ok": True, "configured": configured, **settings.payload()})
-            return self.json(settings.payload())
+                return self.json({"ok": True, "configured": configured, **network.status()})
+            return self.json(network.status())
         if url.path == "/api/network/test":
             body = self.read_json_body() or {}
             return self.json(network.test(str(body.get("name") or "站点"),
@@ -4226,7 +4239,8 @@ class Handler(BaseHTTPRequestHandler):
                 usable = next((item for item in result["found"]
                                if item.get("reachable") and item.get("port", 0) > 0), None)
                 if usable:
-                    settings.save({"network": {"proxy": usable["proxy"], "auto": False}})
+                    raw_proxy = f"{usable['scheme']}://127.0.0.1:{usable['port']}"
+                    prefs.save({"network": {"proxy": raw_proxy, "auto": False}})
                     network.invalidate()
                     result["saved"] = usable["proxy"]
                     result["saved_country"] = usable.get("country", "")
@@ -4675,11 +4689,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"error": f"保存失败：{exc}"}, 400)
             if set(prefs.load()["search"].get("preferred") or []) != previous:
                 invalidate_recommend(all_sources=True)
+            # 保存成功立即返回；旧后端状态作废，健康探测由后台单飞线程刷新，不阻塞响应。
+            self._invalidate_translate_state()
             return self.json({"ok": True, "settings": prefs.public_view(),
-                               "translate": self.translate_state()})
+                               "translate": self._cached_translate_state(background=True)})
         current = prefs.public_view()
         if args.get("probe") != "0":
-            current = {**current, "translate": {**current["translate"], "state": self.translate_state()}}
+            state = self._cached_translate_state(background=True)
+            current = {**current, "translate": {**current["translate"], "state": state}}
         return self.json(current)
 
     def bridge_probe(self, args):
@@ -4718,6 +4735,46 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:  # noqa: BLE001
             return {"ok": False, "message": f"{type(exc).__name__}: {exc}", "host": prefs.translate_host(), "catalog": catalog}
         return {"ok": True, "message": "翻译服务可用", "host": prefs.translate_host(), "models": models, "catalog": catalog}
+
+    def _refresh_state_background(self):
+        """后台单飞探测：结果写回缓存；异常不影响前台响应，busy 标志务必复位。"""
+        with _STATE_LOCK:
+            if _STATE_CACHE["busy"]:
+                return
+            _STATE_CACHE["busy"] = True
+        try:
+            state = self.translate_state()
+            with _STATE_LOCK:
+                _STATE_CACHE["state"] = state
+                _STATE_CACHE["at"] = time.monotonic()
+        except Exception:  # noqa: BLE001
+            pass
+        finally:
+            with _STATE_LOCK:
+                _STATE_CACHE["busy"] = False
+
+    def _cached_translate_state(self, background=True):
+        """返回缓存的翻译后端状态；过期/缺失时后台刷新，不阻塞当前响应。
+
+        - 缓存有效：直接返回；
+        - 缓存失效且无在途探测：起一个 daemon 线程单飞刷新；
+        - ``background=False`` 且缓存为空：才同步探一次（保留兼容路径）。
+        """
+        with _STATE_LOCK:
+            state = _STATE_CACHE["state"]
+            fresh = state is not None and time.monotonic() - _STATE_CACHE["at"] < _STATE_TTL
+            busy = _STATE_CACHE["busy"]
+        if state is None and not background:
+            return self.translate_state()
+        if not fresh and not busy:
+            threading.Thread(target=self._refresh_state_background, daemon=True).start()
+        return state if state is not None else _state_pending()
+
+    def _invalidate_translate_state(self):
+        """设置保存后清掉旧后端状态，避免过期 host/provider 对应的探测结果残留。"""
+        with _STATE_LOCK:
+            _STATE_CACHE["state"] = None
+            _STATE_CACHE["at"] = 0.0
 
     def translate(self):
         try:

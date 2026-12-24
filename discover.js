@@ -332,6 +332,10 @@
     if (cached) {
       localRecCache.set(cacheKey, cached);
       renderRecommend(cached);
+    } else if (lastGood) {
+      // 无本地缓存但有上一批可用卡片：切换标签时保留旧卡片，只标记加载中，
+      // 避免新一批响应较慢/失败时把骨架屏或空态留在界面上。
+      grid.classList.add('loading');
     } else {
       skeletonGrid();
       grid.classList.add('loading');
