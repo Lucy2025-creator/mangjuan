@@ -67,7 +67,9 @@
 | fold | 720×640 @320 | 成功 | 短屏布局，Dock 与内容有轻微重叠，不崩 | 0 |
 | phablet | 1080×2400 @420 | 成功 | 高 dpi 竖屏布局 | 0 |
 
-限制：以上为 AOSP 默认镜像运行态剖面，**不等同于**华为/荣耀/小米/OPPO/vivo/三星真机 WebView、OEM 皮肤、字体缩放、后台保活与电池管控表现；剖面结束已 `wm size/density reset` 恢复基线。阅读器两栏/窄栏切换在宽屏剖面未做逐手势验证，post-build 复测覆盖。
+限制：以上为 AOSP 默认镜像运行态剖面，**不等同于**华为/荣耀/小米/OPPO/vivo/三星真机 WebView、OEM 皮肤、字体缩放、后台保活与电池管控表现；剖面结束已 `wm size/density reset` 恢复基线。
+
+post-build（50013，API34 模拟器）补测：tablet 1200×800@240 剖面下阅读器可打开种子 CBZ，漫画图页、工具栏（页码/漫画翻译/自动译/书签/批注/离线/阅读设置等）正常渲染，0 FATAL；译文面板节点在 DOM 内（`#translations` flex，offH=120），折叠态把手 `#translation-grip` 为 `display:none`，宽屏下未重复展开拖高手势（拖高手势以手机竖屏 M9 双机实测为准）。宽屏两栏/窄栏切换的逐手势验证仍待真机样本。证据 `evidence/m5-profiles/tablet-reader.png`、`tablet-panel-drag.png`、`m5-tablet-reader.json`。
 
 ## 4. 本轮未做的加固（避免改坏现有功能，列为后续 Should）
 
