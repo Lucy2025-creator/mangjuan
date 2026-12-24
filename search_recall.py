@@ -169,9 +169,17 @@ def matching_alias(key: str) -> Optional[Dict[str, Any]]:
     if len(key) < 3:
         return None
     # 包含关系：候选名包含查询词（或反过来），且唯一命中才采用。
-    contains = {g for name, g in index.items() if key in name or name in key}
+    # 注意：组对象是 dict，不可哈希，不能塞进 set；按对象 id 去重后用列表保存。
+    contains: List[Dict[str, Any]] = []
+    seen: set = set()
+    for name, group in index.items():
+        if key in name or name in key:
+            gid = id(group)
+            if gid not in seen:
+                seen.add(gid)
+                contains.append(group)
     if len(contains) == 1:
-        return next(iter(contains))
+        return contains[0]
     # 二元组松散重合：阈值 0.5，取最高且唯一的组。
     best: Optional[Dict[str, Any]] = None
     best_score = 0.5

@@ -247,6 +247,8 @@ class TranslationMtuFallbackContract(unittest.TestCase):
 
     def test_mtu_exception_mapping_to_translation_errors(self):
         image = mtu_bridge.build_request(b"\xff\xd8\xff" + b"0" * 64)["image"]
+        orig_translate = translation.mtu_bridge.translate_image
+        self.addCleanup(setattr, translation.mtu_bridge, "translate_image", orig_translate)
 
         def _raise(exc):
             def _inner(*_a, **_kw):
@@ -266,6 +268,8 @@ class TranslationMtuFallbackContract(unittest.TestCase):
                                            provider="mtu")
 
     def test_mtu_lines_capped(self):
+        orig_translate = translation.mtu_bridge.translate_image
+        self.addCleanup(setattr, translation.mtu_bridge, "translate_image", orig_translate)
         lines = [{"jp": f"文{i}", "zh": f"译{i}", "box": [i, 0, i + 1, 1]}
                  for i in range(30)]
         translation.mtu_bridge.translate_image = lambda *a, **k: {"lines": lines}

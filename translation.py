@@ -577,6 +577,9 @@ def ask_vision(image, language, model, provider=None, strict=False):
                 translator=_mtu_translator(),
             )
         except mtu_bridge.MTUUnavailable as exc:
+            # 服务不可达/认证失效/5xx：丢弃该基址的健康缓存，下次立即重新探测，
+            # 不让重启或刚恢复的 sidecar 被短 TTL 旧结果掩盖。
+            mtu_service.invalidate_cache(_mtu_base())
             raise Unavailable(str(exc)) from exc
         except mtu_bridge.MTUInvalid as exc:
             raise InvalidTranslation(str(exc)) from exc

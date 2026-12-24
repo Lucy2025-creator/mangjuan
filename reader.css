@@ -179,6 +179,7 @@ select, .open-link input, .directory-filter input, .jump-form input, .shelf-filt
 .directory-pager select { min-height: 34px; max-width: 100%; }
 .directory-pager [aria-current="page"] { opacity: 1; color: var(--gold); border-color: var(--gold); }
 .directory-empty { margin: 10px; color: var(--muted); }
+.text-empty-note { margin: 24px 12px; text-align: center; color: var(--muted); }
 .contents-items[aria-busy="true"], #directory[aria-busy="true"] { cursor: progress; }
 .directory-feedback { grid-column: 1 / -1; }
 .translations {

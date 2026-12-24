@@ -97,6 +97,21 @@ _CHALLENGE = re.compile(
     r"captcha|验证一下|人机验证|安全验证|登录后|sign in to|log in to|"
     r"please login|subscribe|unlock|付费|付费墙", re.I)
 
+#: 广告 / 统计 / 寄生 / 停放 / 占位落地域名：即便误登进 sources-extra，也不进桥白名单。
+_BLOCK_HOST_PARTS = (
+    "doubleclick.net", "googlesyndication.com", "adservice.google.com",
+    "taboola.com", "outbrain.com", "popads.net", "propellerads.com",
+    "adsterra.com", "exoclick.com", "juicyads.com", "histats.com",
+    "statcounter.com", "parklogic.com", "parking", "for-sale",
+    "godaddy.com", "uniregistry.com", "bodis.com", "dan.com",
+)
+
+#: 停放 / 即将上线 / 跳转壳 / 默认建站样板页特征（识别为空壳，不算 ready 证据）。
+_PARKING_BODY = re.compile(
+    r"coming soon|站点创建成功|恭喜，站点|parking|for sale|domain is for sale|"
+    r"redirecting\.\.\.|loading\.\.\.|this domain is|buy this domain|"
+    r"欢迎来到|默认页|parklogic", re.I)
+
 DEFAULT_GOTO_TIMEOUT = 12_000
 DEFAULT_EVAL_TIMEOUT = 8_000
 
@@ -116,6 +131,12 @@ def _host(url: str) -> str:
         return (urlsplit(url).hostname or "").lower()
     except ValueError:
         return ""
+
+
+def _host_blocked(host: str) -> bool:
+    """host 是否命中广告 / 寄生 / 停放域黑名单（按子串匹配主域部分）。"""
+    host = (host or "").lower()
+    return any(part in host for part in _BLOCK_HOST_PARTS)
 
 
 def _parent(host: str) -> str:
@@ -173,7 +194,7 @@ def load_allowlist(extra_path: str = "sources-extra.json") -> set[str]:
     for row in rows:
         if isinstance(row, dict) and row.get("home"):
             host = _host(str(row["home"]))
-            if host:
+            if host and not _host_blocked(host):
                 hosts.add(host)
     return hosts
 
@@ -181,11 +202,14 @@ def load_allowlist(extra_path: str = "sources-extra.json") -> set[str]:
 # ---------------------------------------------------------------- 状态归类
 
 def classify_body(title: str, snippet: str) -> str:
-    """把探测到的页面归类为 ready / challenge / empty / blocked。"""
+    """把探测到的页面归类为 ready / challenge / empty / blocked。
+
+    停放 / 即将上线 / 跳转壳 / 默认建站样板页归入 empty，不作为 ready 证据。
+    """
     blob = f"{title}\n{snippet}"
     if _CHALLENGE.search(blob):
         return "challenge"
-    if not snippet.strip():
+    if not snippet.strip() or _PARKING_BODY.search(blob):
         return "empty"
     return "ready"
 

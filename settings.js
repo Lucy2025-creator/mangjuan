@@ -210,7 +210,11 @@
     const tr = settings.translate || {};
     $('translate-provider').value = tr.provider || 'ollama';
     $('translate-host').value = tr.host || '';
-    $('translate-key').value = tr.api_key || '';
+    // 密钥不回显真值：输入框留空，placeholder 展示掩码/“留空保留”提示；
+    // 保存时输入框为空即不提交 api_key，后端保留原密钥。
+    const keyInput = $('translate-key');
+    keyInput.value = '';
+    keyInput.placeholder = tr.api_key_set ? (tr.api_key_mask || '已保存（留空保留）') : 'sk-…';
     $('translate-model').value = tr.model || '';
     syncProviderFields();
     renderModelPresets();
@@ -346,6 +350,7 @@
   }
 
   function payload() {
+    const keyValue = $('translate-key').value.trim();
     return {
       translate: {
         provider: $('translate-provider').value,
@@ -355,6 +360,8 @@
         provider_strategy: $('translate-strategy')?.value || 'auto',
         quality_threshold: Number($('translate-quality')?.value ?? 70),
         quality_retries: Number($('translate-retries')?.value ?? 1),
+        // 输入框留空则不提交 api_key：后端保留原密钥，避免空占位把真值覆盖为空。
+        ...(keyValue ? { api_key: keyValue } : {}),
       },
       reader: {
         fit: $('reader-fit').value,

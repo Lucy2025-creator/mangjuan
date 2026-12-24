@@ -877,6 +877,19 @@ def _read_settings():
     return _read_json(_settings_path(), {})
 
 
+def _sanitize_export_settings(settings_data):
+    """导出包脱敏：剔除 translate 块里的密钥真值，避免备份/同步包携带令牌。"""
+    if not isinstance(settings_data, dict):
+        return settings_data
+    clean = dict(settings_data)
+    tr = clean.get("translate")
+    if isinstance(tr, dict):
+        tr = dict(tr)
+        tr.pop("api_key", None)
+        clean["translate"] = tr
+    return clean
+
+
 def _read_notes():
     return _read_json(_notes_path(), {})
 
@@ -991,7 +1004,7 @@ def export_package(path=None, sources=None, passphrase=None):
     - passphrase 非空时为清单附加 HMAC-SHA256 签名；密钥不落盘、不写入包内。
     """
     data = _read_userdata()
-    settings_data = _read_settings()
+    settings_data = _sanitize_export_settings(_read_settings())
     notes = _read_notes()
     sources_list = sources if isinstance(sources, list) else _read_sources()
     bundle = {
@@ -1062,14 +1075,38 @@ def _notes_chapters(notes):
 
 
 def _apply_settings(settings_data):
+    """应用导入包设置：非密钥字段合入；本机密钥按“包内提供有效新值才采用，否则保留”。
+
+    远端/备份包可能已脱敏（无 api_key）或携带旧令牌；导入不得把本机现有密钥清空，
+    也不允许空占位/掩码串覆盖本机密钥。
+    """
     if not isinstance(settings_data, dict):
         return
-    _write_json_atomic(_settings_path(), settings_data)
+    local = _read_settings()
+    merged = dict(local) if isinstance(local, dict) else {}
+    local_tr = local.get("translate") if isinstance(local.get("translate"), dict) else {}
+    incoming_tr = settings_data.get("translate")
+    if isinstance(incoming_tr, dict):
+        merged_tr = dict(local_tr)
+        for key, value in incoming_tr.items():
+            if key == "api_key":
+                continue
+            merged_tr[key] = value
+        incoming_key = incoming_tr.get("api_key")
+        if isinstance(incoming_key, str) and incoming_key.strip():
+            merged_tr["api_key"] = incoming_key.strip()[:200]
+        else:
+            merged_tr["api_key"] = local_tr.get("api_key", "")
+        merged["translate"] = merged_tr
+    for key, value in settings_data.items():
+        if key != "translate":
+            merged[key] = value
+    _write_json_atomic(_settings_path(), merged)
     if active():
         conn = _connect()
         try:
             with conn:
-                for key, value in settings_data.items():
+                for key, value in merged.items():
                     conn.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)",
                                  (str(key), _j(value, "null")))
         finally:

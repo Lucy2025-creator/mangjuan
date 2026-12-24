@@ -133,6 +133,9 @@
   let currentTag = '为你推荐';
   let currentLang = 'all';
   let recommendSeq = 0;
+  // alpha.16：最后一批成功渲染的推荐兜底；快切 tag 时最新请求失败/空响应，
+  // 不再把骨架屏或空态留在界面上，而是回退到上一批可用卡片。
+  let lastGood = null;
   // alpha.14：内存 + localStorage SWR 双层缓存，同 key 并发请求去重；命中先渲染后台再刷新。
   const localRecCache = new Map();
   const inflight = new Map();
@@ -238,6 +241,7 @@
       grid.replaceChildren(el('p', 'discover-empty', '这个标签暂时取不到推荐，换一个试试。'));
       return;
     }
+    lastGood = payload;
     grid.replaceChildren(...items.map(item => {
       const card = el('article', 'recommend-card');
       const cover = el('div', 'rc-cover');
@@ -354,11 +358,19 @@
       }
       if (tag !== PERSONAL_TAG) window.MjAchievements?.record?.('tag');
     } catch {
-      if (seq === recommendSeq && !grid.querySelector('.recommend-card')) {
-        grid.replaceChildren(el('p', 'discover-empty', '推荐服务暂时不可用，稍后再试。'));
+      if (seq === recommendSeq) {
+        // 最新一批失败：优先回退上一批成功卡片；没有历史兜底时才放空态。
+        if (lastGood) renderRecommend(lastGood);
+        else if (!grid.querySelector('.recommend-card')) {
+          grid.replaceChildren(el('p', 'discover-empty', '推荐服务暂时不可用，稍后再试。'));
+        }
       }
     } finally {
-      if (seq === recommendSeq) grid.classList.remove('loading');
+      if (seq === recommendSeq) {
+        grid.classList.remove('loading');
+        // 双响应都为空且无历史兜底时，避免骨架屏残留。
+        if (!grid.querySelector('article.recommend-card') && lastGood) renderRecommend(lastGood);
+      }
     }
   }
 

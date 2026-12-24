@@ -832,6 +832,9 @@ public class MainActivity extends Activity {
             web.goBack();
         } else {
             BootLog.stage(this, "back: finish");
+            // 首页无浏览历史，用户主动按返回退出：这是正常退出而非崩溃/强杀。
+            // 清掉 running 标记，避免下次启动被恢复页误判成“上次没正常完成”。
+            App.clearRunning(this);
             super.onBackPressed();
         }
     }

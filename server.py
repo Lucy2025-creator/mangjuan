@@ -4372,7 +4372,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/account/lan/pair":
                 return self.json(account.pair_device(
                     str(body.get("payload") or ""), str(body.get("code") or ""),
-                    str(body.get("host") or ""), int(body.get("port") or 0)))
+                    str(body.get("host") or ""), self._arg_int(body, "port", 0, 0, 65535)))
             if path == "/api/account/lan/sync":
                 choices = body.get("choices") if isinstance(body.get("choices"), dict) else None
                 policy = str(body.get("conflict_policy") or "last_write_wins")
@@ -4613,8 +4613,8 @@ class Handler(BaseHTTPRequestHandler):
         source, url = str(body.get("source", "")), str(body.get("url", ""))
         pages = body.get("pages")
         if not isinstance(pages, list):
-            start = int(body.get("from", 0))
-            stop = int(body.get("to", start + 6))
+            start = self._arg_int(body, "from", 0, 0, 10 ** 6)
+            stop = self._arg_int(body, "to", start + 6, 0, 10 ** 6)
             pages = list(range(max(0, start), min(stop, start + 60)))
         try:
             state = t.prefetch_pages(key, pages, source=source, url=url, language=language)
@@ -4659,19 +4659,25 @@ class Handler(BaseHTTPRequestHandler):
         self.json(result, 200 if result.get("ok") else 200)
 
     def settings(self, args, body):
-        """个人设置：GET 读、POST 存；顺带把翻译后端的连通性探一次。"""
+        """个人设置：GET 读、POST 存；顺带把翻译后端的连通性探一次。
+
+        对外响应一律走 ``prefs.public_view``：translate 密钥脱敏为 set 标志 + 掩码，
+        不回吐明文 api_key；保存时缺省/掩码/空占位保留原密钥，显式清除走 null 或
+        clear_api_key 标志。
+        """
         if self.command == "POST":
             if not isinstance(body, dict):
                 return self.json({"error": "设置格式无效"}, 400)
             previous = set(prefs.load()["search"].get("preferred") or [])
             try:
-                saved = prefs.save(body)
+                prefs.save(body)
             except (ValueError, OSError) as exc:
                 return self.json({"error": f"保存失败：{exc}"}, 400)
-            if set(saved["search"].get("preferred") or []) != previous:
+            if set(prefs.load()["search"].get("preferred") or []) != previous:
                 invalidate_recommend(all_sources=True)
-            return self.json({"ok": True, "settings": saved, "translate": self.translate_state()})
-        current = prefs.load()
+            return self.json({"ok": True, "settings": prefs.public_view(),
+                               "translate": self.translate_state()})
+        current = prefs.public_view()
         if args.get("probe") != "0":
             current = {**current, "translate": {**current["translate"], "state": self.translate_state()}}
         return self.json(current)

@@ -100,7 +100,10 @@ class Alpha15AliasExpansion(unittest.TestCase):
 
     def test_existing_alias_kept(self):
         self.assertEqual(sr.matching_alias("脑洞学生会")["zh"], "脑洞学生会")
-        self.assertEqual(sr.matching_alias("Student Council's Pet")["zh"], "脑洞学生会")
+        # alpha.16 核对：旧误挂的 "The Student Council's Pet" 与本作无关，已剔除；
+        # 官方英文名 Even the Student Council Has Its Holes! 归并同组。
+        self.assertEqual(sr.matching_alias("Even the Student Council Has Its Holes!")["zh"],
+                         "脑洞学生会")
 
 
 class GateBaselineNotRegressed(unittest.TestCase):

@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--bg:#141719;--panel:#1b2123;--panel-2:#222b2c;--line:#343e40;--text:#edf1ed;--muted:#b1c0bd;--accent:#adddc6;--accent-dim:#243b33;--purple:#bbadff;--sans:var(--ui-font,Inter,'Microsoft YaHei UI',system-ui,sans-serif);--mono:'Space Mono',monospace}
 *{box-sizing:border-box}
-html{min-width:360px;scroll-behavior:smooth}
+html{min-width:320px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55}
 .topbar{height:66px;min-height:66px;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding-left:max(30px,calc((100vw - 1320px)/2));padding-right:max(30px,calc((100vw - 1320px)/2));}
 .wordmark{text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:16px}

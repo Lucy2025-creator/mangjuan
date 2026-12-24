@@ -155,8 +155,25 @@ def _default_config(
     }
 
 
+#: CJK 兼容表意文字区 presentation-form 标点（FE10-FE14、FE19）归一到标准中文标点。
+#: 7B 模型偶尔把逗号/句号/省略号输出成兼容字形，直接显示会露出怪符号；不改动汉字与原意。
+_PRESENTATION_PUNCT = {
+    "\uFE10": "，",  # ︐ presentation comma
+    "\uFE11": "，",  # ︑ presentation comma
+    "\uFE12": "。",  # ︒ full stop
+    "\uFE13": "：",  # ︓ presentation colon
+    "\uFE14": "；",  # ︔ presentation semicolon
+    "\uFE19": "…",   # ︙ presentation ellipsis
+}
+
+
+def _normalize_punctuation(text: str) -> str:
+    """把兼容 presentation-form 标点替换为标准中文标点；其余字符原样保留。"""
+    return "".join(_PRESENTATION_PUNCT.get(ch, ch) for ch in text)
+
+
 def _clean_translation_text(text: str) -> str:
-    """清理上游译文里的换行标记。
+    """清理上游译文里的换行标记与异常标点。
 
     MTU 使用 ``[BR]`` / ``<br>`` 控制气泡内断行；漫卷阅读器使用自动换行，
     直接显示会露出标记。中文等无空格语言直接拼接，拉丁字母/数字间补一个空格。
@@ -164,7 +181,11 @@ def _clean_translation_text(text: str) -> str:
     cleaned = re.sub(r"(?i)<br\s*/?>", "\n", str(text))
     cleaned = re.sub(r"\[BR\]", "\n", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"(?<=[A-Za-z0-9])\n(?=[A-Za-z0-9])", " ", cleaned)
-    return cleaned.replace("\n", "").strip()
+    cleaned = _normalize_punctuation(cleaned.replace("\n", ""))
+    # 省略号归一后折叠连续重复的句号/省略号，避免模型把句末标点重复放大。
+    cleaned = re.sub(r"。{2,}", "。", cleaned)
+    cleaned = re.sub(r"…{2,}", "…", cleaned)
+    return cleaned.strip()
 
 
 def _extract_bbox(region: dict[str, Any]) -> Optional[tuple[float, float, float, float]]:

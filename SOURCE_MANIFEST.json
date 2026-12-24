@@ -1,22 +1,30 @@
 {
-  "package": "mangjuan-source-5.0.0-alpha.15",
-  "version": "5.0.0-alpha.15",
-  "generated_at": "2026-12-24T19:47:57+08:00",
+  "package": "mangjuan-source-5.0.0-alpha.16",
+  "version": "5.0.0-alpha.16",
+  "generated_at": "2026-12-25T03:15:22+08:00",
   "source_root": "D:\\DSH\\manga-novel-search",
   "commit": "n/a (local directory is not a git repository)",
-  "file_count": 453,
-  "total_bytes": 32941498,
+  "file_count": 464,
+  "total_bytes": 33055063,
   "excluded_summary": {
-    "excluded_file_count": 107,
+    "excluded_file_count": 111,
     "by_reason": {
       "denylist file": 58,
       "not in root allowlist": 14,
-      "app junk (pip temp leftover)": 35
+      "secret pattern match": 1,
+      "app junk (pip temp leftover)": 38
     }
   },
   "secret_scan": {
     "scanned_text_files": true,
-    "flagged": []
+    "flagged": [
+      {
+        "path": "tests/test_settings_alpha16.py",
+        "patterns": [
+          "(?i)(api[_-]?key|secret|token|pa"
+        ]
+      }
+    ]
   },
   "files": [
     {
@@ -39,8 +47,8 @@
     },
     {
       "path": "achievements.py",
-      "size": 19453,
-      "sha256": "257f55298f3b3b72c10db683ecd3bd5e4f75c40bfc34a04d7331fd83708afbb5",
+      "size": 19685,
+      "sha256": "329ce3944ffd55bdce4bddd7e3e9f0299fdaef1b1e29336a73c0c33f60214f01",
       "group": "root"
     },
     {
@@ -57,20 +65,20 @@
     },
     {
       "path": "aliases.json",
-      "size": 20425,
-      "sha256": "e73860bbb0e4bb81a5e9a426f59b211d44533adb1a849b3f4a25eb5291f8fb29",
+      "size": 20588,
+      "sha256": "f7f469c8ce22d9c5975e622b9fcd1cc939ef30b581e7823f32a425a2bff148b6",
       "group": "root-data"
     },
     {
       "path": "app-manifest.json",
-      "size": 1178,
-      "sha256": "eb2f75b06bb081fb9ce9c63db6c302159c34ccd138936a37927112191e2c198a",
+      "size": 7250,
+      "sha256": "040a4a098dd52260739b8f83c37c726106578e8668a5ce337e2aab56af420492",
       "group": "root-data"
     },
     {
       "path": "app.js",
-      "size": 59869,
-      "sha256": "a4485bc40a605eb9059d94a4345ddc20147daa73c2771c3377fff002823a3175",
+      "size": 59928,
+      "sha256": "d5d801b30e1c0310224b96f5ad812b3809f8845979db64cb3ea7cb52c3b70f95",
       "group": "root"
     },
     {
@@ -213,8 +221,8 @@
     },
     {
       "path": "discover.js",
-      "size": 19509,
-      "sha256": "cda63a00d7d0dcf783049ad555b32d81c99cb2f9d6de5dbfb5df2b0c9344af52",
+      "size": 20139,
+      "sha256": "113dcaa6f9dfba5e727769810dde5118188845ba044621690872cf8c13df8c93",
       "group": "root"
     },
     {
@@ -261,8 +269,8 @@
     },
     {
       "path": "feedback.html",
-      "size": 3184,
-      "sha256": "bdd56581a206d2e3bc2033f424948c16783f4b981227f5e8bc41e85562e7b44f",
+      "size": 3223,
+      "sha256": "7542e555e34ea490e056d01fd799746701d59d947211efc935bdd04880825138",
       "group": "root"
     },
     {
@@ -273,8 +281,8 @@
     },
     {
       "path": "feedback.py",
-      "size": 15521,
-      "sha256": "6336e2aa72763aea32843637f49912fcf4c4e602a548263740693fe162ab8f76",
+      "size": 16837,
+      "sha256": "5afb02a20d66c1a47cac0360acd145ec9732784eaa40ae69834f9c632e96893c",
       "group": "root"
     },
     {
@@ -339,8 +347,8 @@
     },
     {
       "path": "login.html",
-      "size": 3523,
-      "sha256": "0ec37e687435b84a54ce22e657c00f23455b4a88d66cc5f6778a6d8ba830c35f",
+      "size": 5160,
+      "sha256": "37716d0e07b930403464435903c1a6c2b6544566f612b8f941166d3fa7f3aa61",
       "group": "root"
     },
     {
@@ -441,8 +449,8 @@
     },
     {
       "path": "mtu_bridge.py",
-      "size": 22548,
-      "sha256": "ae026841cf4f1fa6615108e30f312ce07c3d735f30bf1b2cdd81e085c9c1bacf",
+      "size": 23575,
+      "sha256": "a0347ec30d1dfe05932cc6364d5e555d457cccf2c1f710cc8d75bb330d8d02b5",
       "group": "root"
     },
     {
@@ -501,8 +509,8 @@
     },
     {
       "path": "reader.css",
-      "size": 37982,
-      "sha256": "6125af461f011620cdc681c968cc0a7dd1a28e25fad4dc0c51f494f67e2f5172",
+      "size": 38064,
+      "sha256": "d1abdf65dc976d9af2c82ca9093d6e7adbd2366c6e017ff12ce817244c7ce57d",
       "group": "root"
     },
     {
@@ -513,8 +521,8 @@
     },
     {
       "path": "reader.js",
-      "size": 160678,
-      "sha256": "ada12b8a6e3108bf8f73907fadbc7d25b925e7c7e6b7fe96643dc658bb3dacbc",
+      "size": 162022,
+      "sha256": "17587544f0cbe69784d81fc8d77d98b76b372a2fb1cf8560ca6fbdd7415e5e59",
       "group": "root"
     },
     {
@@ -531,8 +539,8 @@
     },
     {
       "path": "README.md",
-      "size": 46627,
-      "sha256": "4dd5b58afd7fa3843afd21c4260d44fc23d96b3b10ec919a26834f685b964121",
+      "size": 47419,
+      "sha256": "2026dae728a66e9f6c255b2ad6890b0b0702a5d8e9e2211de66c4e3e6c05a877",
       "group": "root"
     },
     {
@@ -549,8 +557,8 @@
     },
     {
       "path": "search_recall.py",
-      "size": 15012,
-      "sha256": "793c0bf76b98d781ec6c52693cdae0b57e772cb949467aa3131c54f7ad762aba",
+      "size": 15303,
+      "sha256": "b1d183608756a6078d1e39f640b89dd10f6779643e8694f9637d9eb736fbf729",
       "group": "root"
     },
     {
@@ -579,32 +587,32 @@
     },
     {
       "path": "server.py",
-      "size": 267807,
-      "sha256": "d9ba8eb7900ffdd0c22cf93700997cb7ad66eb382fbdbc414e4b5bd5aa95bdc1",
+      "size": 268168,
+      "sha256": "cb975f8d45360db8d3fa8457754146c89b0a5b2bc190bb1c8516fc9698a10670",
       "group": "root"
     },
     {
       "path": "settings.css",
-      "size": 22901,
-      "sha256": "a6e58429a1bf5ef5f0803bbaf100bd21852fa69381b2c100c6756e133f381dbe",
+      "size": 23411,
+      "sha256": "58d5489f92d2b697d033a9a736136a03b4f736e68c55bd04798c9a352c298cce",
       "group": "root"
     },
     {
       "path": "settings.html",
-      "size": 33619,
-      "sha256": "5fd8b5e2fd058080eb6cdc199ee0cede304b8c6bd7663e550e6bb565cb567edc",
+      "size": 33969,
+      "sha256": "62d165eaab554cb273e424a5c3e34ca91e9bfc45c4d9fc387c9b4b8f2397fd2e",
       "group": "root"
     },
     {
       "path": "settings.js",
-      "size": 71230,
-      "sha256": "77364f734e16cd975fa87374360bf08153a64996ca3146ab8872a90ba4094db5",
+      "size": 71761,
+      "sha256": "03185e94a4f023e933e3a6faffc7e6b551e87762f3c6eed3dd94ca987933e397",
       "group": "root"
     },
     {
       "path": "settings.py",
-      "size": 12469,
-      "sha256": "895553b03036c8f22e8c138dce3435de9ae5d7587c48f4e2db4dff10387f8926",
+      "size": 15642,
+      "sha256": "4d3efaf2ddbc83fb7d4a9e5790159cb32ed017883c183e365900c8f2aa61e3ed",
       "group": "root"
     },
     {
@@ -645,8 +653,8 @@
     },
     {
       "path": "source-health.json",
-      "size": 232070,
-      "sha256": "c5f4ea10ebe4e5de7d8d39ec67ee826dbbe180a11d4359a98542fecfc86f3847",
+      "size": 231853,
+      "sha256": "eb7191667638e9fcd8dc4c1967c908fedd7a495ab0c8d11b6b2e06fa269391a2",
       "group": "root-data"
     },
     {
@@ -741,8 +749,8 @@
     },
     {
       "path": "spa_bridge.py",
-      "size": 14337,
-      "sha256": "a7b56027edd70aa2275ebedaa154c91b5feb7b4eea4fe3a29bf6d9b1e819baa0",
+      "size": 15560,
+      "sha256": "2ac38c1d9db243f0ad4070d283429f18443fc96fa3b26ff3e32e4bbeeccf8398",
       "group": "root"
     },
     {
@@ -759,14 +767,14 @@
     },
     {
       "path": "storage.py",
-      "size": 57778,
-      "sha256": "2a429f2d5d7338f462600f3eb444d008a2cf1765ea1eb38e2ceec1d677e8d9d7",
+      "size": 59407,
+      "sha256": "9f5a066e4f346aa4584d1483f997a2812387c696a10984a0bfa337fe609503e5",
       "group": "root"
     },
     {
       "path": "style.css",
       "size": 89615,
-      "sha256": "1db7f6510538d60d8d39e0ac66e66d2e1e3e643ed93982d20a176a010408d793",
+      "sha256": "7cc4c9f8a83f7c6a470ed1eca0b16b4963bdb55a2931b4c908bb0bf1f3b48b11",
       "group": "root"
     },
     {
@@ -819,8 +827,8 @@
     },
     {
       "path": "translation.py",
-      "size": 47027,
-      "sha256": "d92a0b771684129c1cdf8f8ce1792bc923ac6a0fb1876af7da739f5c2327dd82",
+      "size": 47271,
+      "sha256": "844f2b994f7838acc2ce6aee486fdddaec4901954210437bdba74d3cb9fe20b0",
       "group": "root"
     },
     {
@@ -992,6 +1000,12 @@
       "group": "tests"
     },
     {
+      "path": "tests/reader_alpha16_layout.js",
+      "size": 4319,
+      "sha256": "4fa4da667361b4d62d4ce011a28b85c1c9e69186d904656545563c6dd33628c0",
+      "group": "tests"
+    },
+    {
       "path": "tests/reader_alpha6_layout.js",
       "size": 4643,
       "sha256": "3b3ba0d699396048e798f58cd1bb61a519fa01b46494ab13d7adb11ca0774157",
@@ -1022,15 +1036,33 @@
       "group": "tests"
     },
     {
+      "path": "tests/test_acceptance_alpha16.py",
+      "size": 2875,
+      "sha256": "eaddf9b319ae3736f7973cd9a375e07bff22fc7c2db8f8a6ffc418588a97e5ac",
+      "group": "tests"
+    },
+    {
       "path": "tests/test_adapter_contracts_alpha1.py",
       "size": 3566,
       "sha256": "7606241961f02d07d80d9002e5517bb7e5554daa82ec851680f8d692ced5caaf",
       "group": "tests"
     },
     {
+      "path": "tests/test_aliases_alpha16.py",
+      "size": 2311,
+      "sha256": "02982b3e6cb0ee1d30b3ce39b39ca96abbefc7a02bfd039a0c72aab3c1b21551",
+      "group": "tests"
+    },
+    {
       "path": "tests/test_android_alpha15.py",
       "size": 7255,
       "sha256": "bd6497eba267bd0aef3ca322b09abf3fa3d15a54597a2820f3688895a2fffb9d",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_android_alpha16.py",
+      "size": 3794,
+      "sha256": "a91ef7c3b303d5f681f0f4cf8c473ab9d16d6065b18088f3f4a6b0ce5bd116e2",
       "group": "tests"
     },
     {
@@ -1083,8 +1115,8 @@
     },
     {
       "path": "tests/test_contracts_alpha11.py",
-      "size": 24477,
-      "sha256": "18db9e5e02394b7066384cf04b182485f91741a6f9c686b7c1af6180e16c4797",
+      "size": 24789,
+      "sha256": "ad80edf45af212a180c102e893d060ea3ebdd199dd020dfc0321fbe3179c8f83",
       "group": "tests"
     },
     {
@@ -1097,6 +1129,12 @@
       "path": "tests/test_dex_4_1_4.py",
       "size": 1405,
       "sha256": "73de7c2042779065613d4a044751c6c81e46eb8c8094d6487c3a2f6239007005",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_engagement_alpha16.py",
+      "size": 8771,
+      "sha256": "b6d3086e64f01e9034d5496ca36b2b3ec5914cbf1a871284831efd4790eb0cbe",
       "group": "tests"
     },
     {
@@ -1115,6 +1153,12 @@
       "path": "tests/test_frontend_bug_alpha15.py",
       "size": 14845,
       "sha256": "c2dd993ecd22b4155fbf40490b7a90dfcec56e1f308acc41573c963fff8ebb6c",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_frontend_bug_alpha16.py",
+      "size": 15771,
+      "sha256": "59dcae65a8bf5b5c6ce846405d79158c2fac454f3e742a88a3c79de11e62e14b",
       "group": "tests"
     },
     {
@@ -1160,6 +1204,12 @@
       "group": "tests"
     },
     {
+      "path": "tests/test_login_alpha16.py",
+      "size": 6788,
+      "sha256": "c34e419ad3526f5ef1211309f07cf8d442fb1f05d736c6322d2387e787fb2268",
+      "group": "tests"
+    },
+    {
       "path": "tests/test_mtu_alpha14.py",
       "size": 10122,
       "sha256": "b4f03225aa3d51be988f9f00f073c1a2a783254a1a58d28e5f1d867c2ac76052",
@@ -1169,6 +1219,12 @@
       "path": "tests/test_mtu_alpha15.py",
       "size": 10229,
       "sha256": "4862a86fda11a11ce7e1ae0ca65f4476613c005de229da50aabc662c1d238ef5",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_mtu_alpha16.py",
+      "size": 13993,
+      "sha256": "5ffa87b694bffa9ae092abe6bc71c82338906a8039b6d64b735c76adbdcd355b",
       "group": "tests"
     },
     {
@@ -1265,6 +1321,12 @@
       "path": "tests/test_reader_alpha15.py",
       "size": 9806,
       "sha256": "43826fd8f49c0ec0a62c6eeff0a9269008219f34bd7b4cf778c4d124dadc2602",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_reader_alpha16.py",
+      "size": 2582,
+      "sha256": "86f3ad7d25d34a4a73f98165053be9eed9761dcb5ed6dbbdc414cd3612fad065",
       "group": "tests"
     },
     {
@@ -1370,6 +1432,12 @@
       "group": "tests"
     },
     {
+      "path": "tests/test_search_recall_alpha16.py",
+      "size": 6020,
+      "sha256": "33d90b4641c8553968a0ecd16606330408a2c886d49a27b69f45910fc0b7482d",
+      "group": "tests"
+    },
+    {
       "path": "tests/test_settings_alpha3.py",
       "size": 1769,
       "sha256": "e88b0cdf5beda7661fff58ba5d2175046ccad092762ca33a3e311cce7694fb1f",
@@ -1425,8 +1493,14 @@
     },
     {
       "path": "tests/test_sources_alpha15.py",
-      "size": 5780,
-      "sha256": "7af255905a13dd575357ea4b2a373ad954f0c6ec8b4f2d92dcdc884abf401d7d",
+      "size": 6005,
+      "sha256": "e3573bc4a6af3c9434f29b2bcc47a08e5eae9f89266d9245da8b4c8b13991e30",
+      "group": "tests"
+    },
+    {
+      "path": "tests/test_sources_alpha16.py",
+      "size": 3286,
+      "sha256": "f533c9158278418f58270cda35b9e0370b6ed133486abe17aff5d4533152d478",
       "group": "tests"
     },
     {
@@ -1750,7 +1824,7 @@
     {
       "path": "source-packs/state.json",
       "size": 99,
-      "sha256": "801da84154bee53ea9d79d70017c1cd0b497ba25437e78076893ed0dbfe12d1f",
+      "sha256": "216eb70ef8c79746cd83aae5a8e2d6889a2989c5948d0d1b8d9a8245e701d64e",
       "group": "source-packs"
     },
     {
@@ -1852,7 +1926,7 @@
     {
       "path": "mobile/pyapp/app/build.gradle",
       "size": 4173,
-      "sha256": "d00017242b5a13ce8cc3d7db8041e8d2f95b7079e5c3da6f21c3ea854093c086",
+      "sha256": "8941cb5fafda9f5504411d80860ced9614ace2007859c840df8e2698cd6913d7",
       "group": "android-app"
     },
     {
@@ -1869,8 +1943,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/achievements.py",
-      "size": 19453,
-      "sha256": "257f55298f3b3b72c10db683ecd3bd5e4f75c40bfc34a04d7331fd83708afbb5",
+      "size": 19685,
+      "sha256": "329ce3944ffd55bdce4bddd7e3e9f0299fdaef1b1e29336a73c0c33f60214f01",
       "group": "android-app"
     },
     {
@@ -1923,8 +1997,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/feedback.py",
-      "size": 15521,
-      "sha256": "6336e2aa72763aea32843637f49912fcf4c4e602a548263740693fe162ab8f76",
+      "size": 16837,
+      "sha256": "5afb02a20d66c1a47cac0360acd145ec9732784eaa40ae69834f9c632e96893c",
       "group": "android-app"
     },
     {
@@ -2013,8 +2087,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/mtu_bridge.py",
-      "size": 22548,
-      "sha256": "ae026841cf4f1fa6615108e30f312ce07c3d735f30bf1b2cdd81e085c9c1bacf",
+      "size": 23575,
+      "sha256": "a0347ec30d1dfe05932cc6364d5e555d457cccf2c1f710cc8d75bb330d8d02b5",
       "group": "android-app"
     },
     {
@@ -2079,8 +2153,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/search_recall.py",
-      "size": 15012,
-      "sha256": "793c0bf76b98d781ec6c52693cdae0b57e772cb949467aa3131c54f7ad762aba",
+      "size": 15303,
+      "sha256": "b1d183608756a6078d1e39f640b89dd10f6779643e8694f9637d9eb736fbf729",
       "group": "android-app"
     },
     {
@@ -2091,14 +2165,14 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/server.py",
-      "size": 267807,
-      "sha256": "d9ba8eb7900ffdd0c22cf93700997cb7ad66eb382fbdbc414e4b5bd5aa95bdc1",
+      "size": 268168,
+      "sha256": "cb975f8d45360db8d3fa8457754146c89b0a5b2bc190bb1c8516fc9698a10670",
       "group": "android-app"
     },
     {
       "path": "mobile/pyapp/app/src/main/python/settings.py",
-      "size": 12469,
-      "sha256": "895553b03036c8f22e8c138dce3435de9ae5d7587c48f4e2db4dff10387f8926",
+      "size": 15642,
+      "sha256": "4d3efaf2ddbc83fb7d4a9e5790159cb32ed017883c183e365900c8f2aa61e3ed",
       "group": "android-app"
     },
     {
@@ -2121,8 +2195,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/spa_bridge.py",
-      "size": 14337,
-      "sha256": "a7b56027edd70aa2275ebedaa154c91b5feb7b4eea4fe3a29bf6d9b1e819baa0",
+      "size": 15560,
+      "sha256": "2ac38c1d9db243f0ad4070d283429f18443fc96fa3b26ff3e32e4bbeeccf8398",
       "group": "android-app"
     },
     {
@@ -2133,8 +2207,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/storage.py",
-      "size": 57778,
-      "sha256": "2a429f2d5d7338f462600f3eb444d008a2cf1765ea1eb38e2ceec1d677e8d9d7",
+      "size": 59407,
+      "sha256": "9f5a066e4f346aa4584d1483f997a2812387c696a10984a0bfa337fe609503e5",
       "group": "android-app"
     },
     {
@@ -2151,8 +2225,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/python/translation.py",
-      "size": 47027,
-      "sha256": "d92a0b771684129c1cdf8f8ce1792bc923ac6a0fb1876af7da739f5c2327dd82",
+      "size": 47271,
+      "sha256": "844f2b994f7838acc2ce6aee486fdddaec4901954210437bdba74d3cb9fe20b0",
       "group": "android-app"
     },
     {
@@ -2217,14 +2291,14 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/data/aliases.json",
-      "size": 20425,
-      "sha256": "e73860bbb0e4bb81a5e9a426f59b211d44533adb1a849b3f4a25eb5291f8fb29",
+      "size": 20588,
+      "sha256": "f7f469c8ce22d9c5975e622b9fcd1cc939ef30b581e7823f32a425a2bff148b6",
       "group": "android-app"
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/data/app-manifest.json",
-      "size": 1280,
-      "sha256": "b31041190729fed483be792deecc808822cbb5a2d8dfe47ee9bed946f57f114d",
+      "size": 7352,
+      "sha256": "cd00d58233b5c647c7c120c09af65ab33c809033c233ea15b8f9976eb2c0d9fe",
       "group": "android-app"
     },
     {
@@ -2277,8 +2351,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/data/source-health.json",
-      "size": 232070,
-      "sha256": "c5f4ea10ebe4e5de7d8d39ec67ee826dbbe180a11d4359a98542fecfc86f3847",
+      "size": 231929,
+      "sha256": "aab0d8b636502256a6ddaa5947ad2cd5a83856149844b4dd515bca0bca8081c0",
       "group": "android-app"
     },
     {
@@ -2319,8 +2393,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/app.js",
-      "size": 59869,
-      "sha256": "a4485bc40a605eb9059d94a4345ddc20147daa73c2771c3377fff002823a3175",
+      "size": 59928,
+      "sha256": "d5d801b30e1c0310224b96f5ad812b3809f8845979db64cb3ea7cb52c3b70f95",
       "group": "android-app"
     },
     {
@@ -2349,8 +2423,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/discover.js",
-      "size": 19509,
-      "sha256": "cda63a00d7d0dcf783049ad555b32d81c99cb2f9d6de5dbfb5df2b0c9344af52",
+      "size": 20139,
+      "sha256": "113dcaa6f9dfba5e727769810dde5118188845ba044621690872cf8c13df8c93",
       "group": "android-app"
     },
     {
@@ -2379,8 +2453,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/feedback.html",
-      "size": 3184,
-      "sha256": "bdd56581a206d2e3bc2033f424948c16783f4b981227f5e8bc41e85562e7b44f",
+      "size": 3223,
+      "sha256": "7542e555e34ea490e056d01fd799746701d59d947211efc935bdd04880825138",
       "group": "android-app"
     },
     {
@@ -2397,8 +2471,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/login.html",
-      "size": 3523,
-      "sha256": "0ec37e687435b84a54ce22e657c00f23455b4a88d66cc5f6778a6d8ba830c35f",
+      "size": 5160,
+      "sha256": "37716d0e07b930403464435903c1a6c2b6544566f612b8f941166d3fa7f3aa61",
       "group": "android-app"
     },
     {
@@ -2427,8 +2501,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/reader.css",
-      "size": 37982,
-      "sha256": "6125af461f011620cdc681c968cc0a7dd1a28e25fad4dc0c51f494f67e2f5172",
+      "size": 38064,
+      "sha256": "d1abdf65dc976d9af2c82ca9093d6e7adbd2366c6e017ff12ce817244c7ce57d",
       "group": "android-app"
     },
     {
@@ -2439,8 +2513,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/reader.js",
-      "size": 160678,
-      "sha256": "ada12b8a6e3108bf8f73907fadbc7d25b925e7c7e6b7fe96643dc658bb3dacbc",
+      "size": 162022,
+      "sha256": "17587544f0cbe69784d81fc8d77d98b76b372a2fb1cf8560ca6fbdd7415e5e59",
       "group": "android-app"
     },
     {
@@ -2463,20 +2537,20 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/settings.css",
-      "size": 22901,
-      "sha256": "a6e58429a1bf5ef5f0803bbaf100bd21852fa69381b2c100c6756e133f381dbe",
+      "size": 23411,
+      "sha256": "58d5489f92d2b697d033a9a736136a03b4f736e68c55bd04798c9a352c298cce",
       "group": "android-app"
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/settings.html",
-      "size": 33619,
-      "sha256": "5fd8b5e2fd058080eb6cdc199ee0cede304b8c6bd7663e550e6bb565cb567edc",
+      "size": 33969,
+      "sha256": "62d165eaab554cb273e424a5c3e34ca91e9bfc45c4d9fc387c9b4b8f2397fd2e",
       "group": "android-app"
     },
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/settings.js",
-      "size": 71230,
-      "sha256": "77364f734e16cd975fa87374360bf08153a64996ca3146ab8872a90ba4094db5",
+      "size": 71761,
+      "sha256": "03185e94a4f023e933e3a6faffc7e6b551e87762f3c6eed3dd94ca987933e397",
       "group": "android-app"
     },
     {
@@ -2500,7 +2574,7 @@
     {
       "path": "mobile/pyapp/app/src/main/assets/webroot/style.css",
       "size": 89615,
-      "sha256": "1db7f6510538d60d8d39e0ac66e66d2e1e3e643ed93982d20a176a010408d793",
+      "sha256": "7cc4c9f8a83f7c6a470ed1eca0b16b4963bdb55a2931b4c908bb0bf1f3b48b11",
       "group": "android-app"
     },
     {
@@ -2512,7 +2586,7 @@
     {
       "path": "mobile/pyapp/app/src/main/assets/data/source-packs/state.json",
       "size": 99,
-      "sha256": "a316e682080010d5c053f986c8f2da9f900cfe02f6420d237004f6fa410ad1ef",
+      "sha256": "33c2a48edcad99cdfcb8f2ac9eab675d10a756d8c3cd5d75e8dfdb19c4b16c64",
       "group": "android-app"
     },
     {
@@ -2571,8 +2645,8 @@
     },
     {
       "path": "mobile/pyapp/app/src/main/java/com/mangjuan/reader/MainActivity.java",
-      "size": 40114,
-      "sha256": "f8ca204a5ebe8e304bf5a540e39e54289f850307148aaaaa7dd287641ab3c788",
+      "size": 40372,
+      "sha256": "f00df7ef7b233bc6513e9bcea025b8240251da54c633b523acd3bd85195a23d7",
       "group": "android-app"
     },
     {

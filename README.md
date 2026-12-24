@@ -1,3 +1,5 @@
+## 当前版本：5.0.0-alpha.16（源码包 2026-12-25）
+
 # 漫卷 · Mangjuan
 
 > 面向漫画与轻小说的一站式聚合阅读器：多源搜索、严格可读来源、沉浸阅读、AI 视觉翻译、离线缓存与桌面 / Android 双端同步。
@@ -16,12 +18,14 @@
 
 ## 下载与快速开始
 
-当前版本：**5.0.0-alpha.15**（2026-12-24）
+当前版本：**5.0.0-alpha.16**（2026-12-25）
 
-- **Android APK**：[`mangjuan-5.0.0-alpha.15.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-5.0.0-alpha.15.apk)（versionCode 50015，arm64-v8a / x86_64）
-- **完整源码包**：[`mangjuan-source-5.0.0-alpha.15.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.15/mangjuan-source-5.0.0-alpha.15.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
-- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.15>
+- **Android APK**：[`mangjuan-5.0.0-alpha.16.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.16/mangjuan-5.0.0-alpha.16.apk)（versionCode 50016，arm64-v8a / x86_64）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.16.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.16/mangjuan-source-5.0.0-alpha.16.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.16>
 - **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
+
+本版重点：Android API36 早期返回误退根因修复与双机 M8 更新闭环（50015→50016→回滚，数据保留）；`/api/settings` 与导出包密钥脱敏；阅读器/打卡/搜索别名召回/前端 UI 根因修复；20 部严格验收 20/20（18 漫画 + 2 文本小说，补足多章抽检）；MTU 日/英/韩真实链路 31/31；全量 1278 tests passed。来源闸门 pass=true（1099/500/337/87，本轮无新增登记源，限制如实见路线图）；6 个登录站真实复测仍需用户本人合法账号；无真机，仍按 alpha.16 不宣称 beta.1。
 
 ### 桌面端运行
 
@@ -56,7 +60,7 @@ audit-loop/                   # 验收报告、路线图与发布证据
 
 ## 质量与路线
 
-- 当前基线：**1143 项测试通过**、固定 **20 部作品严格验收 20/20**、来源闸门（注册 1099 / 可搜索 500 / 严格可读 337 / 小说 87）通过、UI 与交互回归通过、API34 / API36 模拟器回归完成。
+- 当前基线：**1278 项测试通过（4 skipped）、4335 subtests**、固定 **20 部作品（18 漫画 + 2 文本小说）严格验收 20/20**、来源闸门（注册 1099 / 可搜索 500 / 严格可读 337 / 小说 87）通过、MTU 日/英/韩真实链路 6 页 31/31、UI 与交互回归通过、API34 / API36 模拟器 smoke 与 M8 本地镜像更新闭环通过。
 - 详细路线、阶段门槛与 Beta / 5.0 稳定目标见 [`audit-loop/ROADMAP-5.0.md`](audit-loop/ROADMAP-5.0.md)。
 - 当前仍为 alpha 版本：真机 OEM 兼容、真实站点登录后复测、正式签名切换与部分更新闭环仍在推进中，项目会持续按严格验收迭代。
 
@@ -364,3 +368,30 @@ python audit_coverage.py --kadokawa --per-period 2 --sample audit-kadokawa-sampl
 Comic Essay 剩余两部各有两张图的公开章节，四张均实际解码。以上抽样只核验能开始阅读，完整章节和卷册的覆盖仍需逐项核验。[Comic Essay 逐项结果](audit-essay-results.json)
 
 
+
+
+## 源码包项目结构
+
+```
+mangjuan-source-<version>/
+├── server.py / *.py            # 桌面后端与来源适配器
+├── *.html / *.js / *.css       # 桌面 Web 前端
+├── requirements.txt            # 桌面端 Python 依赖
+├── app-manifest.json           # 远端更新清单（版本 / 下载地址 / 摘要）
+├── sources-extra*.json         # 来源快照与附加源配置
+├── aliases.json / manga-sources.json / catalog.json.gz  # 来源索引快照
+├── docs/                       # 发布签名 / 构建链文档
+├── scripts/                    # 打包 / 校验 / 签名 / 清理发布脚本
+├── tests/                      # 单元与契约测试
+├── source-packs/               # 来源包适配器与配置
+├── mobile/
+│   ├── pyapp/                  # Android Gradle 工程（Java + Chaquopy Python）
+│   │   ├── app/src/main/java/  # 原生外壳 / 安全桥 / 更新检查
+│   │   ├── app/src/main/python/  # 内嵌 Python 后端
+│   │   └── app/src/main/assets/  # 内嵌 Web 资源与数据快照
+│   ├── python-wheels/          # 离线纯 Python 依赖 wheels
+│   └── tools/debug.keystore    # 仅 alpha 复现签名用调试证书（生产禁用）
+├── BUILDING.md                 # 构建 / 复现 / 签名说明
+├── LICENSE                     # MIT License
+└── SOURCE_MANIFEST.json        # 文件清单、大小、SHA-256、排除摘要
+```

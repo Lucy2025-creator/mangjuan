@@ -1008,17 +1008,19 @@ function setPage(index) {
   $('translate-other').hidden = end === currentPage;
   if (translationPage > end || translationPage < currentPage) translationPage = currentPage;
   updatePager();
-  $('scrub').value = currentPage + 1;
-  $('jump-page').value = currentPage + 1;
-  $('page-number').value = `${currentPage === end ? currentPage + 1 : (currentPage + 1) + '–' + (end + 1)} / ${chapter.count}`;
+  $('scrub').value = total > 0 ? currentPage + 1 : 0;
+  $('jump-page').value = total > 0 ? currentPage + 1 : 0;
+  $('page-number').value = total > 0
+    ? `${currentPage === end ? currentPage + 1 : (currentPage + 1) + '–' + (end + 1)} / ${total}`
+    : '0 / 0';
   const bar = $('page-progress');
   if (bar) {
-    const ratio = chapter.count > 1 ? (end + 1) / chapter.count : 0;
-    bar.hidden = chapter.mode !== 'image' || chapter.count < 2;
+    const ratio = total > 1 ? (end + 1) / total : 0;
+    bar.hidden = chapter.mode !== 'image' || total < 2;
     $('page-progress-fill').style.width = `${Math.min(100, Math.max(0, ratio * 100)).toFixed(2)}%`;
   }
   const sidePos = $('side-nav-pos');
-  if (sidePos) sidePos.textContent = `${currentPage + 1}/${chapter.count}`;
+  if (sidePos) sidePos.textContent = total > 0 ? `${currentPage + 1}/${total}` : '0/0';
   setting(chapter.id, currentPage);
   if (oldPage !== currentPage) {
     translationPage = currentPage;
@@ -1038,9 +1040,11 @@ function spreadEnd(index = currentPage) {
 }
 
 function updatePager() {
+  const total = Math.max(0, chapter.count || 0);
+  const nextEdge = total <= 0 || spreadEnd() >= total - 1;
   for (const [id, atEdge, edgeLabel, pageLabel] of [
-    ['previous', currentPage === 0, '上一话', '上一页'],
-    ['next', spreadEnd() === chapter.count - 1, '下一话', '下一页'],
+    ['previous', currentPage <= 0, '上一话', '上一页'],
+    ['next', nextEdge, '下一话', '下一页'],
   ]) {
     const button = $(id);
     const adjacent = atEdge && chapter[id] && !(chapter.episode_number && adjacentRequest);
@@ -1089,6 +1093,11 @@ async function showPage(index, scroll = false) {
   const turn = ++pageTurn;
   const total = Math.max(0, item.count || 0);
   index = Math.max(0, Math.min(total - 1, index));
+  if (total <= 0) {
+    pages.replaceChildren();
+    setPage(0);
+    return;
+  }
   if (layout === 'spread' && index > 0) index -= (index - 1) % 2;
   requestedPage = index;
   const missingScrollPage = layout === 'scroll' && scroll && !pages.children[index]?.querySelector('img')?.naturalWidth;
@@ -1254,13 +1263,23 @@ function showImages() {
   const options = { signal: chapterEvents.signal };
   const defaultLayout = chapter.layout === 'scroll' ? 'scroll' : 'page';
   layout.value = layoutFor(chapter);
-  direction.value = setting('direction:' + chapter.provider) || chapter.direction || 'ltr';
+  direction.value = setting('direction:' + chapter.provider) || chapter.direction || setting('direction') || 'ltr';
   pages.dataset.rtl = String(direction.value === 'rtl');
   $('pager').hidden = false;
   $('side-nav').hidden = false;
-  $('scrub').max = chapter.count;
-  $('jump-page').max = chapter.count;
+  const total = Math.max(0, chapter.count || 0);
+  $('scrub').max = total;
+  $('jump-page').max = total;
   currentPage = startPage(chapter);
+  // 空章 / 损坏章（count 缺省或为 0）：不渲染幻影图页，翻页按钮全部禁用，给出空态提示。
+  if (total <= 0) {
+    pages.replaceChildren();
+    translationPage = currentPage;
+    showStatus('这一话暂时没有可读页面。');
+    setReaderState('ready', '暂无页面');
+    setPage(0);
+    return;
+  }
   translationPage = currentPage;
   $('translate').hidden = false;
   const originalLanguage = chapter.language || sources[chapter.provider]?.lang;
@@ -1422,11 +1441,17 @@ function showText() {
   $('font-label').hidden = $('theme-label').hidden = false;
   prose.hidden = false;
   const lines = document.createDocumentFragment();
-  for (const [i, line] of String(chapter.text || '').split('\n').entries()) {
-    const paragraph = node('p', '', line);
-    paragraph.dataset.paragraph = String(i);
-    if (chapter.text_contents?.length) paragraph.id = `paragraph-${i + 1}`;
-    lines.append(paragraph);
+  const rawText = String(chapter.text || '');
+  if (!rawText.trim()) {
+    // 空章 / 损坏章（正文缺省或全空白）：给一条空态提示，而不是留一个空白段落。
+    lines.append(node('p', 'text-empty-note', '这一话没有可读正文。'));
+  } else {
+    for (const [i, line] of rawText.split('\n').entries()) {
+      const paragraph = node('p', '', line);
+      paragraph.dataset.paragraph = String(i);
+      if (chapter.text_contents?.length) paragraph.id = `paragraph-${i + 1}`;
+      lines.append(paragraph);
+    }
   }
   prose.append(lines);
   $('theme').value = setting('theme') || 'paper';
@@ -3123,6 +3148,14 @@ initialize();
     });
   }
   applyDisplayMode();
+
+  // 全局默认阅读方向：书架上所选方向持久化，作为章节未指定方向时的兜底。
+  const directionSelect = $('direction');
+  if (directionSelect) {
+    const savedDirection = setting('direction');
+    if (savedDirection === 'rtl' || savedDirection === 'ltr') directionSelect.value = savedDirection;
+    directionSelect.addEventListener('change', () => setting('direction', directionSelect.value));
+  }
 
   const controls = {
     fontFamily: $('font-family'), lineHeight: $('line-height'), lineHeightValue: $('line-height-value'),

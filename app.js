@@ -1138,6 +1138,16 @@ async function initialize() {
   whenIdle(loadCoverage);
 
   const params = new URLSearchParams(location.search);
+  // alpha.16：返回保态先于设置/个性化请求恢复，避免慢接口拖住上次搜索结果与关键词。
+  const startQuery = params.get('q');
+  const restored = restoreSearchState(startQuery);
+  if (restored) {
+    raiseExplorer();
+    const page = new URL(location.href);
+    if (startQuery) page.searchParams.set('q', startQuery);
+    else page.searchParams.set('q', currentQuery);
+    history.replaceState(null, '', page);
+  }
   catalogToggle.checked = params.get('catalog') === '1';
   try {
     const saved = await cachedJSON('/api/settings', 60_000, { headers: { 'X-Mangjuan': 'reader' } });
@@ -1170,15 +1180,7 @@ async function initialize() {
   });
   [sourceToggle, sourceMore].forEach(button => button.addEventListener('click', () =>
     setSourceFold(!sourceCard.classList.contains('folded'))));
-  const startQuery = params.get('q');
-  if (restoreSearchState(startQuery)) {
-    // 从阅读器/详情返回：命中缓存，直接恢复结果与滚动位置，不重新搜索
-    raiseExplorer();
-    const page = new URL(location.href);
-    if (startQuery) page.searchParams.set('q', startQuery);
-    else page.searchParams.set('q', currentQuery);
-    history.replaceState(null, '', page);
-  } else if (startQuery) {
+  if (!restored && startQuery) {
     search(startQuery);
   }
 }

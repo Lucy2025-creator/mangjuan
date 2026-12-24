@@ -158,29 +158,39 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _load_queue_locked() -> list[dict]:
+    """读队列（调用方须持有 _LOCK）；坏文件备份后恢复为空队列。"""
+    if not _QUEUE_FILE.is_file():
+        return []
+    try:
+        data = json.loads(_QUEUE_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (OSError, ValueError):
+        try:
+            backup = _QUEUE_FILE.with_name(
+                f"feedback-outbox.broken-{int(time.time())}.json")
+            _QUEUE_FILE.replace(backup)
+        except OSError:
+            pass
+        return []
+
+
 def _load_queue() -> list[dict]:
     """读取队列；坏文件备份后恢复为空队列。"""
     with _LOCK:
-        if not _QUEUE_FILE.is_file():
-            return []
-        try:
-            data = json.loads(_QUEUE_FILE.read_text(encoding="utf-8"))
-            return data if isinstance(data, list) else []
-        except (OSError, ValueError):
-            try:
-                backup = _QUEUE_FILE.with_name(
-                    f"feedback-outbox.broken-{int(time.time())}.json")
-                _QUEUE_FILE.replace(backup)
-            except OSError:
-                pass
-            return []
+        return _load_queue_locked()
+
+
+def _save_queue_locked(records: list[dict]) -> None:
+    """落盘队列（调用方须持有 _LOCK）；临时文件名带线程编号，避免并发共用句柄。"""
+    tmp = _QUEUE_FILE.with_name(f"{_QUEUE_FILE.name}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(_QUEUE_FILE)
 
 
 def _save_queue(records: list[dict]) -> None:
     with _LOCK:
-        tmp = _QUEUE_FILE.with_suffix(".tmp")
-        tmp.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(_QUEUE_FILE)
+        _save_queue_locked(records)
 
 
 def _index(records: list[dict], record_id: str) -> int:
@@ -318,55 +328,64 @@ def submit(raw: dict, channel: str = "auto") -> dict:
 
     channel_name, ok, external, error = _dispatch(channel, record)
     record["channel"] = channel_name
-    if ok:
-        record["status"] = "sent"
-        record["external_id"] = external
-        record["updated_at"] = _now_iso()
-        records = _load_queue()
+    record["updated_at"] = _now_iso()
+    # 读-改-写全程持锁：并发提交/重试不得相互覆盖丢记录。
+    with _LOCK:
+        records = _load_queue_locked()
+        if ok:
+            record["status"] = "sent"
+            record["external_id"] = external
+            if len(records) >= MAX_QUEUE:
+                records = records[-(MAX_QUEUE - 1):]
+            records.append(record)
+            _save_queue_locked(records)
+            return {"ok": True, "queued": False, "channel": channel_name, "id": record_id,
+                    "external_id": external, "message": "反馈已发送"}
+        # 公网失败：入兜底队列
+        record["last_error"] = error or ""
         if len(records) >= MAX_QUEUE:
-            records = records[-(MAX_QUEUE - 1):]
+            records.pop(0)
         records.append(record)
-        _save_queue(records)
-        return {"ok": True, "queued": False, "channel": channel_name, "id": record_id,
-                "external_id": external, "message": "反馈已发送"}
-
-    # 公网失败：入兜底队列
-    record["last_error"] = error or ""
-    records = _load_queue()
-    if len(records) >= MAX_QUEUE:
-        records.pop(0)
-    records.append(record)
-    _save_queue(records)
+        _save_queue_locked(records)
     return {"ok": False, "queued": True, "channel": channel_name, "id": record_id,
             "error": error or "公网渠道不可用，已保存到本地待重试"}
 
 
 def retry_pending(limit: int = 20) -> dict:
-    """重试队列中所有 pending 记录；返回成功/失败统计。"""
-    records = _load_queue()
-    pending = [r for r in records if r.get("status") == "pending"][:max(1, limit)]
+    """重试队列中所有 pending 记录；返回成功/失败统计。
+
+    网络派发在锁外完成，回写阶段持锁重读队列按 id 对齐，避免并发重试相互覆盖。
+    """
+    with _LOCK:
+        records = _load_queue_locked()
+        pending = [r for r in records if r.get("status") == "pending"][:max(1, limit)]
+    outcomes: list[tuple[str, str, bool, str | None, str]] = []
     sent = failed = 0
     failures: list[dict] = []
     for record in pending:
         channel_name, ok, external, error = _dispatch(record.get("channel") or "ntfy", record)
-        idx = _index(records, record["id"])
-        if idx < 0:
-            continue
-        record["updated_at"] = _now_iso()
-        if ok:
-            record["status"] = "sent"
-            record["channel"] = channel_name
-            record["external_id"] = external
-            record["retries"] = int(record.get("retries", 0)) + 1
-            record["last_error"] = ""
-            sent += 1
-        else:
-            record["retries"] = int(record.get("retries", 0)) + 1
-            record["last_error"] = error or ""
-            failed += 1
-            failures.append({"id": record["id"], "error": record["last_error"]})
-        records[idx] = record
-    _save_queue(records)
+        outcomes.append((record["id"], channel_name, ok, external, error or "",
+                         int(record.get("retries", 0)) + 1))
+    with _LOCK:
+        records = _load_queue_locked()
+        by_id = {row["id"]: row for row in records}
+        for rid, channel_name, ok, external, error, retries in outcomes:
+            row = by_id.get(rid)
+            if row is None:
+                continue
+            row["updated_at"] = _now_iso()
+            row["retries"] = retries
+            if ok:
+                row["status"] = "sent"
+                row["channel"] = channel_name
+                row["external_id"] = external
+                row["last_error"] = ""
+                sent += 1
+            else:
+                row["last_error"] = error
+                failed += 1
+                failures.append({"id": rid, "error": error})
+        _save_queue_locked(records)
     return {"ok": True, "sent": sent, "failed": failed, "failures": failures}
 
 
@@ -393,16 +412,27 @@ def handle_feedback_request(handler, path: str, body=None, *, method: str = "GET
         return True
     if path == "/api/feedback/outbox" and method == "GET":
         handler.json({"ok": True, "items": list_history(
-            limit=int(args.get("limit", "100") or 100), status=args.get("status"))})
+            limit=_safe_int(args.get("limit", "100"), 100, 1, 500), status=args.get("status"))})
         return True
     if path == "/api/feedback/retry" and method in ("POST", "GET"):
-        handler.json(retry_pending(limit=int(args.get("limit", "20") or 20)))
+        handler.json(retry_pending(limit=_safe_int(args.get("limit", "20"), 20, 1, 200)))
         return True
     if path == "/api/feedback/config" and method == "GET":
         handler.json({"ok": True, "channels": channels_status(),
                       "categories": CATEGORY_LABELS})
         return True
     return False
+
+
+def _safe_int(value, default: int, low: int, high: int) -> int:
+    """query 整型参数兜底：非法/空值回退默认，上下限夹紧，避免 ValueError 穿透成断连。"""
+    raw = str(value or "").strip()
+    if not raw:
+        return default
+    try:
+        return max(low, min(high, int(raw)))
+    except (TypeError, ValueError):
+        return default
 
 
 def esc_html(value) -> str:

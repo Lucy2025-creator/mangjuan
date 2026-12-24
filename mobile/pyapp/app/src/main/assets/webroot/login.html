@@ -22,6 +22,9 @@
     .login-import summary{font-size:10px;color:#8f9184;cursor:pointer}
     .login-import textarea{width:100%;min-height:48px;margin:6px 0;padding:8px;border:1px solid #3d3e36;border-radius:8px;background:#141619;color:#e6e6dc;font:10px var(--mono,monospace)}
     .login-import .discover-state{margin-left:8px;font-size:10px}
+    .login-cli-steps{margin:6px 0 0 18px;padding:0;font-size:11px;color:#c9cabd;line-height:1.7}
+    .login-cli-steps li{margin:4px 0}
+    .login-cli-steps code{font:10px var(--mono,monospace);background:#141619;padding:1px 5px;border-radius:6px}
   </style>
 </head>
 <body>
@@ -45,6 +48,23 @@
       </p>
       <p class="inventory-hint" id="login-bridge-note" hidden>
         当前环境没有原生登录桥（浏览器内打开）；可手动粘贴 Cookie 导入，内嵌登录页仅在 App 内可用。
+      </p>
+    </details>
+    <details class="side-card inventory-requested">
+      <summary>命令行复测（需本人合法账号）</summary>
+      <p class="inventory-hint">
+        下列站点需要登录才能读取，本环境没有公开 / 官方测试账号，均按「需用户合法账号、未实测」标注，
+        不会伪造登录结果。复测前请只使用本人合法持有的账号，不要绕过验证码、付费墙或 DRM。
+      </p>
+      <ol class="login-cli-steps">
+        <li>在浏览器或内嵌 WebView 手动登录目标站点，登录后复制 Cookie 串（无需、也不要填写站点密码）。</li>
+        <li>在仓库根目录运行凭据录入向导（隐藏输入、只存本机私有目录、不写日志）：<code>python login_creds_wizard.py enter --site &lt;站点id&gt;</code>。</li>
+        <li>运行四段复测：<code>python real_login_four_stage.py --site &lt;站点id&gt; --out result.json</code>；输出为脱敏 JSON，不含 Cookie 值或密码。</li>
+        <li>离线自检（不联网）：<code>python real_login_four_stage.py --selftest</code>。</li>
+      </ol>
+      <p class="inventory-hint">
+        脚本位于验收证据目录 <code>audit-loop/work-5.0.0-alpha.16/acceptance/evidence/scripts/</code>；
+        支持先 <code>validate --creds &lt;凭据.json&gt;</code> 离线校验字段与地址。
       </p>
     </details>
     <div class="inventory-filters" role="search">

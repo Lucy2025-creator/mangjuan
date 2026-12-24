@@ -16,6 +16,9 @@
 .settings-state[data-ok="1"]{color:#9be7a8}.settings-state[data-ok="0"]{color:#f0a28f}
 .settings-note{margin:6px 0 2px;font-size:11px;line-height:1.65;color:var(--muted)}
 .settings-note code{padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.07);color:#9fe0d2;font:10px var(--mono)}
+/* 5.0.0-alpha.16 密钥脱敏状态徽标：占位待 settings.js 按 translate.api_key_set/api_key_mask 填充；默认隐藏。 */
+.settings-key-state{display:inline-flex;flex:0 0 auto;align-items:center;margin-left:6px;padding:1px 7px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:99px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);font:9px var(--mono);letter-spacing:.03em;white-space:nowrap}
+.settings-key-state[hidden]{display:none}
 .settings-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;min-width:0}
 .settings-field>span{font-size:11px;color:var(--muted);min-width:0;flex:1}
 .settings-field>span small{opacity:.58;font-weight:400}

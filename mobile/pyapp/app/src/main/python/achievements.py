@@ -306,10 +306,17 @@ def check():
         if not isinstance(state, dict):
             state = {}
             data["achievements"] = state
+        repaired = False
         unlocked = state.get("unlocked")
         if not isinstance(unlocked, dict):
             unlocked = {}
             state["unlocked"] = unlocked
+            repaired = True
+        events = state.get("events")
+        if not isinstance(events, dict):
+            events = {}
+            state["events"] = events
+            repaired = True
         context = _ctx(data)
         for spec in DEFINITIONS:
             if spec["id"] in unlocked:
@@ -322,7 +329,7 @@ def check():
                 unlocked[spec["id"]] = {"at": now}
                 new.append(_public(spec, now))
                 context["unlocked"] = unlocked
-        if new:
+        if new or repaired:
             userdata._save(data)
     return new
 

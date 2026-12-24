@@ -64,6 +64,77 @@ PROXY = re.compile(r"^(?:https?|socks5h?)://(?:[^\s/@]+@)?[^\s/]+(?::\d{1,5})?$"
 NETWORK_MODES = {"auto", "direct", "system", "http", "socks5"}
 REPO = re.compile(r"^[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}$")
 
+#: translate 块里属于密钥/令牌、绝不允许经 API 明文回吐的字段。
+SECRET_TRANSLATE_FIELDS = ("api_key",)
+#: 前端占位/掩码字符（掩码串、星号、圆点等），用来识别“没填新值”的提交。
+_MASK_CHARS = set("•*·○◦●※✱xX　")
+_MASK_PREFIX = "••••"
+MAX_KEY_LEN = 200
+
+
+def _is_mask_placeholder(value: str, current: str = "") -> bool:
+    """判断提交值是否为空占位 / 掩码串（应保留原密钥，不得覆盖为空）。"""
+    stripped = str(value or "").strip()
+    if not stripped:
+        return True
+    if current and stripped == current:
+        return True
+    if stripped == _mask_secret(current):
+        return True
+    return all(ch in _MASK_CHARS for ch in stripped)
+
+
+def _mask_secret(key: str) -> str:
+    """对外掩码：只露末尾 4 位，其余用圆点替代；空密钥返回空串。"""
+    raw = str(key or "").strip()
+    if not raw:
+        return ""
+    if len(raw) <= 4:
+        return _MASK_PREFIX
+    return _MASK_PREFIX + raw[-4:]
+
+
+def _public_translate(block: dict) -> dict:
+    """translate 块对外视图：剔除密钥真值，改为 set 标志 + 可选掩码。"""
+    public = dict(block)
+    raw = str(public.get("api_key") or "")
+    public.pop("api_key", None)
+    public["api_key_set"] = bool(raw.strip())
+    public["api_key_mask"] = _mask_secret(raw)
+    return public
+
+
+def _apply_secret_fields(block: dict, current_block: dict) -> dict:
+    """把提交块合并到现有 translate 块；密钥按“缺省/掩码/空占位保留，显式清除”处理。
+
+    - 非密钥字段先按白名单并入当前块；
+    - 块内未出现 `api_key`：保留当前密钥；
+    - `api_key` 为字符串且非空、非掩码：写入新值（截断到长度上限）；
+    - `api_key` 为空 / 掩码 / 与当前掩码相同：保留当前密钥；
+    - `api_key` 为 JSON null，或 `clear_api_key: true`：显式清除（置空）。
+    """
+    merged = dict(current_block)
+    for key, value in block.items():
+        if key in ("api_key", "clear_api_key"):
+            continue
+        if key in merged:
+            merged[key] = value
+    if block.get("clear_api_key") is True:
+        merged["api_key"] = ""
+        return merged
+    if "api_key" not in block:
+        return merged
+    raw = block.get("api_key")
+    if raw is None:
+        merged["api_key"] = ""
+        return merged
+    if not isinstance(raw, str):
+        return merged
+    if _is_mask_placeholder(raw, current_block.get("api_key", "")):
+        return merged
+    merged["api_key"] = raw.strip()[:MAX_KEY_LEN]
+    return merged
+
 
 def _coerce(raw):
     """把任意读到的 JSON 压回合法结构。"""
@@ -222,7 +293,7 @@ def load():
 
 
 def save(patch):
-    """浅合并 + 校验 + 落盘；返回保存后的完整设置。"""
+    """浅合并 + 校验 + 落盘；返回保存后的完整设置（含密钥真值，仅供后端内部使用）。"""
     if not isinstance(patch, dict):
         raise ValueError("设置必须是对象")
     with LOCK:
@@ -230,14 +301,25 @@ def save(patch):
         for scope in ("translate", "reader", "search", "network", "update", "personal"):
             block = patch.get(scope)
             if isinstance(block, dict):
-                current[scope].update({key: value for key, value in block.items()
-                                       if key in current[scope]})
+                if scope == "translate":
+                    current[scope] = _apply_secret_fields(block, current[scope])
+                else:
+                    current[scope].update({key: value for key, value in block.items()
+                                           if key in current[scope]})
         current = _coerce(current)
         current["updated"] = time.strftime("%Y-%m-%d %H:%M:%S")
         temporary = FILE.with_suffix(".tmp")
         temporary.write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding="utf-8")
         temporary.replace(FILE)
     return current
+
+
+def public_view():
+    """对外 API 视图：非密钥项原样保留，translate 密钥脱敏为 set 标志 + 掩码。"""
+    data = load()
+    public = dict(data)
+    public["translate"] = _public_translate(data.get("translate") or {})
+    return public
 
 
 def translate_host():
