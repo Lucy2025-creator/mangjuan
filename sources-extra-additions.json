@@ -270,5 +270,163 @@
     "home": "https://zonatmo.org",
     "host": "zonatmo.org",
     "theme": "inventory"
+  },
+  {
+    "id": "ws-fropi-net",
+    "name": "Fropi",
+    "lang": "en",
+    "home": "https://fropi.net",
+    "host": "fropi.net",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://fropi.net/series/the-baby-dragon-only-wants-to-live-alone-with-the-princess",
+      "chapters": 11,
+      "query": "One Piece",
+      "pages": 6,
+      "image_valid": 2,
+      "first_image_bytes": 1256470,
+      "first_image_size": "800x10000"
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-nyxscans-com",
+    "name": "Nyx Scans",
+    "lang": "en",
+    "home": "https://nyxscans.com",
+    "host": "nyxscans.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://nyxscans.com/series/asha-of-the-border",
+      "chapters": 26,
+      "query": "One Piece",
+      "pages": 14,
+      "image_valid": 2,
+      "first_image_bytes": 2836344,
+      "first_image_size": "1041x1510"
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-punkrecordz-com",
+    "name": "Punk Records",
+    "lang": "fr",
+    "home": "https://punkrecordz.com",
+    "host": "punkrecordz.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://punkrecordz.com/manga/one-piece",
+      "chapters": 26,
+      "query": "One Piece",
+      "pages": 18,
+      "image_valid": 2,
+      "first_image_bytes": 295022,
+      "first_image_size": "1185x1828"
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-sleptmanga-com-tr",
+    "name": "Slept Manga",
+    "lang": "tr",
+    "home": "https://sleptmanga.com.tr",
+    "host": "sleptmanga.com.tr",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://sleptmanga.com.tr/novel/the-abandoned-and-terminally-ill-lady-married-a-monster",
+      "chapters": 41,
+      "query": "One Piece",
+      "total_han": 0,
+      "total_word": 2945,
+      "good_chapters": 3
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-ww12-tokyoghoulre-com",
+    "name": "Read Tokyo Ghoul Re & Tokyo Ghoul Manga Online",
+    "lang": "en",
+    "home": "https://ww12.tokyoghoulre.com",
+    "host": "ww12.tokyoghoulre.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://ww12.tokyoghoulre.com/series/Fml0zgGuLJlQT2MvseHOF4cq/koisuru-one-piece",
+      "chapters": 14,
+      "query": "One Piece",
+      "pages": 9,
+      "image_valid": 2,
+      "first_image_bytes": 356698,
+      "first_image_size": "1458x2326"
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-ww3-mangafreak-me",
+    "name": "Mangafreak",
+    "lang": "en",
+    "home": "https://ww3.mangafreak.me",
+    "host": "ww3.mangafreak.me",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://ww3.mangafreak.me/Manga/One_Piece",
+      "chapters": 1202,
+      "query": "One Piece",
+      "pages": 45,
+      "image_valid": 2,
+      "first_image_bytes": 175752,
+      "first_image_size": "725x1100"
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-genesistudio-com",
+    "name": "Genesis Studio",
+    "lang": "en",
+    "home": "https://genesistudio.com",
+    "host": "genesistudio.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://genesistudio.com/novels/memorize?src=trending",
+      "chapters": 1111,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 5821,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-lnori-com",
+    "name": "Lnori",
+    "lang": "en",
+    "home": "https://lnori.com",
+    "host": "lnori.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://lnori.com/series/3336/mushoku-tensei-jobless-reincarnation",
+      "chapters": 26,
+      "query": "Re:Zero",
+      "pages": 21,
+      "image_valid": 2,
+      "first_image_bytes": 1406024,
+      "first_image_size": "1406x2000"
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha18-four-stage"
   }
 ]

@@ -1,8 +1,30 @@
 # 多厂商 / 真机兼容性清单（5.0.0-alpha.13）
 
-- 更新日期：2026-12-24（alpha.13 轮次）
+- 更新日期：2026-12-25（alpha.18 轮次代码侧复核；基线 alpha.13 矩阵保留）
 - 适用包名：`com.mangjuan.reader`；minSdk 24 / targetSdk 34 / compileSdk 34
 - 本轮口径：**无真机连接**（`adb devices` 物理机列表为空），下列真机行为项均为**待真机验证**，不标记为已通过；代码侧已做的兼容性锁定如实列出，未实测项标注限制根因。
+
+## 0. alpha.18 代码侧保守加固（2026-12-25）
+
+> 口径：只做不改变现有业务行为的保守加固；未引入无条件文件访问、未放开站外导航、
+> 未把混合内容策略改成面向站外的宽松放行。所有项仍待真机/OEM WebView 复核。
+
+| 项 | 位置 | 加固内容 | 保守性说明 |
+|---|---|---|---|
+| 多窗口 | `MainActivity.java` | `setSupportMultipleWindows(false)` | 页面不自动开新窗；与既有 `setJavaScriptCanOpenWindowsAutomatically(false)` 一致 |
+| 定位 | `MainActivity.java` | `setGeolocationEnabled(false)` | 应用不使用定位，避免 OEM WebView 触发定位授权弹窗 |
+| 安全浏览 | `MainActivity.java` | `setSafeBrowsingEnabled(true)`（API 26+ 守卫） | 低版本无该开关，保持默认；不拦截本机引擎页面 |
+| WebView 提供方探测 | `MainActivity.java` / `Diagnostics.java` | 记录 `WebView.getCurrentWebViewPackage()` 包名/版本到启动日志；诊断桥已暴露 `webview` 字段 | OEM 缺 WebView 时可与“引擎崩溃”区分，不把无 WebView 误判成引擎失败 |
+| 调试通道 | `WebBridge.java` | `WebView.setWebContentsDebuggingEnabled(debuggable)`，仅可调试构建开启 | release 包关闭本地 DevTools/CDP 附加入口；调试/冒烟构建仍可 CDP 回归 |
+| 文件/内容访问 | `MainActivity.java` / `WebBridge.java` | `setAllowFileAccess(false)`、`setAllowContentAccess(false)` 保持关闭 | 凭据隔离未放宽 |
+| 第三方 Cookie | `MainActivity.java` | `setAcceptThirdPartyCookies(web, false)` 保持关闭 | 主界面上下文隔离 |
+| 混合内容 | `MainActivity.java` | 保留 `MIXED_CONTENT_ALWAYS_ALLOW` | 主界面只加载本机 `127.0.0.1` 引擎，阅读器图片经本机引擎代理回源；未改成面向站外的策略。登录页 `LoginActivity` 加载用户手动指定的第三方站点，其混合内容/第三方 cookie 为该上下文既有设计 |
+
+**仍未做（避免改坏现有功能，列为后续 Should）**：
+- 网络安全配置 `networkSecurityConfig`：整体明文流量仍由 `usesCleartextTraffic="true"` 放开，
+  后续可限定仅放行 `127.0.0.1/localhost`，其余强制 https（待真机样本确认回源链路后落地）。
+- WebView 版本下限兜底：尚未在启动时检测系统 WebView 过旧并引导升级；当前仅记录提供方版本。
+- 多窗口/分屏：未在 Manifest 声明 `resizeableActivity` 或多窗口回调，折叠屏/平板分屏待真机评估。
 - 自动化入口：`audit-loop/work-5.0.0-alpha.12/beta/evidence/real_device_smoke.ps1`（枚举物理机 + 采集厂商指纹 + 调 `scripts/android_smoke.ps1` 冒烟）；模拟器回归见 M4/M9 相关证据。
 
 ## 1. 代码侧已锁定的兼容性现状（Manifest / MainActivity 审计）
@@ -73,7 +95,7 @@ post-build（50013，API34 模拟器）补测：tablet 1200×800@240 剖面下�
 
 ## 4. 本轮未做的加固（避免改坏现有功能，列为后续 Should）
 
-- 多窗口 / 分屏：未在 Manifest 声明 `resizeableActivity` 或多窗口回调；折叠屏/平板分屏可能重建，待真机评估后再补。
-- 网络安全配置：当前明文流量整体放开；后续可加 `networkSecurityConfig` 仅放行 127.0.0.1/localhost，其余强制 https。
-- WebView 版本兜底：未检测系统 WebView 过旧并提示升级；老设备 WebView 兼容性待真机样本确认。
+> 多窗口/分屏、网络安全配置、WebView 版本兜底三项与 §0 末节一致；本节仅补充其余项。
+
 - 应用未申请 `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`；保活引导由设置页人工说明，不做系统级绕过。
+- 文件选择器：仍未实现 `onShowFileChooser`，版本内也无本地文件导入入口；后续加“本地导入”需补文件选择回调与权限。

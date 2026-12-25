@@ -180,6 +180,20 @@ def _norm_fingerprint(raw: str) -> str:
     return raw.replace(":", "").lower()
 
 
+def classify_cert_source(cert_sha256: str | None, pin_cert_sha256: str | None) -> str:
+    """标注证书来源：alpha-debug(pinned) / external-release / unknown。
+
+    与 build_release_apk.ps1 的 signingMode 口径对齐：提供 pin 且一致判为
+    pinned 调试证书；未提供 pin 时为外部/未固定证书；pin 不一致由连续性检查记 FAIL。
+    """
+    if not cert_sha256:
+        return "unknown"
+    if pin_cert_sha256:
+        return "alpha-debug(pinned)" if cert_sha256 == _norm_fingerprint(pin_cert_sha256) \
+            else "external-or-changed"
+    return "external-release-or-unpinned"
+
+
 def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str):
     rc, out, err = run([apksigner, "verify", "--print-certs", apk], apk)
     if rc != 0:
@@ -196,8 +210,10 @@ def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str):
         "cert_sha1": _norm_fingerprint(s1.group(1)) if s1 else None,
         "cert_md5": _norm_fingerprint(md5.group(1)) if md5 else None,
     }
+    info["cert_source"] = classify_cert_source(info["cert_sha256"], pin_cert_sha256)
     record(LEVEL_OK, "APK 签名校验",
-           f"签名方案通过；DN={info['dn']}；证书 SHA-256={info['cert_sha256']}")
+           f"签名方案通过；来源={info['cert_source']}；DN={info['dn']}；"
+           f"证书 SHA-256={info['cert_sha256']}")
     if pin_cert_sha256:
         pin = _norm_fingerprint(pin_cert_sha256)
         if info["cert_sha256"] == pin:
@@ -486,11 +502,12 @@ def main(argv=None):
                        f"实际 {badging['versionName']} ≠ 期望 {args.expected_version_name}")
 
     # 3. 签名
+    signing_info = None
     apksigner = find_tool(repo, "apksigner.bat")
     if apksigner is None:
         record(LEVEL_SKIP, "APK 签名校验", "未找到 apksigner.bat；跳过签名校验")
     else:
-        verify_signature(apksigner, apk, args.pin_cert_sha256)
+        signing_info = verify_signature(apksigner, apk, args.pin_cert_sha256)
 
     # 4. 内嵌资产 / dex / 清单
     try:
@@ -525,6 +542,7 @@ def main(argv=None):
             "apk": str(apk),
             "size": apk_size,
             "sha256": apk_sha256,
+            "signing": signing_info,
             "counts": counts,
             "results": RESULTS,
         }

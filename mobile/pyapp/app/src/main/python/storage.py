@@ -960,7 +960,16 @@ def _write_json_atomic(path, value, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=indent), encoding="utf-8")
-    tmp.replace(path)
+    last = None
+    for attempt in range(6):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError as exc:  # noqa: PERF203 Windows 瞬时占用
+            last = exc
+            time.sleep(0.02 * (attempt + 1))
+    if last is not None:
+        raise last
 
 
 def _upsert_sources(conn, sources):

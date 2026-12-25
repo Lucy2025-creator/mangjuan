@@ -1203,6 +1203,28 @@ function watchAppUpdate() {
   let dismissed = '';
   try { dismissed = localStorage.getItem('mj-app-update-dismissed') || ''; } catch { /* 忽略无存储环境 */ }
 
+  // 引擎在拉不到 GitHub main 清单时会回退内置清单；此时不能只显示“已是最新”，
+  // 否则无代理的模拟器/受限网络用户会误以为更新检查成功。仅在确认远端不可达或
+  // 清单非法时展示一条降级说明；remote_stale（远端可达但版本不更新）不提示。
+  const renderCheckNotice = data => {
+    const check = data && data.updateCheck;
+    const degraded = !!(check && check.fallback
+      && (check.reason === 'remote_unreachable' || check.reason === 'manifest_invalid'));
+    let note = document.getElementById('app-update-check');
+    if (!degraded) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'app-update-check';
+      note.className = 'app-update-check';
+      note.setAttribute('role', 'status');
+      panel.insertAdjacentElement('afterend', note);
+    }
+    note.textContent = '未能连接更新服务器，当前仅显示内置版本信息。无代理的模拟器或受限网络可能无法访问 GitHub，请检查网络或代理后重试。';
+  };
+
   const currentCode = () => {
     try {
       if (window.MjUpdate && typeof window.MjUpdate.getVersion === 'function') {
@@ -1243,6 +1265,7 @@ function watchAppUpdate() {
   const check = async () => {
     try {
       const data = await cachedJSON('/api/app-update', 5 * 60_000);
+      renderCheckNotice(data);
       showRemote(data);
     } catch { /* 离线时保留上一次提醒 */ }
   };

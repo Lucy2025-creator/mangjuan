@@ -40,6 +40,94 @@ html[data-mj-font-scale] .v2ray-head .quiet {
   font-size: calc(10px * var(--mj-font-scale, 1));
 }
 
+/* alpha.18：卡片标题 / 元信息 / 正文随字号档位同步缩放。
+   基准 1.0 时 calc 结果等于桌面档原值；仅放大卡片文字与按钮文案，
+   不缩 Dock 图标、封面等固定尺寸。窄屏媒体查询里的更小基准以六视口巡检兜底。 */
+html[data-mj-font-scale] .search-title { font-size: calc(13.5px * var(--mj-font-scale, 1)); }
+html[data-mj-font-scale] .season-anime-title { font-size: calc(15px * var(--mj-font-scale, 1)); }
+html[data-mj-font-scale] .inventory-site h2 { font-size: calc(14px * var(--mj-font-scale, 1)); }
+html[data-mj-font-scale] .rc-title,
+html[data-mj-font-scale] .feedback-field > span,
+html[data-mj-font-scale] .feedback-status,
+html[data-mj-font-scale] .feedback-loading,
+html[data-mj-font-scale] .feedback-empty,
+html[data-mj-font-scale] .feedback-item,
+html[data-mj-font-scale] .merge-summary,
+html[data-mj-font-scale] .savebar strong,
+html[data-mj-font-scale] .season-stats strong,
+html[data-mj-font-scale] .season-hero p {
+  font-size: calc(13px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .update-title,
+html[data-mj-font-scale] .cov-card strong,
+html[data-mj-font-scale] .merge-title {
+  font-size: calc(12.5px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .card-title,
+html[data-mj-font-scale] .me-item strong,
+html[data-mj-font-scale] .feedback-meta,
+html[data-mj-font-scale] .feedback-note,
+html[data-mj-font-scale] .feedback-item-meta,
+html[data-mj-font-scale] .feedback-contact,
+html[data-mj-font-scale] .feedback-last-error,
+html[data-mj-font-scale] .merge-note,
+html[data-mj-font-scale] .side-title h3,
+html[data-mj-font-scale] .side-card h3 {
+  font-size: calc(12px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .me-empty,
+html[data-mj-font-scale] .mini-link,
+html[data-mj-font-scale] .tag-more,
+html[data-mj-font-scale] .me-col h3 {
+  font-size: calc(11px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .card-author,
+html[data-mj-font-scale] .rc-desc,
+html[data-mj-font-scale] .rc-reason,
+html[data-mj-font-scale] .update-note,
+html[data-mj-font-scale] .source-card > p,
+html[data-mj-font-scale] .source-line,
+html[data-mj-font-scale] .me-item small,
+html[data-mj-font-scale] .about-card > p,
+html[data-mj-font-scale] .cov-card small,
+html[data-mj-font-scale] .merge-num,
+html[data-mj-font-scale] .savebar small,
+html[data-mj-font-scale] .season-original strong,
+html[data-mj-font-scale] .search-card .mini-link,
+html[data-mj-font-scale] .mini-primary {
+  font-size: calc(10px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .search-note,
+html[data-mj-font-scale] .merge-src,
+html[data-mj-font-scale] .alt-btn {
+  font-size: calc(9.5px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .card-alias,
+html[data-mj-font-scale] .access,
+html[data-mj-font-scale] .rc-meta,
+html[data-mj-font-scale] .search-meta,
+html[data-mj-font-scale] .search-access,
+html[data-mj-font-scale] .search-author {
+  font-size: calc(9px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .about-card > .section-number,
+html[data-mj-font-scale] .about-foot {
+  font-size: calc(8px * var(--mj-font-scale, 1));
+}
+/* 反馈 / 合并页表单控件与按钮文案跟随档位；基准 1.0 保持各控件原字号。 */
+html[data-mj-font-scale] .feedback-field input,
+html[data-mj-font-scale] .feedback-field textarea,
+html[data-mj-font-scale] .merge-form input {
+  font-size: calc(14px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .merge-form button,
+html[data-mj-font-scale] .savebar button {
+  font-size: calc(13px * var(--mj-font-scale, 1));
+}
+html[data-mj-font-scale] .merge-tools button {
+  font-size: calc(11px * var(--mj-font-scale, 1));
+}
+
 /* 触控防护：文档主体允许垂直滑动，可点控件保留 manipulation（去掉双击缩放延迟）。
    不在 body 上挂 zoom / transform，避免 Android WebView 命中测试坐标偏移。 */
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

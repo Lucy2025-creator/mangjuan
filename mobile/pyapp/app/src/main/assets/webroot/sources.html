@@ -26,7 +26,7 @@
       <summary>接入新节点</summary>
       <p class="inventory-hint">填一个漫画站域名，漫卷会现场跑四关：首页能开 → 站内搜得到 → 作品页有目录 → 首话有正文图。过了就永久加进来源表（存在本机 <code>sources-extra.json</code>），不用重启。适合 WordPress / Madara 这类结构规整的站；纯 JS 渲染的站过不了。</p>
       <div class="discover-row">
-        <input type="text" id="discover-host" inputmode="url" autocomplete="off" spellcheck="false" placeholder="例如 mangakomi.com">
+        <input type="text" id="discover-host" inputmode="url" autocomplete="off" spellcheck="false" placeholder="例如 mangakomi.com" aria-label="接入新节点域名">
         <button type="button" id="discover-run" class="action-button">探测并接入</button>
       </div>
       <p class="discover-state" id="discover-state" role="status" hidden></p>
@@ -37,7 +37,7 @@
       <p class="inventory-hint" id="source-packs-summary" role="status">正在读取来源包…</p>
       <ul class="inventory-list" id="source-packs-list"></ul>
       <div class="import-fields">
-        <input type="file" id="source-pack-file" accept=".json,application/json">
+        <input type="file" id="source-pack-file" accept=".json,application/json" aria-label="选择来源包 JSON 文件">
         <button type="button" id="source-pack-import" class="action-button">导入来源包</button>
       </div>
       <p class="discover-state" id="source-pack-state" role="status" hidden></p>
@@ -46,9 +46,9 @@
       <summary>导入 Legado 书源</summary>
       <p class="inventory-hint">选择社区 Legado / 阅读书源 JSON。漫卷只收 <b>GET 搜索</b>，每一条都会用下面的关键词现场搜一次，命中至少 2 条作品页才写进来源表；POST、JS、需要登录的源会被跳过。</p>
       <div class="import-fields">
-        <input type="file" id="import-file" accept=".json,application/json">
+        <input type="file" id="import-file" accept=".json,application/json" aria-label="选择 Legado 书源 JSON 文件">
         <label class="inventory-field">验证词
-          <input type="text" id="import-query" value="斗破" maxlength="80">
+          <input type="text" id="import-query" value="斗破" maxlength="80" aria-label="验证词">
         </label>
         <label class="inventory-field">语种
           <select id="import-lang">
@@ -97,7 +97,7 @@
         </select>
       </label>
       <label class="inventory-field">实测词
-        <input type="text" id="source-audit-query" value="海贼王" maxlength="60" placeholder="用这部作品实测">
+        <input type="text" id="source-audit-query" value="海贼王" maxlength="60" placeholder="用这部作品实测" aria-label="实测作品名">
       </label>
     </div>
     <div class="inventory-bulk">

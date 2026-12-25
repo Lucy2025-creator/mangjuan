@@ -26,6 +26,9 @@ RATIO_LONG = 3.0            # 译文/原文长度比超过该倍数也判过长
 
 _KANA = re.compile(r"[ぁ-ゖァ-ヺｦ-ﾝ]")
 _HANGEUL = re.compile(r"[가-힣ᄀ-ᇿㄱ-ㆎ]")
+#: 连续假名/谚文片段（含长音符号 ー），供残留定位与有限次复译决策使用；不改动译文。
+_KANA_RUN = re.compile(r"[ぁ-ゖァ-ヺｦ-ﾝー]+")
+_HANGEUL_RUN = re.compile(r"[가-힣ᄀ-ᇿㄱ-ㆎ]+")
 _HAN = re.compile(r"[一-鿿]")
 _LATIN = re.compile(r"[A-Za-z]")
 _PLACEHOLDER = re.compile(r"\[BR\]|<br\s*/?>|\{\{?|%s|XXX|ｘｘｘ", re.IGNORECASE)
@@ -62,6 +65,40 @@ def _is_source_script(language: str, zh: str) -> Optional[str]:
     if language == "ko" and _HANGEUL.search(zh):
         return "source_residue"
     return None
+
+
+def kana_runs(text: str) -> List[str]:
+    """提取译文中连续假名片段（平假名/片假名/半角片假名/长音符号）；无则返回空列表。"""
+    return _KANA_RUN.findall(str(text or ""))
+
+
+def hangul_runs(text: str) -> List[str]:
+    """提取译文中连续谚文片段；无则返回空列表。"""
+    return _HANGEUL_RUN.findall(str(text or ""))
+
+
+def source_residue_detail(language: str, zh: str) -> Dict[str, object]:
+    """按语种统计译文残留的源文字片段与数量，供有限次复译/回退决策使用。
+
+    返回::
+
+        {"kana": int, "hangul": int, "kana_runs": [...], "hangul_runs": [...],
+         "has_residue": bool}
+
+    纯统计，不删行、不改写译文；``auto`` 语种同时统计两类残留。
+    """
+    text = str(zh or "")
+    ja_side = language in ("ja", "auto")
+    ko_side = language in ("ko", "auto")
+    kana = kana_runs(text) if ja_side else []
+    hangul = hangul_runs(text) if ko_side else []
+    return {
+        "kana": sum(len(run) for run in kana),
+        "hangul": sum(len(run) for run in hangul),
+        "kana_runs": kana,
+        "hangul_runs": hangul,
+        "has_residue": bool(kana or hangul),
+    }
 
 
 def check_line(line: Dict[str, Any], language: str) -> List[Dict[str, Any]]:

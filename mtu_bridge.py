@@ -69,7 +69,15 @@ COORD_SCALE = 1000
 # --------------------------------------------------------------------------- #
 
 class MTUError(Exception):
-    """桥接模块所有异常的基类。"""
+    """桥接模块所有异常的基类。
+
+    ``code`` 为稳定的错误码（供上层映射与遥测归类），``message`` 面向用户；
+    异常文本与 code 均不含会话令牌。
+    """
+
+    def __init__(self, message: str = "", code: str = "error"):
+        super().__init__(message)
+        self.code = code
 
 
 class MTUUnavailable(MTUError):
@@ -196,6 +204,29 @@ _TRAD_TO_SIMP = {
 def _normalize_simplified(text: str) -> str:
     """表内传统字归一到简体；拉丁字母、数字与未收录汉字原样保留。"""
     return "".join(_TRAD_TO_SIMP.get(ch, ch) for ch in text)
+
+
+#: 连续假名 / 谚文片段（含长音符号 ー）。桥接层只做统计标注，不臆测音译、不删改译文。
+_KANA_RUN = re.compile(r"[ぁ-ゖァ-ヺｦ-ﾝー]+")
+_HANGEUL_RUN = re.compile(r"[가-힣ᄀ-ᇿㄱ-ㆎ]+")
+
+
+def residue_summary(zh: str) -> dict[str, Any]:
+    """统计单条译文中残留的假名/谚文字符数与连续片段。
+
+    返回 ``{"kana": int, "hangul": int, "kana_runs": [...], "hangul_runs": [...]}``；
+    ``kana/hangul`` 为字符总数，``*_runs`` 为连续片段。纯统计，不改写译文。
+    桥接层不依据残留丢弃整行（丢弃口径由产品层 clean_lines 决定）。
+    """
+    text = str(zh or "")
+    kana = _KANA_RUN.findall(text)
+    hangul = _HANGEUL_RUN.findall(text)
+    return {
+        "kana": sum(len(run) for run in kana),
+        "hangul": sum(len(run) for run in hangul),
+        "kana_runs": kana,
+        "hangul_runs": hangul,
+    }
 
 
 def _clean_translation_text(text: str) -> str:
@@ -505,7 +536,8 @@ def regions_to_lines(payload: dict[str, Any]) -> list[dict[str, Any]]:
             continue
         seen.add(dedup_key)
 
-        items.append({"jp": jp, "zh": zh, "box": box, "_cx": cx, "_cy": cy})
+        items.append({"jp": jp, "zh": zh, "box": box, "_cx": cx, "_cy": cy,
+                      "_residue": residue_summary(zh)})
 
     # 行高阈值：按原图高度的 8%，下限 30；无尺寸时用固定 40。
     try:
@@ -518,8 +550,26 @@ def regions_to_lines(payload: dict[str, Any]) -> list[dict[str, Any]]:
 
     lines: list[dict[str, Any]] = []
     for it in items[:MAX_LINES]:
-        lines.append({"jp": it["jp"], "zh": it["zh"], "box": it["box"]})
+        lines.append({"jp": it["jp"], "zh": it["zh"], "box": it["box"],
+                      "_residue": it.get("_residue") or residue_summary(it["zh"])})
     return lines
+
+
+def aggregate_residue(lines: list[dict[str, Any]]) -> dict[str, int]:
+    """汇总多条译文的假名/谚文残留总数（供 meta 与质量报告对照）。"""
+    kana = hangul = 0
+    for line in lines or []:
+        if not isinstance(line, dict):
+            continue
+        res = line.get("_residue")
+        if isinstance(res, dict):
+            kana += int(res.get("kana", 0))
+            hangul += int(res.get("hangul", 0))
+        else:
+            res = residue_summary(str(line.get("zh") or ""))
+            kana += res["kana"]
+            hangul += res["hangul"]
+    return {"kana": kana, "hangul": hangul}
 
 
 def _upstream_error_detail(resp: Any) -> str:
@@ -607,9 +657,11 @@ def translate_image(
             except (requests.ConnectionError, requests.Timeout) as exc:
                 if attempt == 0:
                     continue
-                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}") from exc
+                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}",
+                                     code="unavailable.connect") from exc
             except requests.RequestException as exc:
-                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}") from exc
+                raise MTUUnavailable(f"无法连接上游服务: {type(exc).__name__}",
+                                     code="unavailable.connect") from exc
     finally:
         if own_session:
             session.close()
@@ -617,33 +669,36 @@ def translate_image(
     status = resp.status_code
 
     if status in (401, 403):
-        raise MTUUnavailable("认证失败或权限不足：请检查会话令牌与账号权限（HTTP 401/403）")
+        raise MTUUnavailable("认证失败或权限不足：请检查会话令牌与账号权限（HTTP 401/403）",
+                            code="unavailable.auth")
     if status == 404:
-        raise MTUInvalid("上游翻译端点不存在（HTTP 404）")
+        raise MTUInvalid("上游翻译端点不存在（HTTP 404）", code="invalid.endpoint")
     if status == 422:
-        raise MTUInvalid("上游拒绝请求体（HTTP 422：请求格式或图片数据无效）")
+        raise MTUInvalid("上游拒绝请求体（HTTP 422：请求格式或图片数据无效）",
+                         code="invalid.request")
     if 500 <= status < 600:
         detail = _upstream_error_detail(resp)
         suffix = f"：{detail}" if detail else ""
-        raise MTUUnavailable(f"上游服务内部错误（HTTP {status}）{suffix}")
+        raise MTUUnavailable(f"上游服务内部错误（HTTP {status}）{suffix}",
+                             code="unavailable.upstream")
     if not (200 <= status < 300):
-        raise MTUInvalid(f"上游返回异常状态码（HTTP {status}）")
+        raise MTUInvalid(f"上游返回异常状态码（HTTP {status}）", code="invalid.status")
 
     try:
         payload = resp.json()
     except ValueError as exc:
-        raise MTUInvalid("上游响应不是合法 JSON") from exc
+        raise MTUInvalid("上游响应不是合法 JSON", code="invalid.json") from exc
 
     if not isinstance(payload, dict):
-        raise MTUInvalid("上游响应结构非法：期望 JSON 对象")
+        raise MTUInvalid("上游响应结构非法：期望 JSON 对象", code="invalid.structure")
 
     regions = payload.get("regions")
     if not isinstance(regions, list) or not regions:
-        raise MTUInvalid("上游返回无文本区域")
+        raise MTUInvalid("上游返回无文本区域", code="invalid.regions")
 
     lines = regions_to_lines(payload)
     if not lines:
-        raise MTUInvalid("上游返回的区域均无有效译文")
+        raise MTUInvalid("上游返回的区域均无有效译文", code="invalid.empty")
 
     elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
 
@@ -656,5 +711,6 @@ def translate_image(
         "height": payload.get("original_height"),
         "raw_regions": len(regions),
         "elapsed_ms": elapsed_ms,
+        "residue": aggregate_residue(lines),
     }
     return {"lines": lines, "meta": meta}

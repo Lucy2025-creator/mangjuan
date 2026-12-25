@@ -682,26 +682,46 @@ def import_legado_sources(text, query="斗破", lang="zh"):
 UPDATE_MANIFEST_CACHE = {"at": 0.0, "data": {}}
 
 
-def app_update_manifest():
-    """优先读 GitHub main 上的清单，装到手机后不用等下一次打包也能看到新版本。
-    线上取不到时退回 App 内置清单，保证离线至少能检查当前版本。"""
-    local = {}
+def _load_local_manifest() -> dict:
     try:
         local = json.loads((ROOT / "app-manifest.json").read_text(encoding="utf-8"))
+        return local if isinstance(local, dict) else {}
     except (OSError, ValueError):
-        local = {}
+        return {}
+
+
+def app_update_manifest():
+    """优先读 GitHub main 上的清单，装到手机后不用等下一次打包也能看到新版本。
+    线上取不到时退回 App 内置清单，保证离线至少能检查当前版本。
+
+    兼容契约：原有 ``versionCode/versionName/apkUrl/mirrorUrl/sha256/size/changelog``
+    等键保持不变；额外附带 ``updateCheck`` 诊断块，供前端区分“远端有新版”与
+    “远端不可达、仅回退内置清单”（旧客户端忽略未知字段，不受影响）。
+    """
+    local = _load_local_manifest()
     now = time.monotonic()
     cached = UPDATE_MANIFEST_CACHE
     if cached["data"] and now - cached["at"] < 300:
         return cached["data"]
+
+    remote = None
+    reason = "remote_unreachable"
     try:
         payload = json.loads(p.fetch(
             "https://api.github.com/repos/Lucy2025-creator/mangjuan/contents/app-manifest.json"
             f"?ref=main&ts={int(time.time())}", timeout=(4, 12), max_bytes=300_000,
             referer="https://github.com/").content.decode("utf-8", "replace"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("content"), str):
+            raise ValueError("远端清单响应结构无效")
         raw_content = base64.b64decode(payload["content"]).decode("utf-8", "replace")
         remote = json.loads(raw_content)
-        if isinstance(remote, dict) and int(remote.get("versionCode") or 0) >= int(local.get("versionCode") or 0):
+        if not isinstance(remote, dict):
+            raise ValueError("远端清单不是对象")
+        if int(remote.get("versionCode") or 0) < int(local.get("versionCode") or 0):
+            reason = "remote_stale"
+            remote = None
+        else:
+            reason = "remote_ok"
             version = str(remote.get("versionName") or "")
             if version:
                 # 旧清单可能把 apkUrl 写成上一版的下载地址；下载地址必须跟清单版本一致，
@@ -710,12 +730,19 @@ def app_update_manifest():
                             f"v{version}/mangjuan-{version}.apk")
                 remote["apkUrl"] = expected
                 remote["mirrorUrl"] = expected
-            UPDATE_MANIFEST_CACHE.update(at=now, data=remote)
-            return remote
-    except Exception:  # noqa: BLE001
-        pass
-    UPDATE_MANIFEST_CACHE.update(at=now, data=local)
-    return local
+    except Exception:  # noqa: BLE001  远端任何失败都回退内置清单，不向客户端抛堆栈
+        reason = reason if reason != "remote_ok" else "manifest_invalid"
+        remote = None
+
+    if remote is not None:
+        manifest = dict(remote)
+        manifest["updateCheck"] = {"remote": True, "fallback": False, "reason": reason}
+    else:
+        manifest = dict(local)
+        manifest["updateCheck"] = {"remote": False, "fallback": True,
+                                   "reason": reason or "local_fallback"}
+    UPDATE_MANIFEST_CACHE.update(at=now, data=manifest)
+    return manifest
 
 
 DEFERRED_READ = {"qq", "dongman", "sf", "gangan", "jnc", "naver", "tapas", "yawa", "kakupublished",

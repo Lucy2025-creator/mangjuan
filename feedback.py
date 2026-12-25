@@ -77,9 +77,18 @@ def _load_config() -> dict:
 
 def _save_config(cfg: dict) -> None:
     try:
-        tmp = _CONFIG_FILE.with_suffix(".tmp")
+        tmp = _CONFIG_FILE.with_name(f"{_CONFIG_FILE.name}.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(_CONFIG_FILE)
+        last = None
+        for attempt in range(6):
+            try:
+                tmp.replace(_CONFIG_FILE)
+                return
+            except PermissionError as exc:  # noqa: PERF203 Windows 瞬时占用
+                last = exc
+                time.sleep(0.02 * (attempt + 1))
+        if last is not None:
+            raise last
     except OSError:
         pass
 
@@ -136,10 +145,8 @@ def validate_payload(raw: dict) -> tuple[dict, str | None]:
     if not message:
         return {}, "反馈内容不能为空"
     contact = _clean_text(raw.get("contact"), MAX_CONTACT)
-    if len(contact) > MAX_CONTACT:
-        return {}, "联系方式过长"
-    page = _clean_text(raw.get("page"), MAX_META)
-    version = _clean_text(raw.get("version"), MAX_META)
+    page = _clean_text(str(raw.get("page") or ""), MAX_META)
+    version = _clean_text(str(raw.get("version") or ""), MAX_META)
     clean = {
         "category": category,
         "message": message,
@@ -185,7 +192,16 @@ def _save_queue_locked(records: list[dict]) -> None:
     """落盘队列（调用方须持有 _LOCK）；临时文件名带线程编号，避免并发共用句柄。"""
     tmp = _QUEUE_FILE.with_name(f"{_QUEUE_FILE.name}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(_QUEUE_FILE)
+    last = None
+    for attempt in range(6):
+        try:
+            tmp.replace(_QUEUE_FILE)
+            return
+        except PermissionError as exc:  # noqa: PERF203 Windows 瞬时占用
+            last = exc
+            time.sleep(0.02 * (attempt + 1))
+    if last is not None:
+        raise last
 
 
 def _save_queue(records: list[dict]) -> None:

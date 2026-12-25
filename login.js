@@ -122,6 +122,7 @@ function rowTemplate(site) {
   const impArea = document.createElement("textarea");
   impArea.rows = 3;
   impArea.placeholder = "Cookie 串，例如 sid=abc; token=xyz";
+  impArea.setAttribute("aria-label", `粘贴 Cookie 串（${site.name || site.id}）`);
   const impRow = document.createElement("div");
   const impBtn = document.createElement("button");
   impBtn.type = "button";

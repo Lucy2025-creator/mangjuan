@@ -1,4 +1,4 @@
-## 当前版本：5.0.0-alpha.17（源码包 2026-12-25）
+## 当前版本：5.0.0-alpha.18（源码包 2026-12-25）
 
 # 漫卷 · Mangjuan
 
@@ -18,14 +18,14 @@
 
 ## 下载与快速开始
 
-当前版本：**5.0.0-alpha.17**（2026-12-25）
+当前版本：**5.0.0-alpha.18**（2026-12-25）
 
-- **Android APK**：[`mangjuan-5.0.0-alpha.17.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.17/mangjuan-5.0.0-alpha.17.apk)（versionCode 50017，arm64-v8a / x86_64）
-- **完整源码包**：[`mangjuan-source-5.0.0-alpha.17.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.17/mangjuan-source-5.0.0-alpha.17.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
-- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.17>
+- **Android APK**：[`mangjuan-5.0.0-alpha.18.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.18/mangjuan-5.0.0-alpha.18.apk)（versionCode 50018，arm64-v8a / x86_64）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.18.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.18/mangjuan-source-5.0.0-alpha.18.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.18>
 - **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 
-本版重点：来源恢复 5 个中文文字小说源（官方审计合入，novel 87→92，闸门 1099/501/342/92 pass=true）；设置页显式清除密钥控件 + POST 健康探测异步化（不可达后端 3031ms→16ms）+ 代理凭据全面脱敏与 `/api/network` NameError 修复；固定 20 部抽样提升至漫画 5 话/文本 5 章 20/20（17 漫画 + 3 文本小说，新增中文《大唐剑神，一声剑来斩八十一仙》）；MTU 繁简/兼容标点保守归一、6 页 31/31 真实中文、2/3 并发 0 失败；前端骨架残留/焦点环/大字号链路修复与阅读器 58/58 探针；双模拟器 API34/API36 smoke PASS（公网 M8 因宿主 GitHub TLS 不可达 PARTIAL，如实记录）；全量 1406 tests passed。6 个登录站真实复测仍需用户本人合法账号；无真机，仍按 alpha.17 不宣称 beta.1。
+本版重点：Keiyoushi 1027 漫画/多语言池前置清洗 772 → 存活 513 → 严格四段二轮复核最终并入 8 源（6 漫画 + 2 文字小说），官方审计/闸门 **registered 1107 / searchable 509 / readable 350 / novel 94 pass=true**（novel ≥97 目标未达成，如实记录）；后端修复同步包覆盖/清空本机翻译密钥（高危）与纯掩码代理回写，`/api/app-update` 新增 `updateCheck` 并在首页提示无代理/受限网络不可达（不冒充最新）；MTU 7B 残留逐行标注、有限复译（默认 1 次，失败/未改善保留首版）与术语占位保护，6 页 31/31 命中、产品侧假名 0、15 类故障注入零泄漏；固定字号卡片标题/元信息全量跟随 1.3 档且六视口无溢出，72 个动态模板输入框补齐可访问名，`feedback.html` 六视口实测可用；Android 签名链支持外部 keystore 注入/早失败/v1-v3/产物元数据（本机无正式 keystore，仍回退 alpha debug）、OEM WebView 保守加固与 CDP 仅 debug/alpha 通道；固定 20 部 5 话/5 章 **20/20**；双模拟器 API34/API36 smoke/登录桥与公网 M8 alpha.17→alpha.18 实测见 Release 说明。无真机、无真实站点账号，仍按 alpha.18 不宣称 beta.1。
 
 ### 桌面端运行
 

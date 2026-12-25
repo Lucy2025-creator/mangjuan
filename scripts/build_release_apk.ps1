@@ -108,6 +108,31 @@ if (-not $OutputApk) {
     $OutputApk = Join-Path $Repo ("mobile\mangjuan-{0}.apk" -f $versionName)
 }
 
+# --- 0.5 签名模式前置判定（不伪造 keystore，不读取/回显口令） ------------------
+# 口径与 build.gradle signingConfigs.release 一致：
+#   MANGJUAN_KEYSTORE_PATH 非空且文件在位 -> external-release（env 注入正式证书）
+#   否则 -> alpha-debug-fallback（回退 pinned debug.keystore，非生产签名）
+$ksPath = $env:MANGJUAN_KEYSTORE_PATH
+$signingMode = "alpha-debug-fallback"
+$signingKeystore = "mobile/tools/debug.keystore"
+if ($ksPath -and $ksPath.Trim()) {
+    if (-not (Test-Path -LiteralPath $ksPath)) {
+        throw "外部正式 keystore 已配置但文件不存在：$ksPath（请更正 MANGJUAN_KEYSTORE_PATH，" +
+              "或清除该环境变量以回退 alpha debug 证书；不要伪造/提交正式 keystore）"
+    }
+    if (-not $env:MANGJUAN_STORE_PASSWORD -or -not $env:MANGJUAN_KEY_PASSWORD) {
+        throw "外部正式 keystore 路径已注入，但 MANGJUAN_STORE_PASSWORD / MANGJUAN_KEY_PASSWORD 缺失；" +
+              "请补齐环境变量，或清除 MANGJUAN_KEYSTORE_PATH 回退 alpha debug 证书"
+    }
+    $signingMode = "external-release"
+    $signingKeystore = $ksPath
+}
+if ($signingMode -eq "external-release") {
+    Write-Host "== 签名: 外部正式 keystore（env 注入，口令不进仓库）"
+} else {
+    Write-Host "== 签名: 回退 alpha debug 证书（pinned debug.keystore；非生产签名，alpha 周期可覆盖升级）"
+}
+
 # --- 1. 固定构建环境，清理 PYTHON* 污染 ------------------------------------
 $env:JAVA_HOME          = $jdkHome
 $env:ANDROID_HOME       = $sdkHome
@@ -162,17 +187,22 @@ Write-Host "== 产物: $($apkItem.FullName)"
 Write-Host ("== 大小: {0:N0} bytes    SHA-256: {1}" -f $apkItem.Length, $sha)
 
 # --- 4. 可选产物校验 -------------------------------------------------------
+$certSha256 = ""
 if (-not $SkipVerify) {
     if (-not (Test-Path -LiteralPath $verifyPy)) {
         throw "校验脚本不存在：$verifyPy"
     }
     $manifest = Join-Path $Repo "app-manifest.json"
+    $verifyJson = [System.IO.Path]::ChangeExtension($OutputApk, ".verify.json")
     $verifyArgs = @(
         $verifyPy,
         "--apk", $OutputApk,
-        "--repo", $Repo
+        "--repo", $Repo,
+        "--json", $verifyJson
     )
-    if ($CertSha256) {
+    # 仅回退 alpha debug 时 pin 当前 pinned 调试证书；外部正式证书不 pin 调试指纹，
+    # 其连续性以发布清单 / 正式证书指纹为准（见 RELEASE_SIGNING.md 第 5 节）。
+    if ($signingMode -eq "alpha-debug-fallback" -and $CertSha256) {
         $verifyArgs += @("--pin-cert-sha256", $CertSha256)
     }
     if ($StrictVerify) {
@@ -186,6 +216,35 @@ if (-not $SkipVerify) {
     if ($LASTEXITCODE -ne 0) {
         throw "产物校验未通过（退出码 $LASTEXITCODE）"
     }
+    # 从校验 JSON 回读签名证书 SHA-256，写入产物旁的签名元数据（不含口令）。
+    try {
+        $verify = Get-Content -LiteralPath $verifyJson -Raw | ConvertFrom-Json
+        foreach ($r in $verify.results) {
+            if ($r.check -eq "APK 签名校验" -and $r.detail -match "SHA-256=([0-9a-f]{64})") {
+                $certSha256 = $Matches[1]
+            }
+        }
+    } catch {
+        Write-Host "== 警告: 未能从校验结果回读证书指纹（$($_.Exception.Message)）"
+    }
 }
+
+# --- 5. 产物签名元数据（signing.json，不含口令/密钥） ------------------------
+$signingMeta = [ordered]@{
+    versionCode    = $versionCode
+    versionName    = $versionName
+    signingMode    = $signingMode
+    keystore       = $signingKeystore
+    certSha256     = $certSha256
+    note           = if ($signingMode -eq "external-release") {
+        "外部正式 keystore 经环境变量注入；证书连续性以正式发布清单为准。"
+    } else {
+        "未注入外部正式 keystore，本包回退 pinned debug.keystore（非生产签名）；" +
+        "稳定版前须按 docs/RELEASE_SIGNING.md 第 5 节完成正式密钥迁移。"
+    }
+}
+$signingJson = [System.IO.Path]::ChangeExtension($OutputApk, ".signing.json")
+$signingMeta | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $signingJson -Encoding UTF8
+Write-Host "== 签名元数据: $signingJson（mode=$signingMode）"
 
 Write-Host "== 完成: $OutputApk"

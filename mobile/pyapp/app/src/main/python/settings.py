@@ -154,8 +154,14 @@ def _apply_secret_fields(block: dict, current_block: dict) -> dict:
     return merged
 
 
+def _is_mask_only(value: str) -> bool:
+    """代理占位串：仅由掩码字符构成（星号/圆点等），按“未填新值”处理。"""
+    stripped = str(value or "").strip()
+    return bool(stripped) and all(ch in _MASK_CHARS for ch in stripped)
+
+
 def _apply_network(block: dict, current_block: dict) -> dict:
-    """network 块合并；代理地址若提交为空/脱敏串则保留本机原值，不被清空。"""
+    """network 块合并；代理地址若提交为空/掩码串/占位符则保留本机原值，不被清空。"""
     merged = dict(current_block)
     for key, value in block.items():
         if key == "proxy":
@@ -171,7 +177,8 @@ def _apply_network(block: dict, current_block: dict) -> dict:
         return merged
     stripped = raw.strip()
     current = str(current_block.get("proxy") or "")
-    if not stripped or stripped == _redact_proxy(current) or "***@" in stripped:
+    if (not stripped or stripped == _redact_proxy(current) or "***@" in stripped
+            or _is_mask_only(stripped)):
         return merged
     merged["proxy"] = stripped[:300]
     return merged
@@ -408,12 +415,34 @@ def export_safe():
     }
 
 
+def _scrub_remote_translate(block: dict) -> dict:
+    """云端/局域网同步包的 translate 块：剔除密钥令牌与显式清除标志。
+
+    远端包只能同步偏好项，绝不允许写入新密钥、清空本机密钥或携带清除指令；
+    掩码串/空占位也不会进入保存链路。
+    """
+    clean = dict(block)
+    for secret in (*SECRET_TRANSLATE_FIELDS, "clear_api_key"):
+        clean.pop(secret, None)
+    return clean
+
+
 def import_safe(bundle):
     """接收云端设置，只接受白名单块，避免远端覆盖本机密钥。"""
     if not isinstance(bundle, dict):
         return {"ok": False, "error": "设置包格式不正确"}
     patch = {key: bundle[key] for key in ("reader", "search", "personal", "translate")
              if isinstance(bundle.get(key), dict)}
+    translate = patch.get("translate")
+    if isinstance(translate, dict):
+        translate = _scrub_remote_translate(translate)
+        if translate:
+            patch["translate"] = translate
+        else:
+            patch.pop("translate", None)
+    # 远端包永不接受 network / update 块（可能携带代理凭据或更新源地址）。
+    for blocked in ("network", "update"):
+        patch.pop(blocked, None)
     if not patch:
         return {"ok": True, "changed": False}
     save(patch)

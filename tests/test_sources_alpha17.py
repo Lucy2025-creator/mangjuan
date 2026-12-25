@@ -76,8 +76,9 @@ class RecoveryLedgerConsistency(unittest.TestCase):
 class RegistryUnchanged(unittest.TestCase):
     def test_extra_registered_count_unchanged(self):
         extra = json.loads((ROOT / "sources-extra.json").read_text(encoding="utf-8"))
-        # alpha.16 基线 446 行；本轮未新增登记行。
-        self.assertLessEqual(len(extra), 446)
+        # alpha.16 基线 446 行；alpha.17 未新增。alpha.18 起按严格四段结果增量并入，
+        # 只允许增长、不得回落到既有基线以下。
+        self.assertGreaterEqual(len(extra), 446)
 
     def test_recovered_not_adult(self):
         import re

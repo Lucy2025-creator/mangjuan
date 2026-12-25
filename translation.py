@@ -466,6 +466,39 @@ def _quality_retries():
         return 1
 
 
+def _mtu_residue_retries():
+    """MTU 首版残留假名/谚文时的有限复译次数（0..2，默认 1）。
+
+    复译仅在首版确有残留时触发；复译失败或未改善都保留首版，绝不丢条或编造译文。
+    """
+    try:
+        return max(0, min(2, int(_translate_settings().get("mtu_residue_retries") or 1)))
+    except (TypeError, ValueError):
+        return 1
+
+
+def _join_zh(lines) -> str:
+    """把候选译文各行 zh 拼成语句，供残留统计使用。"""
+    return "\n".join(str(ln.get("zh") or "") for ln in lines if isinstance(ln, dict))
+
+
+def _residue_on_translated_line(lines, language: str) -> bool:
+    """残留是否出现在已翻译行上（``zh`` 非空且与 ``jp`` 不同）。
+
+    整条未翻译（``zh == jp``）的行属于质量失败，交给回退链处理，不触发 MTU 复译。
+    """
+    for ln in lines or []:
+        if not isinstance(ln, dict):
+            continue
+        jp = str(ln.get("jp") or "").strip()
+        zh = str(ln.get("zh") or "").strip()
+        if not zh or jp == zh:
+            continue
+        if translation_quality.source_residue_detail(language, zh)["has_residue"]:
+            return True
+    return False
+
+
 def _glossary():
     try:
         return translation_glossary.load()
@@ -566,16 +599,16 @@ def ask_vision(image, language, model, provider=None, strict=False):
         f'最多 {MAX_LINES} 条，没有可读对白时输出 {{"lines":[]}}。' + strict_note
     )
     if active == "mtu":
+        raw_image = base64.b64decode(image)
+        bridge_kwargs = dict(
+            base=_mtu_base(),
+            token=_key(),
+            source_lang=language if language in {"ja", "en", "ko"} else "auto",
+            target_lang="CHS",
+            translator=_mtu_translator(),
+        )
         try:
-            raw_image = base64.b64decode(image)
-            result = mtu_bridge.translate_image(
-                raw_image,
-                base=_mtu_base(),
-                token=_key(),
-                source_lang=language if language in {"ja", "en", "ko"} else "auto",
-                target_lang="CHS",
-                translator=_mtu_translator(),
-            )
+            result = mtu_bridge.translate_image(raw_image, **bridge_kwargs)
         except mtu_bridge.MTUUnavailable as exc:
             # 服务不可达/认证失效/5xx：丢弃该基址的健康缓存，下次立即重新探测，
             # 不让重启或刚恢复的 sidecar 被短 TTL 旧结果掩盖。
@@ -590,6 +623,26 @@ def ask_vision(image, language, model, provider=None, strict=False):
         lines = result.get("lines") if isinstance(result, dict) else None
         if not isinstance(lines, list):
             raise InvalidTranslation("这一页未生成可用译文，可框选对白重试")
+
+        # 有限次复译：首版在已翻译行上仍残留假名/谚文时，按设置再调一次 sidecar，
+        # 取残留更少的版本。复译抛错或未改善都保留首版；不对专名做臆测音译，也不丢弃整行。
+        max_retries = _mtu_residue_retries()
+        if max_retries > 0 and _residue_on_translated_line(lines, language):
+            best_lines = lines
+            best_res = translation_quality.source_residue_detail(language, _join_zh(lines))
+            for _ in range(max_retries):
+                try:
+                    retry_result = mtu_bridge.translate_image(raw_image, **bridge_kwargs)
+                except (mtu_bridge.MTUUnavailable, mtu_bridge.MTUInvalid):
+                    continue  # 复译失败：保留首版，不把瞬时故障升级成整页失败
+                retry_lines = retry_result.get("lines") if isinstance(retry_result, dict) else None
+                if not isinstance(retry_lines, list) or not retry_lines:
+                    continue
+                retry_res = translation_quality.source_residue_detail(language, _join_zh(retry_lines))
+                if (retry_res["kana"] + retry_res["hangul"] <
+                        best_res["kana"] + best_res["hangul"]):
+                    best_lines, best_res = retry_lines, retry_res
+            lines = best_lines
         return lines[:MAX_LINES]
     if active == "device":
         try:

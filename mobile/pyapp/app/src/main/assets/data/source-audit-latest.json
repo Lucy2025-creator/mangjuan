@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-24 00:38:47",
   "query": "auto",
-  "total": 748,
-  "done": 748,
+  "total": 756,
+  "done": 756,
   "reverified": 53,
-  "passed": 342,
+  "passed": 350,
   "failed": 406,
   "duration_ms": 5029125,
   "results": [
@@ -22162,6 +22162,284 @@
       "ms": 0,
       "query": "Chasing The Phoenix",
       "reverified": true
+    },
+    {
+      "ok": true,
+      "source": "ws-fropi-net",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "1 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "11 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "6 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "1256470+ B"
+        }
+      ],
+      "work": "https://fropi.net/series/the-baby-dragon-only-wants-to-live-alone-with-the-princess",
+      "chapter": "https://fropi.net/series/the-baby-dragon-only-wants-to-live-alone-with-the-princess/chapter-1",
+      "pages": 6,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-nyxscans-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "6 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "26 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "14 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "2836344+ B"
+        }
+      ],
+      "work": "https://nyxscans.com/series/asha-of-the-border",
+      "chapter": "https://nyxscans.com/series/asha-of-the-border/chapter-0",
+      "pages": 14,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-punkrecordz-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "1 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "26 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "18 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "295022+ B"
+        }
+      ],
+      "work": "https://punkrecordz.com/manga/one-piece",
+      "chapter": "https://punkrecordz.com/one-piece/1",
+      "pages": 18,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-sleptmanga-com-tr",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "3 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "41 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://sleptmanga.com.tr/novel/the-abandoned-and-terminally-ill-lady-married-a-monster",
+      "chapter": "https://sleptmanga.com.tr/novel/the-abandoned-and-terminally-ill-lady-married-a-monster/1",
+      "pages": 0,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-ww12-tokyoghoulre-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "14 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "9 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "356698+ B"
+        }
+      ],
+      "work": "https://ww12.tokyoghoulre.com/series/Fml0zgGuLJlQT2MvseHOF4cq/koisuru-one-piece",
+      "chapter": "https://ww12.tokyoghoulre.com/chapters/jUrTzTdMnBfOYFoulYVUlfc1",
+      "pages": 9,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-ww3-mangafreak-me",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "2 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "1202 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "45 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "175752+ B"
+        }
+      ],
+      "work": "https://ww3.mangafreak.me/Manga/One_Piece",
+      "chapter": "https://ww3.mangafreak.me/Read1_One_Piece_1",
+      "pages": 45,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-genesistudio-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "1111 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://genesistudio.com/novels/memorize?src=trending",
+      "chapter": "https://genesistudio.com/novels/memorize/chapter-1",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-lnori-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "26 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "21 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "1406024+ B"
+        }
+      ],
+      "work": "https://lnori.com/series/3336/mushoku-tensei-jobless-reincarnation",
+      "chapter": "https://lnori.com/book/12020/mushoku-tensei-jobless-reincarnation-vol-1",
+      "pages": 21,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha18": true
     }
   ],
   "confirmed_alive": [],
@@ -22205,5 +22483,29 @@
       "reverified": 53
     },
     "note": "仅回灌官方口径定向复测通过的 5 个 legado 中文文字小说源；未通过行原样保留。"
+  },
+  "recovery_alpha18": {
+    "at": "2026-12-25 10:41:27",
+    "merged": [
+      "ws-fropi-net",
+      "ws-nyxscans-com",
+      "ws-punkrecordz-com",
+      "ws-sleptmanga-com-tr",
+      "ws-ww12-tokyoghoulre-com",
+      "ws-ww3-mangafreak-me",
+      "ws-genesistudio-com",
+      "ws-lnori-com"
+    ],
+    "skipped": [],
+    "before": {
+      "registered": 1099,
+      "adapter_registered": 717,
+      "directory_registered": 382,
+      "audited": 748,
+      "searchable": 501,
+      "readable": 342,
+      "novel": 92
+    },
+    "note": "alpha18 严格四段（搜索→目录→首话→首图/正文）通过源；未通过行原样保留。"
   }
 }

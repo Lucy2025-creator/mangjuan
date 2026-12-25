@@ -240,6 +240,26 @@ def cmd_fingerprint(args: argparse.Namespace, repo: Path) -> int:
 # 发布前核对（verify / check）
 # ---------------------------------------------------------------------------
 
+def classify_signing_mode(env: dict | None = None) -> str:
+    """判定构建将使用的签名模式（与 build.gradle release 分支口径一致）。
+
+    返回 ``external-release``（外部正式 keystore，路径非空）或
+    ``alpha-debug-fallback``（未注入，回退 pinned debug.keystore）。
+    注意：这里只看环境变量是否配置，不判断文件是否存在；文件存在性由
+    ``keystore_exists`` 与构建编排脚本前置校验。
+    """
+    env = env or os.environ
+    ks = env.get(ENV_KEYSTORE_PATH)
+    if ks and ks.strip():
+        return "external-release"
+    return "alpha-debug-fallback"
+
+
+def keystore_exists(keystore: Path) -> bool:
+    """keystore 文件是否在位（存在且为普通文件）。"""
+    return keystore.is_file()
+
+
 def check_signing_env(env: dict) -> list[dict]:
     """核对签名环境变量配置，返回逐项检查结果（不接触真实 keystore）。"""
     checks: list[dict] = []
@@ -279,6 +299,10 @@ def verify_keystore(keystore: Path, store_pw: str | None, keytool: Path,
 
 def cmd_verify(args: argparse.Namespace, repo: Path) -> int:
     env = os.environ
+    mode = classify_signing_mode(env)
+    print(f"== 签名模式: {mode}" + (
+        "（外部正式 keystore，env 注入）" if mode == "external-release"
+        else "（回退 pinned debug.keystore，非生产签名）"))
     checks = check_signing_env(env)
     keytool = locate_keytool(repo)
 

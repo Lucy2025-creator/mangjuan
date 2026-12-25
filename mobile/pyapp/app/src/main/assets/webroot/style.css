@@ -578,6 +578,11 @@ select:focus,.field select:focus,.field input:focus{outline:none;border-color:rg
   overflow:hidden;
 }
 .app-update[hidden]{display:none}
+.app-update-check{
+  max-width:850px;margin:-14px 0 22px;padding:9px 12px;border:1px solid rgba(255,196,110,.28);border-radius:10px;
+  color:#ffd9a1;background:rgba(255,181,71,.08);font-size:calc(11px * var(--mj-font-scale,1));line-height:1.55;
+}
+.app-update-check[hidden]{display:none}
 .app-update::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.07) 46%,transparent 62%);

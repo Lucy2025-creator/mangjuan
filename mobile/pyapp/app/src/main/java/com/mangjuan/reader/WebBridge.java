@@ -393,8 +393,21 @@ public final class WebBridge {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
         // 桥接视图不注册任何 JavascriptInterface。
         web.setWebViewClient(new GuardClient());
-        // 允许本机 DevTools/CDP 检查桥接视图（不向页面暴露任何接口）。
-        WebView.setWebContentsDebuggingEnabled(true);
+        // WebView 调试（DevTools/CDP）默认关闭；仅可调试构建或 alpha 测试通道开启，
+        // 供双模拟器 smoke/M8 通过 CDP 读取真实 Dock 坐标与更新卡状态。
+        // beta/稳定版（versionName 不含 -alpha）即使沿用调试证书也不会开放调试通道。
+        boolean debuggable = appContext != null && (
+                appContext.getApplicationInfo().flags
+                        & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        boolean alphaChannel = false;
+        try {
+            if (appContext != null) {
+                String vn = appContext.getPackageManager()
+                        .getPackageInfo(appContext.getPackageName(), 0).versionName;
+                alphaChannel = vn != null && vn.toLowerCase(java.util.Locale.ROOT).contains("-alpha");
+            }
+        } catch (Throwable ignored) { /* 版本名不可读时按非调试构建处理 */ }
+        WebView.setWebContentsDebuggingEnabled(debuggable || alphaChannel);
         view = web;
         ensureAttached();
         return web;

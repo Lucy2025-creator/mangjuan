@@ -40,7 +40,30 @@ public final class UpdateChecker {
     private static final java.util.concurrent.atomic.AtomicBoolean checking = new java.util.concurrent.atomic.AtomicBoolean();
     private static final java.util.concurrent.atomic.AtomicBoolean downloading = new java.util.concurrent.atomic.AtomicBoolean();
 
+    // 最近一次更新检查结果（供网页桥 MjUpdate.lastUpdateCheck 读取）：
+    //   pending          尚未检查
+    //   update-available  远端有新版
+    //   up-to-date       远端清单版本不高于本机
+    //   invalid          清单缺少有效版本号/下载地址
+    //   unreachable      无法连接更新服务器（网络/代理不可达，含 TLS 握手失败）
+    //   http-error       服务器返回非 200
+    //   error            其他检查异常
+    private static volatile String lastStatus = "pending";
+    private static volatile String lastDetail = "";
+    private static volatile int lastRemoteCode = 0;
+    private static volatile int lastLocalCode = 0;
+    private static volatile long lastCheckAt = 0L;
+
     private UpdateChecker() {
+    }
+
+    /** 记录最近一次检查结果（不含下载地址/口令），供诊断桥读取。 */
+    private static void recordResult(String status, String detail, int remoteCode, int localCode) {
+        lastStatus = status;
+        lastDetail = detail == null ? "" : detail;
+        lastRemoteCode = remoteCode;
+        lastLocalCode = localCode;
+        lastCheckAt = System.currentTimeMillis();
     }
 
     /** 当前 App 的 versionCode。 */
@@ -108,33 +131,75 @@ public final class UpdateChecker {
             checking.set(false);
             return;
         }
+        int localCode = currentVersion(activity);
         try {
             JSONObject manifest = manifestUrl.isEmpty() ? fromGitHub(repo) : fetchJson(manifestUrl);
             int remoteCode = manifest.optInt("versionCode", 0);
             String remoteName = manifest.optString("versionName", "");
             String apkUrl = manifest.optString("apkUrl", "");
             String changelog = manifest.optString("changelog", "");
-            int localCode = currentVersion(activity);
             if (remoteCode <= 0 || (remoteCode > localCode && apkUrl.isEmpty())) {
-                    if (manual) toast(activity, remoteCode <= 0 ? "更新清单版本无效" : "新版暂缺下载地址，请稍后重试");
-                    return;
-                }
-                activity.getSharedPreferences("mangjuan-update", Context.MODE_PRIVATE)
-                        .edit().putLong("last_check", System.currentTimeMillis()).apply();
-                if (remoteCode <= localCode) {
+                String reason = remoteCode <= 0 ? "更新清单版本无效" : "新版暂缺下载地址，请稍后重试";
+                recordResult("invalid", reason, remoteCode, localCode);
+                if (manual) toast(activity, reason);
+                return;
+            }
+            // 仅在成功拿到有效清单后更新节流时间戳；不可达/无效不刷新，保留稍后重试机会。
+            activity.getSharedPreferences("mangjuan-update", Context.MODE_PRIVATE)
+                    .edit().putLong("last_check", System.currentTimeMillis()).apply();
+            if (remoteCode <= localCode) {
+                recordResult("up-to-date", "已是最新版本（" + localCode + "）", remoteCode, localCode);
                 if (manual) toast(activity, "已是最新版本（" + localCode + "）");
                 return;
             }
+            recordResult("update-available", "发现新版本 " + remoteName, remoteCode, localCode);
             if (manual) {
                 MAIN.post(() -> promptUpdate(activity, remoteName, remoteCode, apkUrl, changelog, true));
             } else {
                 notifyUpdate(activity, remoteName, remoteCode, apkUrl, changelog);
             }
         } catch (Exception e) {
-            if (manual) toast(activity, "检查更新失败：" + e.getMessage());
+            String status;
+            String detail;
+            if (isNetworkUnreachable(e)) {
+                // 网络/代理不可达（含 UnknownHost / 连接拒绝 / 超时 / TLS 握手失败）：
+                // 不要让用户误以为“已是最新”，提示检查网络或代理后重试；不刷新节流时间。
+                status = "unreachable";
+                detail = "无法连接更新服务器，请检查网络或代理后重试";
+            } else if (isHttpError(e)) {
+                status = "http-error";
+                detail = "更新服务器返回异常：" + e.getMessage();
+            } else {
+                status = "error";
+                detail = "检查更新失败：" + e.getMessage();
+            }
+            recordResult(status, detail, lastRemoteCode, localCode);
+            if (manual) toast(activity, detail);
         } finally {
             checking.set(false);
         }
+    }
+
+    /** 判定异常是否属于网络/代理不可达（连接、解析、超时、TLS 握手）。 */
+    private static boolean isNetworkUnreachable(Throwable e) {
+        Throwable current = e;
+        while (current != null) {
+            if (current instanceof java.net.UnknownHostException
+                    || current instanceof java.net.ConnectException
+                    || current instanceof java.net.NoRouteToHostException
+                    || current instanceof java.net.SocketTimeoutException
+                    || current instanceof javax.net.ssl.SSLException) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
+    }
+
+    /** 判定是否为服务器返回的非 200（消息带 “HTTP ” 前缀，来自 fromGitHub/fetchJson）。 */
+    private static boolean isHttpError(Throwable e) {
+        String message = e == null ? "" : String.valueOf(e.getMessage());
+        return message.startsWith("GitHub HTTP ") || message.startsWith("HTTP ");
     }
 
     /**
@@ -554,6 +619,21 @@ public final class UpdateChecker {
         return out.toByteArray();
     }
 
+    /** 最近一次检查结果的 JSON 快照（供网页桥读取）。 */
+    static String lastUpdateCheckJson() {
+        JSONObject o = new JSONObject();
+        try {
+            o.put("status", lastStatus);
+            o.put("detail", lastDetail);
+            o.put("remoteCode", lastRemoteCode);
+            o.put("localCode", lastLocalCode);
+            o.put("checkedAt", lastCheckAt);
+        } catch (Exception ignored) {
+            // 快照序列化失败时返回空对象，网页侧按缺省处理
+        }
+        return o.toString();
+    }
+
     /** 后台线程回到主线程前，确认 Activity 仍在前台存活，避免对已销毁页面弹安装器 / Toast。 */
     private static boolean alive(Activity activity) {
         return activity != null && !activity.isFinishing() && !activity.isDestroyed();
@@ -605,6 +685,16 @@ public final class UpdateChecker {
         @JavascriptInterface
         public String getConfiguredRepo() {
             return configured(activity)[1];
+        }
+
+        /**
+         * 最近一次更新检查结果（JSON 字符串）：status / detail / remoteCode /
+         * localCode / checkedAt。远端清单不可达时 status=unreachable，网页侧可据此
+         * 提示“检查网络或代理后重试”，而不是把回退内置清单误报成已是最新。
+         */
+        @JavascriptInterface
+        public String lastUpdateCheck() {
+            return UpdateChecker.lastUpdateCheckJson();
         }
 
         @JavascriptInterface

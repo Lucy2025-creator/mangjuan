@@ -162,12 +162,30 @@ def is_listening(host: str, port: int, timeout: float = 1.5) -> bool:
         return False
 
 
+def _norm_target(base: str) -> str:
+    """规范化基址用于缓存键；非法地址退回去斜杠原值，保证键稳定可复现。
+
+    只取 scheme + 主机（含端口），去掉路径/尾斜杠；不调用 bridge 的完整校验，
+    以便在 bridge 被整体 mock 的单测里也能得到稳定键。
+    """
+    text = str(base or "").strip()
+    if not text:
+        return ""
+    if "://" not in text:
+        text = "http://" + text
+    scheme, rest = text.split("://", 1)
+    if scheme not in ("http", "https"):
+        return str(base).rstrip("/")
+    host = rest.split("/", 1)[0].lower()
+    return f"{scheme}://{host}"
+
+
 def health(base: Optional[str] = None, token: str = "", timeout: float = 5) -> dict[str, Any]:
     """健康检查（带短 TTL 缓存），结果结构与 ``mtu_bridge.health`` 一致。
 
     缓存仅在 ``ok`` 状态下复用；不可达结果不缓存，以便服务恢复后立即感知。
     """
-    target = base or default_base()
+    target = _norm_target(base or default_base())
     # 缓存键纳入令牌：令牌更换后不能复用旧会话的 ok 结果。
     cache_key = f"{target}|{token or ''}"
     now = time.monotonic()
@@ -184,13 +202,18 @@ def health(base: Optional[str] = None, token: str = "", timeout: float = 5) -> d
 
 
 def invalidate_cache(base: Optional[str] = None) -> None:
-    """清除健康检查缓存（测试 / 手动刷新用）。"""
+    """清除健康检查缓存（测试 / 手动刷新用）。
+
+    按规范化基址 + 令牌段精确前缀匹配（``base|token``），避免
+    ``http://host:8000`` 误删 ``http://host:8000-evil`` 等同前缀键。
+    """
     if base is None:
         _HEALTH_CACHE.clear()
-    else:
-        stale = [k for k in _HEALTH_CACHE if k.startswith(base)]
-        for key in stale:
-            _HEALTH_CACHE.pop(key, None)
+        return
+    norm = _norm_target(base)
+    stale = [k for k in _HEALTH_CACHE if k == norm or k.startswith(norm + "|")]
+    for key in stale:
+        _HEALTH_CACHE.pop(key, None)
 
 
 def launch_command(install: Optional[str] = None, host: str = "127.0.0.1",

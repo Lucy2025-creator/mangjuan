@@ -51,6 +51,30 @@
 `debug` 构建类型仍使用 `signingConfigs.debug`；`release` 构建类型使用
 `signingConfigs.release`。**未设置环境变量时，release 产物与现状签名完全一致。**
 
+### 2.2 alpha.18 签名模式判定与产物元数据（5.0.0-alpha.18）
+
+构建链把签名结果显式分为两种模式，全程**不伪造、不生成正式 keystore**：
+
+| 模式 | 判定条件 | 含义 |
+|---|---|---|
+| `external-release` | `MANGJUAN_KEYSTORE_PATH` 非空且文件在位，且库/密钥口令环境变量已注入 | 外部正式证书，env 注入，口令不进仓库 |
+| `alpha-debug-fallback` | 未注入 `MANGJUAN_KEYSTORE_PATH`，或路径已配置但文件缺失 | 回退 pinned `debug.keystore`（非生产签名，alpha 周期可覆盖升级） |
+
+- **早失败（不静默回退）**：`build_release_apk.ps1` 在构建前判定模式；若外部 keystore
+  路径已配置但文件不存在，或口令环境变量缺失，直接抛错中止——不静默退回调试证书，
+  也不把误配置当成正式签名出包。
+- **产物元数据**：构建校验通过后，在产物 APK 旁写 `<apk>.signing.json`（不含口令/密钥）：
+  `versionCode / versionName / signingMode / keystore / certSha256 / note`；
+  `certSha256` 由 `verify_release_artifacts.py` 的校验结果回读。
+- **签名方案**：`signingConfigs.release` 显式启用 v1/JAR、v2/APK、v3/APK 签名；
+  `release` 构建类型显式 `debuggable false`。
+- **证书来源分类**：`verify_release_artifacts.py` 输出 `signing.cert_source`：
+  `alpha-debug(pinned)` / `external-release-or-unpinned` / `external-or-changed` / `unknown`；
+  回退模式才 pin 当前调试证书指纹，外部正式证书不 pin 调试指纹（连续性以正式发布清单为准）。
+- **当前状态（2026-12-25）**：用户尚未提供正式 keystore，构建链仍为
+  `alpha-debug-fallback`，pinned 调试证书 SHA-256 `04b5c519…b6eb8ed`；本轮回退分支、
+  口令处理与证书指纹未改动。
+
 ## 3. 构建与校验步骤
 
 ### 3.1 前置：版本号

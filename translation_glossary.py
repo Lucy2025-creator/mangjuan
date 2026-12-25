@@ -139,6 +139,22 @@ def lookup(glossary: Dict[str, Any], term: str) -> Optional[Dict[str, str]]:
     return None
 
 
+def _protected_literals(entries: List[Dict[str, Any]]) -> List[str]:
+    """收集需要在别名替换期间受保护的规范词：target 与 term（长度 >= 2）。
+
+    按长度降序，避免短规范词被长别名替换时先被拆开；去重保序。
+    """
+    literals: List[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        for lit in (str(entry.get("target") or ""), str(entry.get("term") or "")):
+            if len(lit) >= 2 and lit not in literals:
+                literals.append(lit)
+    literals.sort(key=len, reverse=True)
+    return literals
+
+
 def apply(lines: List[Dict[str, Any]], glossary: Dict[str, Any],
           language: str = "ja") -> List[Dict[str, Any]]:
     """译后应用术语表：纠正配置过的错译别名，保留行顺序与框。
@@ -146,6 +162,8 @@ def apply(lines: List[Dict[str, Any]], glossary: Dict[str, Any],
     规则：
     - 译文整条等于别名（去空白）-> 替换为规范译法；
     - 译文包含长度 >= 2 的别名子串 -> 子串替换为规范译法；
+    - 规范译法/术语在替换期间用占位符保护，避免被其它条目的别名二次拆改；
+    - 别名与规范译法相同的自映射跳过；长度 < 2 的别名只做整条匹配，不做子串替换；
     - 原文 ``jp`` 含术语但译文未命中时，不强行改译文（避免破坏行对齐），
       缺失情况由质量校验模块记录。
     """
@@ -155,14 +173,24 @@ def apply(lines: List[Dict[str, Any]], glossary: Dict[str, Any],
     if not entries or not isinstance(lines, list):
         return lines
 
+    protected = _protected_literals(entries)
     out: List[Dict[str, Any]] = []
     for line in lines:
         if not isinstance(line, dict):
             out.append(line)
             continue
         zh = str(line.get("zh") or "")
-        jp = str(line.get("jp") or "")
         changed = False
+
+        # 1) 占位保护：先把已有的规范译法/术语替换成占位符，替换完成再还原。
+        placeholders: Dict[str, str] = {}
+        for lit in protected:
+            if lit in zh:
+                token = f"\x00{len(placeholders)}\x00"
+                placeholders[token] = lit
+                zh = zh.replace(lit, token)
+
+        # 2) 别名纠正；按别名长度降序，先替换长别名，避免短别名抢先截断。
         for entry in entries:
             if not isinstance(entry, dict):
                 continue
@@ -170,18 +198,22 @@ def apply(lines: List[Dict[str, Any]], glossary: Dict[str, Any],
             if not target:
                 continue
             aliases = [a for a in (entry.get("aliases") or []) if isinstance(a, str)]
+            aliases.sort(key=len, reverse=True)
             for alias in aliases:
-                if not alias:
+                if not alias or alias == target:
                     continue
                 if zh.strip() == alias:
                     zh = target
                     changed = True
-                    break
+                    continue
                 if len(alias) >= 2 and alias in zh:
                     zh = zh.replace(alias, target)
                     changed = True
-            if zh.strip() == target:
-                break
+
+        # 3) 还原受保护的规范词。
+        for token, lit in placeholders.items():
+            zh = zh.replace(token, lit)
+
         # 术语在原文出现、译文却完全没有规范译法且没有别名可纠：保持原样，
         # 这里不追加文字，避免破坏对齐。
         if changed:

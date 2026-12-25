@@ -137,7 +137,15 @@ public class MainActivity extends Activity {
         try {
             BootLog.stage(this, "creating WebView");
             web = new WebView(this);
-            BootLog.stage(this, "WebView created");
+            // 记录系统 WebView 包名/版本；OEM 缺 WebView 或包不可用时由 Diagnostics 暴露，
+            // 避免把“无 WebView”误判成引擎崩溃。
+            try {
+                android.content.pm.PackageInfo wv = WebView.getCurrentWebViewPackage();
+                BootLog.stage(this, "WebView created, provider="
+                        + (wv == null ? "none" : wv.packageName + " " + wv.versionName));
+            } catch (Throwable probe) {
+                BootLog.stage(this, "WebView provider probe: " + probe.getClass().getSimpleName());
+            }
         } catch (Throwable error) {
             // 容器没有 Android System WebView 时 new WebView 会直接抛异常。
             // 这里不崩，给一个可复制的原生说明页。
@@ -177,6 +185,8 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        // 主界面只加载本机 127.0.0.1 引擎；混合内容策略保留为允许，是因为阅读器图片
+        // 经本机引擎代理返回，避免误拦引擎侧回源；主界面不会导航到任何站外地址。
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         // 凭据隔离：UI 页只加载本地引擎；不保存表单/密码，关闭第三方 cookie，
         // 不开放文件/内容访问，不允许页面自动弹新窗。
@@ -186,6 +196,13 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
+        // 不使用定位能力：显式关闭，避免页面触发定位授权弹窗（minSdk 24 兼容）。
+        settings.setGeolocationEnabled(false);
+        // 安全浏览显式开启（API 26+；低版本 WebView 无此开关，保持默认）。
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            settings.setSafeBrowsingEnabled(true);
+        }
         settings.setUserAgentString(settings.getUserAgentString() + " MangjuanApp/" + UpdateChecker.versionName(this));
         web.addJavascriptInterface(new UpdateChecker.Bridge(this), "MjUpdate");
         web.addJavascriptInterface(new LoginBridge(this), "MjLogin");

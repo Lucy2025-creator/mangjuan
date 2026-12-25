@@ -33,11 +33,24 @@ _CACHE = {"at": 0.0, "proxy": "", "probe": None}
 
 _CRED_RE = re.compile(r"(?i)((?:https?|socks5h?)://)([^/@\s]+:[^/@\s]+@)")
 MODES = {"auto", "direct", "system", "http", "socks5"}
+_MASK_CHARS = set("•*·○◦●※✱xX　")
 
 
 def redact(text):
     """3.12.0：任何返回前端/日志/诊断的文本都不能带代理账密。"""
     return _CRED_RE.sub(r"\1***@", str(text or ""))
+
+
+def _is_mask_placeholder(raw, current: str = "") -> bool:
+    """提交值为空/脱敏串/纯掩码占位时，按“未填新代理”处理，回退本机已存代理。"""
+    value = str(raw or "").strip()
+    if not value:
+        return True
+    if "***@" in value:
+        return True
+    if current and value == redact(current):
+        return True
+    return all(ch in _MASK_CHARS for ch in value)
 
 
 def normalize_proxy(value, mode=""):
@@ -340,7 +353,11 @@ def configure(payload):
     if mode not in MODES:
         raise ValueError("代理模式只能是 直连/系统代理/HTTP/SOCKS5/自动")
     raw_proxy = payload.get("proxy") if "proxy" in payload else current.get("proxy") or ""
-    raw_proxy = str(raw_proxy or "").strip()
+    if _is_mask_placeholder(raw_proxy, str(current.get("proxy") or "")):
+        # 前端回传空/掩码/占位串表示“不改代理”，回退本机已存代理，不拿掩码去验证。
+        raw_proxy = str(current.get("proxy") or "").strip()
+    else:
+        raw_proxy = str(raw_proxy or "").strip()
     auto = bool(payload.get("auto", mode == "auto"))
     verified = None
     stored_proxy = normalize_proxy(raw_proxy, mode if mode in ("http", "socks5") else "")
