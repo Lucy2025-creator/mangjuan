@@ -1,4 +1,4 @@
-## 当前版本：5.0.0-alpha.18（源码包 2026-12-25）
+## 当前版本：5.0.0-alpha.19（源码包 2026-12-25）
 
 # 漫卷 · Mangjuan
 
@@ -18,14 +18,15 @@
 
 ## 下载与快速开始
 
-当前版本：**5.0.0-alpha.18**（2026-12-25）
+当前版本：**5.0.0-alpha.19**（2026-12-25）
 
-- **Android APK**：[`mangjuan-5.0.0-alpha.18.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.18/mangjuan-5.0.0-alpha.18.apk)（versionCode 50018，arm64-v8a / x86_64）
-- **完整源码包**：[`mangjuan-source-5.0.0-alpha.18.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.18/mangjuan-source-5.0.0-alpha.18.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
-- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.18>
+- **Android APK（alpha 通道，pinned 调试证书）**：[`mangjuan-5.0.0-alpha.19.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-5.0.0-alpha.19.apk)（versionCode 50019，arm64-v8a / x86_64，可覆盖升级旧 alpha）
+- **Android APK（prod 渠道，正式 keystore 签名）**：[`mangjuan-5.0.0-alpha.19.prod.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-5.0.0-alpha.19.prod.apk)（包名 `com.mangjuan.reader.prod`，与 alpha 包并存；正式密钥仅在仓库外，升级迁移见 [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.19.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-source-5.0.0-alpha.19.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.19>
 - **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 
-本版重点：Keiyoushi 1027 漫画/多语言池前置清洗 772 → 存活 513 → 严格四段二轮复核最终并入 8 源（6 漫画 + 2 文字小说），官方审计/闸门 **registered 1107 / searchable 509 / readable 350 / novel 94 pass=true**（novel ≥97 目标未达成，如实记录）；后端修复同步包覆盖/清空本机翻译密钥（高危）与纯掩码代理回写，`/api/app-update` 新增 `updateCheck` 并在首页提示无代理/受限网络不可达（不冒充最新）；MTU 7B 残留逐行标注、有限复译（默认 1 次，失败/未改善保留首版）与术语占位保护，6 页 31/31 命中、产品侧假名 0、15 类故障注入零泄漏；固定字号卡片标题/元信息全量跟随 1.3 档且六视口无溢出，72 个动态模板输入框补齐可访问名，`feedback.html` 六视口实测可用；Android 签名链支持外部 keystore 注入/早失败/v1-v3/产物元数据（本机无正式 keystore，仍回退 alpha debug）、OEM WebView 保守加固与 CDP 仅 debug/alpha 通道；固定 20 部 5 话/5 章 **20/20**；双模拟器 API34/API36 smoke/登录桥与公网 M8 alpha.17→alpha.18 实测见 Release 说明。无真机、无真实站点账号，仍按 alpha.18 不宣称 beta.1。
+本版重点：严格四段来源闸门 **registered 1111 / searchable 513 / readable 354 / novel 97 pass=true**，较 alpha.18 各 +4/+4/+4/+3，**novel ≥97 目标闭合**（新增 3 个英文文字小说 + 1 个条漫，均逐章实测通过，未绕付费墙/DRM/验证码/成人站）；正式发布 keystore 已在仓库外生成并备份/恢复演练，构建链支持 `-ProdChannel` 独立 `.prod` 包名与正式签名、校验拒绝调试证书，并给出 alpha→prod 并存迁移策略，本版同时提供正式签名 `.prod.apk`；反馈公开可读通路（ntfy）完成真实 E2E 回读四字段匹配并加固脱敏/超时/outbox；MTU 翻译新增 auto/quality/speed/balanced 策略、模型健康冷却/延迟排序、术语一致性检查与导入导出，6 页 30/30 区域命中、产品侧假名 0、并发 3/3 成功、15 类故障注入 10/10 符合；登录页新增「登录自助复测」四阶段面板（6 真实站点 + 本地合成桩，临时凭据仅存内存、结果自动脱敏导出），打卡/成就/更新进度补无障碍状态并完善下载失败回退提示；`/api/app-update` 改为 raw-first 拉取清单（避开 GitHub API 匿名限流）并保留 API 回退与 30s 短负缓存。固定 20 部严格验收、全量回归、双模拟器 smoke/登录桥/公网 M8 结果见 Release 说明。无物理真机、无用户真实站点账号、无 `GH_FEEDBACK_TOKEN`、正式密钥仅本机单处备份（缺第二处离线介质），仍按 alpha.19 不宣称 beta.1。
 
 ### 桌面端运行
 

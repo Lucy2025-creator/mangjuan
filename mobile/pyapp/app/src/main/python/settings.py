@@ -30,6 +30,7 @@ DEFAULTS = {
         "provider_strategy": "auto",
         "quality_threshold": 70,
         "quality_retries": 1,
+        "model_preference": "auto",
     },
     "reader": {"fit": "page", "brightness": 100, "theme": "dark", "gap": 6},
     "search": {"languages": "all", "wide": True, "preferred": []},
@@ -217,6 +218,9 @@ def _coerce(raw):
         data["translate"]["quality_retries"] = max(0, min(2, int(translate.get("quality_retries", 1))))
     except (TypeError, ValueError):
         pass
+    preference = str(translate.get("model_preference") or "auto").strip().lower()
+    if preference in {"auto", "quality", "speed", "balanced"}:
+        data["translate"]["model_preference"] = preference
 
     reader = raw.get("reader") if isinstance(raw.get("reader"), dict) else {}
     if reader.get("fit") in FITS:

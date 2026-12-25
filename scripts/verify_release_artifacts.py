@@ -166,6 +166,32 @@ def parse_badging(aapt: Path, apk: Path):
     return info, None
 
 
+def check_debuggable(aapt: Path, apk: Path) -> None:
+    """best-effort 读取 AndroidManifest.xml，确认 release 包 debuggable=false。
+
+    aapt xmltree 仅在 debuggable=true 时输出该布尔属性；缺失即视为 false。
+    工具缺失记 SKIP，不伪造通过。
+    """
+    if aapt is None:
+        record(LEVEL_SKIP, "release debuggable=false", "未找到 aapt.exe；跳过")
+        return
+    rc, out, err = run([aapt, "dump", "xmltree", apk, "AndroidManifest.xml"], apk)
+    if rc != 0:
+        record(LEVEL_SKIP, "release debuggable=false",
+               f"aapt xmltree 退出码 {rc}：{err[:200]}")
+        return
+    m = re.search(r"debuggable\b.*?0x(?:ffffffff|1)\b", out)
+    if m and re.search(r"debuggable", out):
+        # 进一步区分：xmltree 中布尔真为 0xffffffff / 0x1；属性缺失即 false
+        attr = re.search(r"A: android:debuggable\([^)]*\)=\(type 0x12\)(0x[0-9a-fA-F]+)", out)
+        if attr and attr.group(1).lower() in ("0xffffffff", "0x1"):
+            record(LEVEL_FAIL, "release debuggable=false",
+                   "AndroidManifest 中 debuggable=true，违反 release 构建要求")
+            return
+    record(LEVEL_OK, "release debuggable=false",
+           "Manifest 未声明 debuggable=true（release 构建类型 debuggable false）")
+
+
 # ---------------------------------------------------------------------------
 # 签名校验（apksigner）
 # ---------------------------------------------------------------------------
@@ -174,6 +200,11 @@ DN_RE = re.compile(r"Signer #\d+ certificate DN:\s+(.*)")
 SHA256_RE = re.compile(r"SHA-256 digest:\s+([0-9a-fA-F:]+)")
 SHA1_RE = re.compile(r"SHA-1 digest:\s+([0-9a-fA-F:]+)")
 MD5_RE = re.compile(r"MD5 digest:\s+([0-9a-fA-F:]+)")
+SCHEME_RE = re.compile(
+    r"Verified using (v[123])(?:\.\d)? scheme[^:]*:\s*(true|false)", re.IGNORECASE)
+
+# alpha 旧 pinned 调试证书指纹（prod 渠道包禁止使用该证书）
+ALPHA_DEBUG_PIN_SHA256 = "04b5c519374a17881c1089f7db287da615f8dad04f78c857d3f49c225b6eb8ed"
 
 
 def _norm_fingerprint(raw: str) -> str:
@@ -194,8 +225,9 @@ def classify_cert_source(cert_sha256: str | None, pin_cert_sha256: str | None) -
     return "external-release-or-unpinned"
 
 
-def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str):
-    rc, out, err = run([apksigner, "verify", "--print-certs", apk], apk)
+def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str,
+                     prod_channel: bool = False):
+    rc, out, err = run([apksigner, "verify", "-v", "--print-certs", apk], apk)
     if rc != 0:
         record(LEVEL_FAIL, "APK 签名校验",
                f"apksigner 退出码 {rc}: {err[:300]}")
@@ -204,16 +236,34 @@ def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str):
     s256 = SHA256_RE.search(out)
     s1 = SHA1_RE.search(out)
     md5 = MD5_RE.search(out)
+    schemes = sorted({m.group(1).lower() for m in SCHEME_RE.finditer(out)
+                      if m.group(2).lower() == "true"})
     info = {
         "dn": dn.group(1).strip() if dn else None,
         "cert_sha256": _norm_fingerprint(s256.group(1)) if s256 else None,
         "cert_sha1": _norm_fingerprint(s1.group(1)) if s1 else None,
         "cert_md5": _norm_fingerprint(md5.group(1)) if md5 else None,
+        "schemes": schemes,
     }
     info["cert_source"] = classify_cert_source(info["cert_sha256"], pin_cert_sha256)
     record(LEVEL_OK, "APK 签名校验",
            f"签名方案通过；来源={info['cert_source']}；DN={info['dn']}；"
-           f"证书 SHA-256={info['cert_sha256']}")
+           f"证书 SHA-256={info['cert_sha256']}；schemes={schemes}")
+
+    # 签名方案齐备性：v2/v3 为 minSdk24+ 必备；v1/JAR 由 AGP 按 minSdk 自动取舍，
+    # 与既有 alpha 基线对齐（基线同样 v2+v3，v1 未启用），缺失记 WARN 不阻断。
+    required = ("v2", "v3")
+    missing = [s for s in required if s not in schemes]
+    if missing:
+        record(LEVEL_FAIL, "签名方案 v2/v3",
+               f"缺少必备签名方案：{missing}；实际 {schemes}")
+    else:
+        record(LEVEL_OK, "签名方案 v2/v3",
+               f"v2/APK、v3/APK 验签通过；实际 schemes={schemes}")
+    if "v1" not in schemes:
+        record(LEVEL_WARN, "签名方案 v1/JAR",
+               "v1/JAR 未启用（AGP 按 minSdk 24 取舍，与既有 alpha 基线一致）")
+
     if pin_cert_sha256:
         pin = _norm_fingerprint(pin_cert_sha256)
         if info["cert_sha256"] == pin:
@@ -226,6 +276,15 @@ def verify_signature(apksigner: Path, apk: Path, pin_cert_sha256: str):
         record(LEVEL_WARN, "签名证书连续性（未固定）",
                "未提供 --pin-cert-sha256；请与上一发布版本证书指纹人工比对，"
                "更换证书将破坏覆盖升级。")
+
+    if prod_channel:
+        is_alpha = info["cert_sha256"] == ALPHA_DEBUG_PIN_SHA256
+        if is_alpha:
+            record(LEVEL_FAIL, "prod 渠道证书隔离",
+                   "prod 渠道包误用 alpha pinned 调试证书；必须使用外部正式 keystore")
+        else:
+            record(LEVEL_OK, "prod 渠道证书隔离",
+                   "prod 渠道包证书 ≠ alpha 调试证书（未命中 pinned 指纹）")
     return info
 
 
@@ -404,9 +463,13 @@ def compare_external_manifest(manifest_path: Path, badging, apk_sha256, apk_size
         problems.append(f"versionCode 清单 {manifest.get('versionCode')} ≠ 期望 {expected_code}")
     if expected_name is not None and manifest.get("versionName") != expected_name:
         problems.append(f"versionName 清单 {manifest.get('versionName')} ≠ 期望 {expected_name}")
-    if expected_sha is not None and manifest.get("sha256", "").lower() != expected_sha:
+    try:
+        manifest_size = int(manifest.get("size"))
+    except (TypeError, ValueError):
+        manifest_size = None
+    if expected_sha is not None and (manifest.get("sha256") or "").lower() != expected_sha:
         problems.append("sha256 清单值 ≠ APK 实际值")
-    if expected_size is not None and int(manifest.get("size", -1)) != expected_size:
+    if expected_size is not None and manifest_size != expected_size:
         problems.append(f"size 清单 {manifest.get('size')} ≠ APK 实际 {expected_size}")
     if not manifest.get("apkUrl"):
         problems.append("清单缺少 apkUrl")
@@ -414,7 +477,7 @@ def compare_external_manifest(manifest_path: Path, badging, apk_sha256, apk_size
     # 清单自描述值必须与 APK 实际值一致（硬约束）
     if manifest.get("sha256") and manifest["sha256"].lower() != apk_sha256:
         problems.append("清单 sha256 与 APK 实际 SHA-256 不一致")
-    if int(manifest.get("size", -1)) != apk_size:
+    if manifest_size != apk_size:
         problems.append("清单 size 与 APK 实际大小不一致")
 
     if problems:
@@ -444,6 +507,8 @@ def main(argv=None):
     ap.add_argument("--expected-size", type=int, default=None)
     ap.add_argument("--pin-cert-sha256", default=None,
                     help="固定签名证书 SHA-256（连续性校验），冒号分隔或纯十六进制均可")
+    ap.add_argument("--prod-channel", action="store_true",
+                    help="prod 渠道硬约束：禁止使用 alpha 调试证书，校验 v1/v2/v3 与 debuggable=false")
     ap.add_argument("--json", default=None, help="可选：结果写入 JSON 文件")
     ap.add_argument("--strict", action="store_true",
                     help="严格模式：WARN 也判为失败")
@@ -507,7 +572,11 @@ def main(argv=None):
     if apksigner is None:
         record(LEVEL_SKIP, "APK 签名校验", "未找到 apksigner.bat；跳过签名校验")
     else:
-        signing_info = verify_signature(apksigner, apk, args.pin_cert_sha256)
+        signing_info = verify_signature(apksigner, apk, args.pin_cert_sha256,
+                                        prod_channel=args.prod_channel)
+
+    # 3.5 release 构建类型 debuggable 确认（best-effort，aapt 缺失记 SKIP）
+    check_debuggable(aapt, apk)
 
     # 4. 内嵌资产 / dex / 清单
     try:

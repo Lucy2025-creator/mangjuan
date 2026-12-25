@@ -139,6 +139,152 @@ def lookup(glossary: Dict[str, Any], term: str) -> Optional[Dict[str, str]]:
     return None
 
 
+# --------------------------------------------------------------------------- #
+# 一致性检查 / 导入导出（5.0.0-alpha.19）
+# --------------------------------------------------------------------------- #
+
+def check_consistency(glossary: Dict[str, Any]) -> List[Dict[str, object]]:
+    """静态检查术语表的冲突与链式改写风险；只读校验，不修改条目。
+
+    返回问题列表，每项含 ``code/index/term/alias/message``：
+    - ``invalid.glossary / invalid.entries / invalid.entry``：结构非法；
+    - ``empty.term / empty.target``：必填字段为空；
+    - ``duplicate.term``：源词重复（大小写折叠）；
+    - ``self.alias``：别名与自身规范译法相同（应用时跳过）；
+    - ``shared.alias``：同一别名映射到多个规范译法；
+    - ``chain.alias``：别名同时是另一条目规范译法，存在链式改写风险；
+    - ``alias.substr.target``：别名是另一规范译法的子串，存在部分改写风险。
+    """
+    issues: List[Dict[str, object]] = []
+    if not isinstance(glossary, dict):
+        return [{"code": "invalid.glossary", "message": "术语表不是对象"}]
+    entries = glossary.get("entries")
+    if not isinstance(entries, list):
+        return [{"code": "invalid.entries", "message": "entries 不是列表"}]
+
+    by_term: Dict[str, int] = {}
+    by_alias: Dict[str, List[tuple]] = {}
+    targets: Dict[str, List[int]] = {}
+
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            issues.append({"code": "invalid.entry", "index": idx, "message": "条目不是对象"})
+            continue
+        term = str(entry.get("term") or "").strip()
+        target = str(entry.get("target") or "").strip()
+        if not term:
+            issues.append({"code": "empty.term", "index": idx, "message": "term 为空"})
+        if not target:
+            issues.append({"code": "empty.target", "index": idx, "term": term, "message": "target 为空"})
+        tkey = term.casefold()
+        if tkey in by_term:
+            issues.append({"code": "duplicate.term", "index": idx, "term": term,
+                           "message": f"术语重复：{term}"})
+        by_term[tkey] = idx
+        targets.setdefault(target, []).append(idx)
+
+        for alias in (entry.get("aliases") or []):
+            a = str(alias or "").strip()
+            if not a:
+                continue
+            if a == target:
+                issues.append({"code": "self.alias", "index": idx, "term": term,
+                               "alias": a, "message": "别名与规范译法相同，应用时跳过"})
+            by_alias.setdefault(a, []).append((idx, term, target))
+
+    for alias, refs in by_alias.items():
+        target_set = {tg for _, _, tg in refs}
+        if len(target_set) > 1:
+            issues.append({
+                "code": "shared.alias", "alias": alias,
+                "entries": [{"index": i, "term": t, "target": tg} for i, t, tg in refs],
+                "message": f"别名「{alias}」映射到多个规范译法",
+            })
+        if alias in targets:
+            issues.append({"code": "chain.alias", "alias": alias,
+                           "targets": targets[alias],
+                           "message": f"别名「{alias}」同时是另一条目规范译法，存在链式改写风险"})
+        if len(alias) >= 2:
+            for target, idxs in targets.items():
+                own_targets = {tg for _, _, tg in refs}
+                if alias in target and target not in own_targets:
+                    issues.append({"code": "alias.substr.target", "alias": alias,
+                                   "target": target, "target_indexes": idxs,
+                                   "message": f"别名「{alias}」是规范译法「{target}」的子串，部分改写风险"})
+    return issues
+
+
+def export_dict(glossary: Dict[str, Any]) -> Dict[str, Any]:
+    """返回归一化后的术语表副本（可安全写盘 / 导出）；非法输入退化为空表。"""
+    if not isinstance(glossary, dict):
+        return empty()
+    try:
+        return normalize(glossary.get("entries") or [],
+                         target=str(glossary.get("target") or "zh"))
+    except ValueError:
+        return empty()
+
+
+def import_dict(raw: Any, *, merge: bool = False,
+                base: Optional[Dict[str, Any]] = None
+                ) -> tuple[Dict[str, Any], List[Dict[str, str]]]:
+    """导入术语表；返回 ``(glossary, conflicts)``。
+
+    - ``raw``：归一化前的对象（含 ``entries``）或条目列表；
+    - ``merge=False``：以导入内容整体替换；
+    - ``merge=True``：按 term 大小写折叠合并，已存在术语保留现有条目并记入 ``conflicts``；
+    - ``base``：合并时的现有表；缺省读取磁盘活动表（便于单测注入内存表）。
+    结构非法 / 字段非法时抛 ``ValueError``。
+    """
+    if isinstance(raw, list):
+        raw_entries, target = raw, "zh"
+    elif isinstance(raw, dict):
+        raw_entries = raw.get("entries") or []
+        target = str(raw.get("target") or "zh")
+    else:
+        raise ValueError("导入内容必须是对象或条目列表")
+
+    incoming = normalize(raw_entries, target=target)
+    if not merge:
+        return incoming, []
+
+    existing = base if isinstance(base, dict) else load()
+    conflicts: List[Dict[str, str]] = []
+    merged: List[Dict[str, str]] = list(existing.get("entries") or [])
+    seen = {str(e.get("term") or "").casefold() for e in merged}
+    for entry in incoming["entries"]:
+        key = entry["term"].casefold()
+        if key in seen:
+            conflicts.append({"term": entry["term"], "reason": "术语已存在，合并时保留现有条目"})
+            continue
+        merged.append(entry)
+        seen.add(key)
+    return normalize(merged, target=target), conflicts
+
+
+def import_file(path: Optional[Path] = None, *, merge: bool = False
+                ) -> tuple[Dict[str, Any], List[Dict[str, str]]]:
+    """从 JSON 文件导入；文件缺失/损坏返回空表与一条冲突说明，不抛异常。
+
+    与 :func:`import_dict` 相同的合并语义；读取失败不污染现有术语表。
+    """
+    path = Path(path) if path else default_path()
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return empty(), [{"term": "", "reason": "术语表文件缺失或损坏，已按空表处理"}]
+    try:
+        return import_dict(raw, merge=merge)
+    except ValueError as exc:
+        return empty(), [{"term": "", "reason": f"术语表校验未通过：{exc}"}]
+
+
+def export_file(glossary: Dict[str, Any], path: Optional[Path] = None) -> Dict[str, Any]:
+    """把归一化术语表原子写入指定文件；返回写入的归一化表。"""
+    return save((glossary or {}).get("entries") or [], path,
+                target=str((glossary or {}).get("target") or "zh"))
+
+
 def _protected_literals(entries: List[Dict[str, Any]]) -> List[str]:
     """收集需要在别名替换期间受保护的规范词：target 与 term（长度 >= 2）。
 

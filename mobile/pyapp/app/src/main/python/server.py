@@ -680,6 +680,14 @@ def import_legado_sources(text, query="斗破", lang="zh"):
 
 
 UPDATE_MANIFEST_CACHE = {"at": 0.0, "data": {}}
+# 负缓存（远端不可达/清单非法/过期而回退内置清单）只保留 30 秒，避免一次冷启瞬时失败
+# 被 300 秒正缓存放大；正缓存（远端清单）保持 300 秒。
+UPDATE_MANIFEST_TTL = 300
+UPDATE_MANIFEST_FALLBACK_TTL = 30
+UPDATE_MANIFEST_RAW_URL = ("https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/"
+                          "main/app-manifest.json")
+UPDATE_MANIFEST_API_URL = ("https://api.github.com/repos/Lucy2025-creator/mangjuan/"
+                           "contents/app-manifest.json")
 
 
 def _load_local_manifest() -> dict:
@@ -688,6 +696,38 @@ def _load_local_manifest() -> dict:
         return local if isinstance(local, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def _remote_manifest_from_raw() -> dict:
+    """优先读 raw.githubusercontent.com：无 GitHub API 60 次/小时匿名限流。"""
+    payload = json.loads(p.fetch(
+        UPDATE_MANIFEST_RAW_URL + f"?ts={int(time.time())}",
+        timeout=(3, 8), max_bytes=300_000,
+        referer="https://github.com/").content.decode("utf-8", "replace"))
+    if not isinstance(payload, dict):
+        raise ValueError("远端清单不是对象")
+    # 兼容代理/旧端点返回 Contents API 信封（含 base64 content），避免重复请求。
+    if "versionCode" not in payload and isinstance(payload.get("content"), str):
+        decoded = json.loads(base64.b64decode(payload["content"]).decode("utf-8", "replace"))
+        if not isinstance(decoded, dict):
+            raise ValueError("远端清单不是对象")
+        return decoded
+    return payload
+
+
+def _remote_manifest_from_api() -> dict:
+    """API Contents 回退路径（兼容旧行为与 raw 不可达网络）。"""
+    payload = json.loads(p.fetch(
+        UPDATE_MANIFEST_API_URL + f"?ref=main&ts={int(time.time())}",
+        timeout=(4, 12), max_bytes=300_000,
+        referer="https://github.com/").content.decode("utf-8", "replace"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("content"), str):
+        raise ValueError("远端清单响应结构无效")
+    raw_content = base64.b64decode(payload["content"]).decode("utf-8", "replace")
+    remote = json.loads(raw_content)
+    if not isinstance(remote, dict):
+        raise ValueError("远端清单不是对象")
+    return remote
 
 
 def app_update_manifest():
@@ -701,26 +741,28 @@ def app_update_manifest():
     local = _load_local_manifest()
     now = time.monotonic()
     cached = UPDATE_MANIFEST_CACHE
-    if cached["data"] and now - cached["at"] < 300:
-        return cached["data"]
+    if cached["data"]:
+        check = cached["data"].get("updateCheck") or {}
+        transient = bool(check.get("fallback")) and str(check.get("reason") or "") in {
+            "remote_unreachable", "manifest_invalid", "local_fallback"}
+        ttl = UPDATE_MANIFEST_FALLBACK_TTL if transient else UPDATE_MANIFEST_TTL
+        if now - cached["at"] < ttl:
+            return cached["data"]
 
     remote = None
     reason = "remote_unreachable"
-    try:
-        payload = json.loads(p.fetch(
-            "https://api.github.com/repos/Lucy2025-creator/mangjuan/contents/app-manifest.json"
-            f"?ref=main&ts={int(time.time())}", timeout=(4, 12), max_bytes=300_000,
-            referer="https://github.com/").content.decode("utf-8", "replace"))
-        if not isinstance(payload, dict) or not isinstance(payload.get("content"), str):
-            raise ValueError("远端清单响应结构无效")
-        raw_content = base64.b64decode(payload["content"]).decode("utf-8", "replace")
-        remote = json.loads(raw_content)
-        if not isinstance(remote, dict):
-            raise ValueError("远端清单不是对象")
-        if int(remote.get("versionCode") or 0) < int(local.get("versionCode") or 0):
-            reason = "remote_stale"
-            remote = None
-        else:
+    last_error = ""
+    for fetcher in (_remote_manifest_from_raw, _remote_manifest_from_api):
+        try:
+            candidate = fetcher()
+            if int(candidate.get("versionCode") or 0) < int(local.get("versionCode") or 0):
+                reason = "remote_stale"
+                remote = None
+                break
+            if int(candidate.get("versionCode") or 0) <= 0:
+                last_error = "manifest_invalid"
+                continue
+            remote = candidate
             reason = "remote_ok"
             version = str(remote.get("versionName") or "")
             if version:
@@ -730,9 +772,11 @@ def app_update_manifest():
                             f"v{version}/mangjuan-{version}.apk")
                 remote["apkUrl"] = expected
                 remote["mirrorUrl"] = expected
-    except Exception:  # noqa: BLE001  远端任何失败都回退内置清单，不向客户端抛堆栈
-        reason = reason if reason != "remote_ok" else "manifest_invalid"
-        remote = None
+            break
+        except Exception:  # noqa: BLE001  单个端点任何失败都尝试下一个端点
+            continue
+    if remote is None and reason == "remote_unreachable" and last_error == "manifest_invalid":
+        reason = "manifest_invalid"
 
     if remote is not None:
         manifest = dict(remote)

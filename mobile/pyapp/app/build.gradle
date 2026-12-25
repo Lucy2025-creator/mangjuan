@@ -13,8 +13,14 @@ android {
         applicationId "com.mangjuan.reader"
         minSdk 24
         targetSdk 34
-        versionCode 50018
-        versionName "5.0.0-alpha.18"
+        versionCode 50019
+        versionName "5.0.0-alpha.19"
+
+        // prod 渠道（MANGJUAN_PROD_CHANNEL 非空）：独立 applicationId 后缀，
+        // 与 alpha 旧包并存，避免同包名换证书导致无法覆盖升级；仅签名/渠道相关改动。
+        if (System.getenv("MANGJUAN_PROD_CHANNEL")?.trim()) {
+            applicationIdSuffix ".prod"
+        }
 
         ndk {
             abiFilters 'arm64-v8a', 'x86_64'
@@ -96,6 +102,7 @@ project.ext.mangjuanSigningMode = (System.getenv("MANGJUAN_KEYSTORE_PATH") != nu
         && !System.getenv("MANGJUAN_KEYSTORE_PATH").trim().isEmpty()
         && new File(System.getenv("MANGJUAN_KEYSTORE_PATH")).exists())
         ? "external-release" : "alpha-debug-fallback"
+project.ext.mangjuanProdChannel = (System.getenv("MANGJUAN_PROD_CHANNEL") ?: "").trim() ? true : false
 
 chaquopy {
     defaultConfig {

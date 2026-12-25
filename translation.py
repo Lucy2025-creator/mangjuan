@@ -128,6 +128,115 @@ def _record_last(provider="", model="", error=""):
         _STATS["last_provider"] = str(provider or "")
         _STATS["last_model"] = str(model or "")
         _STATS["last_error"] = str(error or "")
+
+
+# --------------------------------------------------------------------------- #
+# 模型健康 / 延迟跟踪（5.0.0-alpha.19，进程内、线程安全、不写盘、不含正文）
+# --------------------------------------------------------------------------- #
+
+class _ModelHealth:
+    """按模型记录成功/失败、连续失败、最近成功耗时与冷却状态。
+
+    - 无历史记录的模型视为待探测（不预先拦截）；
+    - 连续失败达到 ``MODEL_FAILURE_COOLDOWN`` 次进入冷却，冷却期内候选排序跳过；
+    - 冷却到期自动恢复参与候选；健康结果只影响排序，不抛异常、不冒充可用。
+    """
+
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._state: Dict[str, Dict[str, object]] = {}
+
+    def record(self, model: str, ok: bool, elapsed_ms: Optional[float] = None) -> None:
+        ident = str(model or "")
+        if not ident:
+            return
+        now = time.monotonic()
+        with self._lock:
+            st = self._state.setdefault(ident, {
+                "ok": 0, "fail": 0, "consecutive_fail": 0,
+                "last_ok": None, "last_latency_ms": None,
+                "cooldown_until": None, "ts": now,
+            })
+            st["ts"] = now
+            if ok:
+                st["ok"] = int(st["ok"]) + 1
+                st["consecutive_fail"] = 0
+                st["last_ok"] = now
+                st["cooldown_until"] = None
+                if elapsed_ms is not None:
+                    try:
+                        st["last_latency_ms"] = round(float(elapsed_ms), 1)
+                    except (TypeError, ValueError):
+                        pass
+            else:
+                st["fail"] = int(st["fail"]) + 1
+                st["consecutive_fail"] = int(st["consecutive_fail"]) + 1
+                if int(st["consecutive_fail"]) >= translation_policy.MODEL_FAILURE_COOLDOWN:
+                    st["cooldown_until"] = now + translation_policy.MODEL_COOLDOWN_SECONDS
+
+    def healthy(self, model: str) -> bool:
+        ident = str(model or "")
+        now = time.monotonic()
+        with self._lock:
+            st = self._state.get(ident)
+            if not st:
+                return True
+            cooldown_until = st.get("cooldown_until")
+            return not (cooldown_until and cooldown_until > now)
+
+    def filter_healthy(self, models: List[str]) -> List[str]:
+        return [m for m in models if self.healthy(m)]
+
+    def latencies(self) -> Dict[str, float]:
+        with self._lock:
+            return {m: st["last_latency_ms"] for m, st in self._state.items()
+                    if st.get("last_latency_ms") is not None}
+
+    def snapshot(self) -> Dict[str, Dict[str, object]]:
+        now = time.monotonic()
+        with self._lock:
+            return {
+                m: {**st, "cooling": bool(st.get("cooldown_until") and st["cooldown_until"] > now)}
+                for m, st in self._state.items()
+            }
+
+
+MODEL_HEALTH = _ModelHealth()
+
+
+def _model_preference() -> str:
+    """质量档偏好（auto/quality/speed/balanced）；缺省 auto，非法值退回 auto。"""
+    pref = str(_translate_settings().get("model_preference") or "auto").strip().lower()
+    return pref if pref in ("auto", "quality", "speed", "balanced") else "auto"
+
+
+def _resolve_ollama_candidates(installed: set) -> List[str]:
+    """按策略解析本机已安装模型的回退顺序（配置优先 → 档位 → 最近延迟）。"""
+    configured = _model()
+    latencies = MODEL_HEALTH.latencies()
+    candidates = translation_policy.select_model_candidates(
+        installed, preference=_model_preference(),
+        vram_free_mb=free_vram_mb(), configured=configured, latencies=latencies,
+    )
+    return MODEL_HEALTH.filter_healthy(candidates)
+
+
+def _mtu_selected_model() -> str:
+    """MTU 链路下可透传给 sidecar 的本机已安装模型 id；探测不到/不可用返回空串。
+
+    只在产品配置的 Ollama 主机上探测；未安装目录外模型也会作为候选。
+    探测失败一律返回空串，由 sidecar 使用自身 .env 默认模型，绝不透传不可用模型。
+    """
+    try:
+        installed = installed_ollama_models(_ollama_host())
+    except Unavailable:
+        return ""
+    candidates = translation_policy.select_model_candidates(
+        installed, preference=_model_preference(), vram_free_mb=None,
+        configured=_model(), latencies=MODEL_HEALTH.latencies(),
+    )
+    healthy = MODEL_HEALTH.filter_healthy(candidates)
+    return healthy[0] if healthy else ""
 TRANSLATION_SCHEMA = {
     "type": "object",
     "properties": {
@@ -200,12 +309,8 @@ def model_status():
     except Unavailable as exc:
         raise Unavailable(f"连不上翻译服务 {host}：在「阅读设置 → 翻译」里换成能访问的 Ollama 地址"
                           f"（例如电脑的 http://192.168.x.x:11434），或运行 ollama serve。") from exc
-    # 回退链：配置模型 -> 缺省 Instruct -> 目录内其余已知本地视觉模型（按推荐顺序）。
-    choices: List[str] = []
-    for candidate in (model, FALLBACK_MODEL, *[item["id"] for item in translation_policy.KNOWN_OLLAMA_MODELS]):
-        if candidate and candidate not in choices:
-            choices.append(candidate)
-    available = [name for name in choices if {name, name + ":latest"} & models]
+    # 多模型回退链：配置模型 -> 目录按档位偏好 -> 本机已装目录外模型；健康/冷却由 MODEL_HEALTH 过滤。
+    available = _resolve_ollama_candidates(models)
     if not available:
         raise Unavailable(f"翻译模型尚未安装，请运行 ollama pull {model} 后重试。")
     return available
@@ -600,12 +705,14 @@ def ask_vision(image, language, model, provider=None, strict=False):
     )
     if active == "mtu":
         raw_image = base64.b64decode(image)
+        mtu_model = _mtu_selected_model()
         bridge_kwargs = dict(
             base=_mtu_base(),
             token=_key(),
             source_lang=language if language in {"ja", "en", "ko"} else "auto",
             target_lang="CHS",
             translator=_mtu_translator(),
+            model=mtu_model or None,
         )
         try:
             result = mtu_bridge.translate_image(raw_image, **bridge_kwargs)
@@ -970,14 +1077,19 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                     models = list(reversed(models))
                 provider_lines, provider_model, provider_quality = [], None, None
                 for model in models:
+                    started = time.perf_counter()
                     try:
                         raw_lines = ask_vision(encoded, language, model, provider=provider)
                     except (InvalidTranslation, Unavailable) as exc:
+                        elapsed = (time.perf_counter() - started) * 1000.0
+                        MODEL_HEALTH.record(model, False, elapsed_ms=elapsed)
                         last_error = exc
                         _bump_stat("model_fallbacks")
                         _record_last(provider=provider, model=model, error=str(exc))
                         continue
                     except Exception as exc:  # noqa: BLE001 - 单 provider 异常不掐断整条回退链
+                        elapsed = (time.perf_counter() - started) * 1000.0
+                        MODEL_HEALTH.record(model, False, elapsed_ms=elapsed)
                         # QueueFull / 选区输入类 SourceError 不属于翻译失败，原样上抛，不被回退链吞掉。
                         if isinstance(exc, p.SourceError) and not isinstance(exc, (InvalidTranslation, Unavailable)):
                             raise
@@ -985,6 +1097,8 @@ def translate(key, page, region=None, *, refresh=False, source="", url="", langu
                         _bump_stat("model_fallbacks")
                         _record_last(provider=provider, model=model, error=str(exc))
                         continue
+                    elapsed = (time.perf_counter() - started) * 1000.0
+                    MODEL_HEALTH.record(model, True, elapsed_ms=elapsed)
                     candidate = clean_lines(raw_lines, region, language)
                     # 端侧 ML Kit 的离线译文质量有限：保留它的 OCR 行框，再用 Google
                     # 批量重译原文；网络/代理不可用时 google_polish 会原样返回，不影响离线。

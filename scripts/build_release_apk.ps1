@@ -40,10 +40,15 @@
 .PARAMETER StrictVerify
     产物校验使用 --strict：WARN 也判失败（默认非 strict，WARN 不阻断）。
 
+.PARAMETER ProdChannel
+    构建独立 prod 渠道：注入 MANGJUAN_PROD_CHANNEL，applicationId 加 .prod 后缀，
+    产物名 .prod.apk；不覆盖 alpha 正式 APK，也不与 alpha 旧包同包名换证书冲突。
+
 .EXAMPLE
     pwsh scripts/build_release_apk.ps1
     pwsh scripts/build_release_apk.ps1 -SkipVerify -NoClean
     pwsh scripts/build_release_apk.ps1 -StrictVerify
+    pwsh scripts/build_release_apk.ps1 -ProdChannel -OutputApk <audit-evidence>\mangjuan-prod.apk
 #>
 
 param(
@@ -54,6 +59,7 @@ param(
     [switch]$SkipPrepare,
     [switch]$StrictVerify,
     [switch]$NoClean,
+    [switch]$ProdChannel,
     [string]$GradleTask = "assembleRelease",
     [string]$CertSha256 = "04b5c519374a17881c1089f7db287da615f8dad04f78c857d3f49c225b6eb8ed"
 )
@@ -104,8 +110,14 @@ if (-not $versionCode -or -not $versionName) {
 }
 Write-Host "== 版本（来自 build.gradle）: versionCode=$versionCode versionName=$versionName"
 
+if ($ProdChannel) {
+    $env:MANGJUAN_PROD_CHANNEL = "prod"
+    $apkExt = ".prod.apk"
+} else {
+    $apkExt = ".apk"
+}
 if (-not $OutputApk) {
-    $OutputApk = Join-Path $Repo ("mobile\mangjuan-{0}.apk" -f $versionName)
+    $OutputApk = Join-Path $Repo ("mobile\mangjuan-{0}{1}" -f $versionName, $apkExt)
 }
 
 # --- 0.5 签名模式前置判定（不伪造 keystore，不读取/回显口令） ------------------
@@ -205,6 +217,10 @@ if (-not $SkipVerify) {
     if ($signingMode -eq "alpha-debug-fallback" -and $CertSha256) {
         $verifyArgs += @("--pin-cert-sha256", $CertSha256)
     }
+    if ($ProdChannel) {
+        # prod 渠道硬约束：不得回退 / 误用 alpha 调试证书；校验脚本据此拒绝 pinned 调试证书。
+        $verifyArgs += "--prod-channel"
+    }
     if ($StrictVerify) {
         $verifyArgs += "--strict"
     }
@@ -234,9 +250,13 @@ $signingMeta = [ordered]@{
     versionCode    = $versionCode
     versionName    = $versionName
     signingMode    = $signingMode
+    prodChannel    = [bool]$ProdChannel
     keystore       = $signingKeystore
     certSha256     = $certSha256
-    note           = if ($signingMode -eq "external-release") {
+    note           = if ($ProdChannel) {
+        "prod 渠道包（独立 applicationId 后缀 .prod）；外部正式 keystore 经环境变量注入，" +
+        "与 alpha 旧包并存、不可被旧包覆盖升级；证书连续性以正式发布清单为准。"
+    } elseif ($signingMode -eq "external-release") {
         "外部正式 keystore 经环境变量注入；证书连续性以正式发布清单为准。"
     } else {
         "未注入外部正式 keystore，本包回退 pinned debug.keystore（非生产签名）；" +

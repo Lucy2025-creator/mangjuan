@@ -102,6 +102,140 @@ FALLBACK_OLLAMA_MODELS = ("qwen3-vl:4b-instruct", "qwen3-vl:4b")
 #: 缺省推荐模型（桌面本地 Ollama 默认）。
 DEFAULT_OLLAMA_MODEL = "qwen3-vl:4b-instruct"
 
+# --------------------------------------------------------------------------- #
+# 多模型候选策略（5.0.0-alpha.19）
+#
+# 纯函数层：只做「候选排序 / 安装与显存门槛过滤 / 延迟排序」，不发请求、不缓存；
+# 运行时健康/延迟跟踪与冷却在 translation.py 的 _ModelHealth 内完成。
+# 候选未安装时不报错、不冒充可用；选择层必须过滤掉未安装/冷却中的模型。
+# --------------------------------------------------------------------------- #
+
+#: 模型健康/延迟跟踪的结果保留时长（秒）。
+MODEL_HEALTH_TTL = 30.0
+#: 连续失败达到该次数后进入冷却，冷却期内跳过该候选。
+MODEL_FAILURE_COOLDOWN = 3
+#: 单次冷却时长（秒）；冷却结束后重新参与候选。
+MODEL_COOLDOWN_SECONDS = 45.0
+
+
+def _vram_fits(vram_needed_mb: Optional[int], vram_free_mb: Optional[int]) -> bool:
+    """显存门槛判断；未知空闲显存或未知需求时按可容纳处理（不臆测拦截）。"""
+    if vram_free_mb is None or vram_needed_mb is None:
+        return True
+    try:
+        return int(vram_free_mb) >= int(vram_needed_mb)
+    except (TypeError, ValueError):
+        return True
+
+
+def candidate_models(installed: Optional[set], preference: str = "auto",
+                     vram_free_mb: Optional[int] = None,
+                     configured: str = "") -> List[Dict[str, object]]:
+    """返回有序候选模型列表（dict），不抛异常、不剔除未安装项。
+
+    顺序：配置模型（目录内优先，其次自定义模型）→ 目录按档位偏好排序。
+    每个候选含 ``id/label/tier/provider/installed/fits/reason``；
+    ``installed`` 按已装集合判断（含 ``:latest`` 别名），``fits`` 为显存门槛判断。
+    """
+    installed = {str(i) for i in (installed or set())}
+    preference = str(preference or "auto").strip().lower()
+    if preference not in _TIER_PRIORITY:
+        preference = "balanced"
+    tier_order = _TIER_PRIORITY.get(preference, _TIER_PRIORITY["balanced"])
+    ordered = [item for tier in tier_order for item in KNOWN_OLLAMA_MODELS
+               if item.get("tier", "balanced") == tier]
+
+    def _entry(item: Dict[str, str]) -> Dict[str, object]:
+        ident = str(item["id"])
+        return {
+            "id": ident,
+            "label": item.get("label", ident),
+            "tier": item.get("tier", "balanced"),
+            "provider": item.get("provider", "ollama"),
+            "installed": ident in installed or ident + ":latest" in installed,
+            "fits": _vram_fits(item.get("vram_needed_mb"), vram_free_mb),
+            "vram_needed_mb": item.get("vram_needed_mb"),
+            "reason": "目录内候选",
+        }
+
+    out: List[Dict[str, object]] = []
+    seen: set = set()
+    configured = str(configured or "").strip()
+    if configured:
+        match = next((item for item in KNOWN_OLLAMA_MODELS if item["id"] == configured), None)
+        if match is not None:
+            entry = _entry(match)
+            entry["reason"] = "配置模型（目录内）"
+            out.append(entry)
+            seen.add(configured)
+        else:
+            # 自定义模型名：校验后保留，installed 按已装集合判断，不臆测显存需求。
+            out.append({
+                "id": configured,
+                "label": "自定义模型",
+                "tier": "custom",
+                "provider": "ollama",
+                "installed": configured in installed or configured + ":latest" in installed,
+                "fits": True,
+                "vram_needed_mb": None,
+                "reason": "用户自定义模型",
+            })
+            seen.add(configured)
+
+    for item in ordered:
+        if item["id"] in seen:
+            continue
+        out.append(_entry(item))
+        seen.add(item["id"])
+    return out
+
+
+def installed_candidates(candidates: List[Dict[str, object]]) -> List[str]:
+    """从候选列表中取出已安装的模型 id（保序）；未安装/自定义未命中的排除。"""
+    return [str(c["id"]) for c in candidates if c.get("installed")]
+
+
+def order_by_latency(candidates: List[Dict[str, object]],
+                     latencies: Optional[Dict[str, float]] = None
+                     ) -> List[Dict[str, object]]:
+    """同档内按最近实测延迟升序；无延迟记录的候选排后，保持原稳定顺序。
+
+    ``latencies`` 为 ``{model_id: 最近一次成功耗时 ms}``；纯函数，缺省返回原序。
+    """
+    latencies = latencies or {}
+    ranked = sorted(
+        enumerate(candidates),
+        key=lambda pair: (
+            latencies.get(str(pair[1]["id"]), float("inf")),
+            pair[0],
+        ),
+    )
+    return [candidates[i] for i, _ in ranked]
+
+
+def select_model_candidates(installed: Optional[set], preference: str = "auto",
+                            vram_free_mb: Optional[int] = None,
+                            configured: str = "",
+                            latencies: Optional[Dict[str, float]] = None
+                            ) -> List[str]:
+    """解析可用于回退链的已安装模型 id 有序列表（配置优先 → 档位 → 延迟）。
+
+    配置模型若已安装且可参与，固定排在首位；其余候选按最近延迟升序。
+    全部未安装时返回空列表，由调用方给出有界失败，绝不返回缺省未安装模型冒充可用。
+    """
+    candidates = candidate_models(installed, preference, vram_free_mb, configured)
+    installed_only = [c for c in candidates if c.get("installed")]
+    configured_id = str(configured or "").strip()
+    head: List[Dict[str, object]] = []
+    tail: List[Dict[str, object]] = []
+    for cand in installed_only:
+        if configured_id and cand["id"] == configured_id:
+            head.append(cand)
+        else:
+            tail.append(cand)
+    ordered_tail = order_by_latency(tail, latencies)
+    return [str(c["id"]) for c in head + ordered_tail]
+
 
 def validate_model_name(value: str) -> str:
     """校验模型名合法；非法抛 ValueError。返回去空白后的模型名。"""

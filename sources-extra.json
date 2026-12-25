@@ -5305,5 +5305,82 @@
     "query": "Re:Zero",
     "verified": true,
     "source": "alpha18-four-stage"
+  },
+  {
+    "id": "ws-beastnovels-com",
+    "name": "beastnovels.com",
+    "lang": "en",
+    "home": "https://beastnovels.com",
+    "host": "beastnovels.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://beastnovels.com/series/strange-powers-and-spirits-in-the-murim",
+      "chapters": 59,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 7257,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha19-four-stage"
+  },
+  {
+    "id": "ws-azorafly-com",
+    "name": "azorafly.com",
+    "lang": "all",
+    "home": "https://azorafly.com",
+    "host": "azorafly.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://azorafly.com/series/omniscient-readers-viewpoint-11",
+      "chapters": 26,
+      "query": "Re:Zero",
+      "pages": 7,
+      "image_valid": 2,
+      "first_image_bytes": 515780,
+      "first_image_size": "800x7837"
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha19-four-stage"
+  },
+  {
+    "id": "ws-curspe-com",
+    "name": "Curspe",
+    "lang": "en",
+    "home": "https://curspe.com",
+    "host": "curspe.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://curspe.com/novels/all-i-did-was-raise-my-daughter-but-i-summoned-endgame-tier-plushies/",
+      "chapters": 200,
+      "query": "One Piece",
+      "total_han": 0,
+      "total_word": 7662,
+      "good_chapters": 3
+    },
+    "query": "One Piece",
+    "verified": true,
+    "source": "alpha19-four-stage"
+  },
+  {
+    "id": "ws-hangulplanet-com",
+    "name": "hangulplanet.com",
+    "lang": "en",
+    "home": "https://hangulplanet.com",
+    "host": "hangulplanet.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://hangulplanet.com/novel/i-m-the-only-max-level-player-in-a-space-game",
+      "chapters": 45,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 7936,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha19-four-stage"
   }
 ]

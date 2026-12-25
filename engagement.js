@@ -113,6 +113,8 @@
       status = document.createElement('p');
       status.id = 'checkin-status';
       status.className = 'checkin-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
       const host = anchor.closest('.checkin-row, .checkin-card, div') || anchor.parentElement;
       host?.append(status);
     }

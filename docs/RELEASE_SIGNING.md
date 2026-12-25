@@ -71,9 +71,11 @@
 - **证书来源分类**：`verify_release_artifacts.py` 输出 `signing.cert_source`：
   `alpha-debug(pinned)` / `external-release-or-unpinned` / `external-or-changed` / `unknown`；
   回退模式才 pin 当前调试证书指纹，外部正式证书不 pin 调试指纹（连续性以正式发布清单为准）。
-- **当前状态（2026-12-25）**：用户尚未提供正式 keystore，构建链仍为
-  `alpha-debug-fallback`，pinned 调试证书 SHA-256 `04b5c519…b6eb8ed`；本轮回退分支、
-  口令处理与证书指纹未改动。
+- **签名方案实测**：release 构建 v2/APK、v3/APK 验签通过；v1/JAR 由 AGP 按 minSdk 24
+  自动取舍未启用（与既有 alpha 基线一致），校验脚本把 v2/v3 列为必备、v1 缺失记 WARN。
+- **当前状态（2026-12-25，alpha.19）**：正式 keystore 已在仓库外生成并完成离线备份与
+  恢复演练（见 §5.7）；alpha 通道仍沿用 pinned 调试证书 `04b5c519…b6eb8ed`，覆盖升级
+  连续性不变；prod 渠道包使用独立 `.prod` applicationId，不覆盖 alpha 旧包。
 
 ## 3. 构建与校验步骤
 
@@ -267,7 +269,7 @@ python scripts/signing_setup.py fingerprint --keystore <keystore> --store-passwo
 - 生产 keystore 与口令**不进公开仓库**；CI 经 secrets / 环境变量注入；
   侧car 口令文件（`.password.txt`）本地备份后应删除；
 - 生成参数：PKCS12、RSA 2048、有效期 10950 天（30 年）、独立 DN
-  （`CN=Mangjuan Release, OU=Release, O=Mangjuan, L=Local, ST=Local, C=CN`）；
+  （`CN=Mangjuan Production, OU=Release, O=Mangjuan, L=Local, ST=Local, C=CN`）；
 - 脚本拒绝把正式 keystore 命名为 `debug.keystore`；已存在文件需显式 `--force`；
 - alpha.10 仅在 `audit-loop/.../tmp-keystore` 用临时口令生成过一张测试证书做链路验证，
   **未用于签名任何发布 APK，pinned 基线证书未改动**。
@@ -321,6 +323,78 @@ python scripts/signing_setup.py verify --strict
 
 > 本脚本不读取、不覆盖、不重签既有 `debug.keystore`；正式 keystore 与口令
 > 不进公开仓库，CI 经 secrets / 环境变量注入。
+
+### 5.7 alpha.19 正式密钥落地与 prod 渠道（2026-12-25）
+
+#### 5.7.1 密钥生成（仓库外，不入仓库 / 源码包 / GitHub）
+
+- 位置：`D:\DSH\mangjuan-secrets\mangjuan-production.keystore`（PKCS12，RSA 2048，
+  有效期 10950 天 / 30 年）；口令侧car `mangjuan-production.password.txt` 同目录，
+  ACL 仅授权当前本机用户。**keystore 与口令均不在仓库目录内，不随源码包发布。**
+- 别名 `mangjuan`；DN `CN=Mangjuan Production, OU=Release, O=Mangjuan, L=Local, ST=Local, C=CN`；
+  证书 SHA-256 见审计证据 `audit-loop/work-5.0.0-alpha.19/signing-feedback/evidence/
+  production-keystore-metadata.json`（含 DN / 有效期 / 算法 / 指纹，不含口令）。
+- 生成 / 备份 / 恢复演练命令：
+
+```powershell
+# 生成（口令随机写入侧car；--metadata-out 落非秘密元数据）
+python scripts/signing_setup.py generate `
+  --keystore D:\DSH\mangjuan-secrets\mangjuan-production.keystore `
+  --alias mangjuan --metadata-out <evidence>/production-keystore-metadata.json
+
+# 离线备份（keystore + 侧car 复制到 backup\，ACL 收紧）
+python scripts/signing_setup.py backup `
+  --keystore D:\DSH\mangjuan-secrets\mangjuan-production.keystore `
+  --backup-dir D:\DSH\mangjuan-secrets\backup
+
+# 恢复演练：备份 → 临时目录 → 读指纹 → 与 pin 比对（不写回原位置）
+python scripts/signing_setup.py restore-drill --backup-dir D:\DSH\mangjuan-secrets\backup `
+  --pin-sha256 <正式证书 SHA-256>
+```
+
+#### 5.7.2 备份 / 权限 / 恢复 / 轮换 / 丢失
+
+- **备份**：keystore 与口令侧car 各复制一份到 `D:\DSH\mangjuan-secrets\backup\`；
+  建议第二处离线介质（加密 U 盘 / 密码管理器）另行留存，keystore 与口令分开存放。
+- **权限**：`icacls` 关闭继承、仅授予当前用户 `F`；备份副本同口径收紧。
+- **恢复演练**：从备份复制到临时目录，keytool 读 DN / 指纹，与发布 pin 一致即通过；
+  演练不落回原位置、不覆盖在用密钥。
+- **轮换**：换新密钥等同切换证书，旧版无法覆盖升级，走 §5.2 公告 / 卸载重装 /
+  双包名路径；旧 keystore 必须保留到旧通道彻底下线以便回滚。
+- **丢失**：正式 keystore 丢失后只能换密钥，触发覆盖升级断裂；因此两处离线备份 +
+  指纹记录 + 恢复演练是发版前置条件。
+
+#### 5.7.3 prod 渠道构建（不覆盖 alpha 正式 APK）
+
+- 环境变量 `MANGJUAN_PROD_CHANNEL` 非空时，`build.gradle` 给 `applicationId` 加
+  `.prod` 后缀（`com.mangjuan.reader.prod`），与 alpha 旧包**不同包名、并存安装**；
+  编排脚本产物名 `mangjuan-<versionName>.prod.apk`，不覆盖既有 alpha APK。
+- 注入外部正式 keystore 仍走既有 env：`MANGJUAN_KEYSTORE_PATH /
+  MANGJUAN_STORE_PASSWORD / MANGJUAN_KEY_ALIAS / MANGJUAN_KEY_PASSWORD`；
+  脚本在 keystore 缺失 / 口令缺失时早失败，不静默回退调试证书。
+- 构建：
+
+```powershell
+& scripts\build_release_apk.ps1 -ProdChannel -OutputApk <evidence>\mangjuan-prod.apk
+```
+
+- 校验：`verify_release_artifacts.py --prod-channel` 硬性拒绝 alpha 调试证书
+  （指纹不得等于 pinned `04b5c519…b6eb8ed`），并确认 v2/v3 验签通过、release
+  `debuggable=false`。
+
+#### 5.7.4 alpha → prod 迁移策略（不可覆盖安装说明）
+
+- **现状**：alpha.1–alpha.19 及后续 beta 继续用 pinned 调试证书，已装设备可直接
+  覆盖升级；正式 keystore 仅用于独立 prod 渠道包，**不替换、不重签** alpha 通道。
+- **换证书必然断裂覆盖升级**：Android 安装器校验签名证书，prod 证书与 alpha 调试
+  证书不一致时，旧包升级 prod 包会被拒（`INSTALL_FAILED_UPDATE_INCOMPATIBLE_SIGNATURE`）；
+  应用自身无法静默换证书。
+- **迁移路径（按优先级）**：
+  1. 稳定版若继续沿用现调试证书：零迁移成本（承担调试证书强度风险）；
+  2. 卸载后重装：提前公告，用户先备份 / 同步书架、离线缓存、设置，再装 prod 包；
+  3. 双包名过渡：prod 包用独立 `applicationIdSuffix .prod`，与旧包并存，
+     引导迁数据后再下线旧包；需维护两份更新通道；
+  4. 未来 beta / stable 统一使用本正式 keystore；旧调试证书保留至旧通道下线用于回滚。
 
 ## 6. 可复现构建审计（alpha.10 实测）
 

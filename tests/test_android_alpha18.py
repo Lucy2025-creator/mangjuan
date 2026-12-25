@@ -24,8 +24,8 @@ PREPARE = ROOT / "scripts" / "prepare_embedded_manifest.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 import signing_setup  # noqa: E402
 
-CURRENT_VERSION_CODE = 50018
-CURRENT_VERSION_NAME = "5.0.0-alpha.18"
+CURRENT_VERSION_CODE = 50019
+CURRENT_VERSION_NAME = "5.0.0-alpha.19"
 
 
 def _read(p: Path) -> str:

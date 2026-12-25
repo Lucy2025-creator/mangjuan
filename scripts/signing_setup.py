@@ -53,13 +53,17 @@ ENV_STORE_PASSWORD = "MANGJUAN_STORE_PASSWORD"
 ENV_KEY_ALIAS = "MANGJUAN_KEY_ALIAS"
 ENV_KEY_PASSWORD = "MANGJUAN_KEY_PASSWORD"
 
-DEFAULT_DN = ("CN=Mangjuan Release, OU=Release, O=Mangjuan, "
+DEFAULT_DN = ("CN=Mangjuan Production, OU=Release, O=Mangjuan, "
               "L=Local, ST=Local, C=CN")
-DEFAULT_VALIDITY_DAYS = 10950  # 30 年
+DEFAULT_VALIDITY_DAYS = 10950  # 30 年（≥25 年下限）
 DEFAULT_KEY_ALG = "RSA"
 DEFAULT_KEY_SIZE = 2048
 
 DEBUG_KEYSTORE_NAME = "debug.keystore"
+
+# prod 渠道环境变量：非空时构建独立 prod 渠道（applicationIdSuffix .prod，独立产物名），
+# 与 alpha 旧包既不同包名也不被同证书覆盖升级；变量名与 build.gradle / PS1 脚本对齐。
+ENV_PROD_CHANNEL = "MANGJUAN_PROD_CHANNEL"
 
 
 # ---------------------------------------------------------------------------
@@ -142,6 +146,102 @@ def locate_keytool(repo: Path) -> Path | None:
     return None
 
 
+def harden_secret_file(path: Path) -> dict:
+    """限制密钥/口令文件访问权限，返回权限元数据（不含口令）。
+
+    - Windows：icacls 仅保留当前用户与 Administrators 完全控制，移除
+      Authenticated Users / Users 的继承授权；
+    - 其他平台：POSIX chmod 0o600。
+    """
+    meta: dict = {"path": str(path), "platform": sys.platform}
+    try:
+        if os.name == "nt":
+            import getpass
+            import subprocess as _sp
+            icacls = r"C:\Windows\System32\icacls.exe"
+            if not Path(icacls).exists():
+                icacls = "icacls"
+            user = getpass.getuser()
+            # 先关闭继承、移除普通用户组授权，再显式授予当前用户
+            _sp.run([icacls, str(path), "/inheritance:r"], check=False,
+                    capture_output=True, timeout=30)
+            _sp.run([icacls, str(path), "/grant", f"{user}:F"], check=False,
+                    capture_output=True, timeout=30)
+            acl = _sp.run([icacls, str(path)], check=False, capture_output=True,
+                           text=True, timeout=30)
+            meta["acl"] = (acl.stdout or "").strip().splitlines()
+        else:
+            os.chmod(path, 0o600)
+            meta["mode"] = oct(path.stat().st_mode & 0o777)
+    except OSError as exc:
+        meta["acl_error"] = f"{type(exc).__name__}: {exc}"
+    return meta
+
+
+# keytool 区域化标签兜底：强制 JVM 英文输出，避免中文系统下 Owner/Valid from 正则失配
+_JVM_EN = ["-J-Duser.language=en", "-J-Duser.country=US"]
+
+
+def collect_cert_metadata(keystore: Path, store_pw: str | None,
+                          keytool: Path, alias: str) -> dict:
+    """读取 keystore 非秘密元数据：DN / 指纹 / 有效期 / 别名 / 算法。"""
+    proc = subprocess.run(
+        [str(keytool), "-list", "-v", *_JVM_EN, "-keystore", str(keystore),
+         "-storepass", store_pw or "", "-alias", alias],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        encoding="utf-8", errors="replace", timeout=180)
+    if proc.returncode != 0:
+        raise SystemExit(f"keytool 读取失败：{proc.stderr.strip()[:300]}")
+    text = proc.stdout
+    fp = parse_fingerprints(text)
+    dn_m = re.search(r"Owner:\s*(.*)", text)
+    valid_from = re.search(r"Valid from:\s*(.*?)\s+until:", text)
+    valid_to = re.search(r"until:\s*(.*)", text)
+    algo = re.search(r"Signature algorithm name:\s*(.*)", text)
+    size = re.search(r"(\d+)-bit RSA key", text)
+    return {
+        "alias": alias,
+        "dn": dn_m.group(1).strip() if dn_m else None,
+        "valid_from": valid_from.group(1).strip() if valid_from else None,
+        "valid_to": valid_to.group(1).strip() if valid_to else None,
+        "signature_algorithm": algo.group(1).strip() if algo else None,
+        "rsa_key_bits": int(size.group(1)) if size else None,
+        "fingerprints": fp,
+    }
+
+
+def backup_keystore(keystore: Path, backup_dir: Path, sidecar: Path | None,
+                    harden: bool = True) -> dict:
+    """把 keystore 与口令侧car 复制到离线备份目录，返回备份清单（不含口令）。"""
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    copied: list[dict] = []
+    dest = backup_dir / keystore.name
+    dest.write_bytes(keystore.read_bytes())
+    entry = {"file": dest.name, "size": dest.stat().st_size,
+             "sha256": hashlib_sha256(dest)}
+    if harden:
+        entry["acl"] = harden_secret_file(dest)
+    copied.append(entry)
+    if sidecar and sidecar.is_file():
+        sdest = backup_dir / sidecar.name
+        sdest.write_bytes(sidecar.read_bytes())
+        sentry = {"file": sdest.name, "size": sdest.stat().st_size,
+                  "sha256": hashlib_sha256(sdest)}
+        if harden:
+            sentry["acl"] = harden_secret_file(sdest)
+        copied.append(sentry)
+    return {"backup_dir": str(backup_dir), "files": copied}
+
+
+def hashlib_sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 # ---------------------------------------------------------------------------
 # 子命令实现
 # ---------------------------------------------------------------------------
@@ -194,30 +294,56 @@ def cmd_generate(args: argparse.Namespace, repo: Path) -> int:
         print(proc.stderr, file=sys.stderr)
         raise SystemExit(f"keytool 生成失败，退出码 {proc.returncode}")
 
+    sidecar: Path | None = None
     if generated:
         sidecar = keystore.with_suffix(".password.txt")
         sidecar.write_text(
-            f"# 本机保存的正式 keystore 口令（不要提交公开仓库）\n"
+            f"# 本机保存的正式 keystore 口令（不要提交公开仓库/源码包/GitHub）\n"
             f"{ENV_STORE_PASSWORD}={store_pw}\n"
             f"{ENV_KEY_PASSWORD}={key_pw}\n",
             encoding="utf-8")
-        try:
-            os.chmod(sidecar, 0o600)
-        except OSError:
-            pass
-        print(f"[注意] 随机口令已写入侧car 文件：{sidecar}（请离线备份后删除）")
+        harden_secret_file(sidecar)
+        print(f"[注意] 随机口令已写入侧car 文件：{sidecar}（离线备份后妥善保管，勿入库）")
+
+    harden_secret_file(keystore)
 
     print(f"[ OK ] keystore 已生成：{keystore}")
-    print("== 发布前核对指纹：")
-    fp = read_fingerprints(keystore, store_pw, keytool)
-    for k, v in fp.items():
+    metadata = collect_cert_metadata(keystore, store_pw, keytool, alias)
+    print("== 证书元数据（不含口令）：")
+    print(f"  DN：{metadata['dn']}")
+    print(f"  有效期：{metadata['valid_from']} -> {metadata['valid_to']}")
+    for k, v in metadata["fingerprints"].items():
         print(f"  {k}: {v}")
+
+    if args.metadata_out:
+        import json
+        meta_path = Path(args.metadata_out)
+        if not meta_path.is_absolute():
+            meta_path = (repo / meta_path).resolve()
+        meta_payload = {
+            **metadata,
+            "keystore": str(keystore),
+            "keystore_size": keystore.stat().st_size,
+            "keystore_sha256": hashlib_sha256(keystore),
+            "validity_days": args.validity_days,
+            "keyalg": args.keyalg,
+            "keysize": args.keysize,
+            "secret_files": [
+                {"file": keystore.name, "acl": "restricted-to-current-user"},
+            ],
+        }
+        if sidecar:
+            meta_payload["secret_files"].append(
+                {"file": sidecar.name, "acl": "restricted-to-current-user"})
+        meta_path.write_text(
+            json.dumps(meta_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[ OK ] 非秘密元数据已写入：{meta_path}")
     return 0
 
 
 def read_fingerprints(keystore: Path, store_pw: str | None, keytool: Path) -> dict:
     proc = subprocess.run(
-        [str(keytool), "-list", "-v", "-keystore", str(keystore),
+        [str(keytool), "-list", "-v", *_JVM_EN, "-keystore", str(keystore),
          "-storepass", store_pw or os.environ.get(ENV_STORE_PASSWORD) or ""],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         encoding="utf-8", errors="replace", timeout=180)
@@ -348,6 +474,94 @@ def cmd_verify(args: argparse.Namespace, repo: Path) -> int:
     return 0
 
 
+def _resolve_keystore(args: argparse.Namespace, repo: Path) -> Path:
+    ks = Path(args.keystore or os.environ.get(ENV_KEYSTORE_PATH) or "")
+    if not str(ks):
+        raise SystemExit("未提供 --keystore，且环境变量未配置外部 keystore 路径")
+    if not ks.is_absolute():
+        ks = (repo / ks).resolve()
+    if not ks.is_file():
+        raise SystemExit(f"keystore 文件不存在：{ks}")
+    return ks
+
+
+def cmd_backup(args: argparse.Namespace, repo: Path) -> int:
+    import json
+    keystore = _resolve_keystore(args, repo)
+    sidecar = keystore.with_suffix(".password.txt")
+    if not sidecar.is_file():
+        sidecar = None
+    backup_dir = Path(args.backup_dir)
+    if not backup_dir.is_absolute():
+        backup_dir = (repo / backup_dir).resolve()
+    manifest = backup_keystore(keystore, backup_dir, sidecar)
+    manifest["keystore"] = str(keystore)
+    print(f"[ OK ] 离线备份完成：{backup_dir}")
+    for f in manifest["files"]:
+        print(f"  {f['file']}  size={f['size']}  sha256={f['sha256']}")
+    if args.manifest_out:
+        mp = Path(args.manifest_out)
+        if not mp.is_absolute():
+            mp = (repo / mp).resolve()
+        mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
+                      encoding="utf-8")
+        print(f"[ OK ] 备份清单（不含口令）：{mp}")
+    return 0
+
+
+def cmd_restore_drill(args: argparse.Namespace, repo: Path) -> int:
+    """从备份目录恢复到临时目录，读指纹并与 pin 比对；不落回原位置。"""
+    import json
+    import tempfile
+    backup_dir = Path(args.backup_dir)
+    if not backup_dir.is_absolute():
+        backup_dir = (repo / backup_dir).resolve()
+    if not backup_dir.is_dir():
+        raise SystemExit(f"备份目录不存在：{backup_dir}")
+    keytool = locate_keytool(repo)
+    if keytool is None:
+        raise SystemExit("未找到 JDK keytool.exe")
+
+    ks_files = [p for p in backup_dir.iterdir() if p.suffix.lower() == ".keystore"]
+    if not ks_files:
+        raise SystemExit(f"备份目录未找到 keystore：{backup_dir}")
+    src = ks_files[0]
+    sidecar = src.with_suffix(".password.txt")
+    store_pw = args.store_password
+    if not store_pw and sidecar.is_file():
+        for line in sidecar.read_text(encoding="utf-8").splitlines():
+            if line.startswith(f"{ENV_STORE_PASSWORD}="):
+                store_pw = line.split("=", 1)[1].strip()
+                break
+
+    drill: dict = {"backup_dir": str(backup_dir), "restored_from": src.name}
+    with tempfile.TemporaryDirectory(prefix="mj-restore-drill-") as tmp:
+        restored = Path(tmp) / src.name
+        restored.write_bytes(src.read_bytes())
+        meta = collect_cert_metadata(restored, store_pw, keytool, args.alias)
+        drill["metadata"] = meta
+        sha = meta["fingerprints"]["sha256"]
+        drill["fingerprint_sha256"] = sha
+        if args.pin_sha256:
+            drill["pin_match"] = sha == args.pin_sha256.lower()
+            if not drill["pin_match"]:
+                drill["error"] = "恢复后指纹与 pin 不一致"
+        drill["ok"] = not drill.get("error")
+    print(f"== 恢复演练：从 {src.name} 恢复到临时目录并读取指纹")
+    print(f"  DN：{meta['dn']}")
+    print(f"  SHA-256：{sha}")
+    if "pin_match" in drill:
+        print(f"  pin 比对：{'一致' if drill['pin_match'] else '不一致'}")
+    if args.drill_out:
+        dp = Path(args.drill_out)
+        if not dp.is_absolute():
+            dp = (repo / dp).resolve()
+        dp.write_text(json.dumps(drill, ensure_ascii=False, indent=2),
+                      encoding="utf-8")
+        print(f"[ OK ] 演练结果（不含口令）：{dp}")
+    return 0 if drill["ok"] else 1
+
+
 def cmd_env_template(args: argparse.Namespace, repo: Path) -> int:
     keystore = args.keystore or "mobile/tools/release/mangjuan-release.keystore"
     lines = env_template_lines(keystore, args.alias)
@@ -382,7 +596,24 @@ def main(argv=None) -> int:
     g.add_argument("--keysize", type=int, default=DEFAULT_KEY_SIZE)
     g.add_argument("--force", action="store_true")
     g.add_argument("--dry-run", action="store_true")
+    g.add_argument("--metadata-out", default=None,
+                   help="可选：把非秘密证书元数据（DN/指纹/有效期/算法）写入 JSON")
     g.set_defaults(handler=cmd_generate)
+
+    b = sub.add_parser("backup", help="离线备份 keystore 与口令侧car（不含口令打印）")
+    b.add_argument("--keystore", default=None)
+    b.add_argument("--backup-dir", required=True)
+    b.add_argument("--manifest-out", default=None)
+    b.set_defaults(handler=cmd_backup)
+
+    r = sub.add_parser("restore-drill", help="从备份恢复到临时目录并核对指纹")
+    r.add_argument("--backup-dir", required=True)
+    r.add_argument("--keystore", default=None)
+    r.add_argument("--alias", default="mangjuan")
+    r.add_argument("--store-password", default=None)
+    r.add_argument("--pin-sha256", default=None)
+    r.add_argument("--drill-out", default=None)
+    r.set_defaults(handler=cmd_restore_drill)
 
     e = sub.add_parser("env-template", help="输出 env 配置模板（不含口令）")
     e.add_argument("--keystore", default=None)

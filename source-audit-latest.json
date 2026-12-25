@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-24 00:38:47",
   "query": "auto",
-  "total": 756,
-  "done": 756,
+  "total": 760,
+  "done": 760,
   "reverified": 53,
-  "passed": 350,
+  "passed": 354,
   "failed": 406,
   "duration_ms": 5029125,
   "results": [
@@ -22440,6 +22440,135 @@
       "ms": 0,
       "query": "Re:Zero",
       "alpha18": true
+    },
+    {
+      "ok": true,
+      "source": "ws-beastnovels-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "59 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://beastnovels.com/series/strange-powers-and-spirits-in-the-murim",
+      "chapter": "https://beastnovels.com/series/strange-powers-and-spirits-in-the-murim/1",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha19": true
+    },
+    {
+      "ok": true,
+      "source": "ws-azorafly-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "1 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "26 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "7 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "515780+ B"
+        }
+      ],
+      "work": "https://azorafly.com/series/omniscient-readers-viewpoint-11",
+      "chapter": "https://azorafly.com/series/omniscient-readers-viewpoint-11/chapter-0",
+      "pages": 7,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha19": true
+    },
+    {
+      "ok": true,
+      "source": "ws-curspe-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "1 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "200 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://curspe.com/novels/all-i-did-was-raise-my-daughter-but-i-summoned-endgame-tier-plushies/",
+      "chapter": "https://curspe.com/novels/all-i-did-was-raise-my-daughter-but-i-summoned-endgame-tier-plushies/chapter-1-parenting-failure/",
+      "pages": 0,
+      "ms": 0,
+      "query": "One Piece",
+      "alpha19": true
+    },
+    {
+      "ok": true,
+      "source": "ws-hangulplanet-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "45 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://hangulplanet.com/novel/i-m-the-only-max-level-player-in-a-space-game",
+      "chapter": "https://hangulplanet.com/novel/i-m-the-only-max-level-player-in-a-space-game/chapter-1",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha19": true
     }
   ],
   "confirmed_alive": [],
@@ -22507,5 +22636,25 @@
       "novel": 92
     },
     "note": "alpha18 严格四段（搜索→目录→首话→首图/正文）通过源；未通过行原样保留。"
+  },
+  "recovery_alpha19": {
+    "at": "2026-12-25 13:45:56",
+    "merged": [
+      "ws-beastnovels-com",
+      "ws-azorafly-com",
+      "ws-curspe-com",
+      "ws-hangulplanet-com"
+    ],
+    "skipped": [],
+    "before": {
+      "registered": 1107,
+      "adapter_registered": 725,
+      "directory_registered": 382,
+      "audited": 756,
+      "searchable": 509,
+      "readable": 350,
+      "novel": 94
+    },
+    "note": "alpha19 严格四段（搜索→目录→首话→首图/正文）通过且二轮复核通过源；未通过行原样保留。"
   }
 }

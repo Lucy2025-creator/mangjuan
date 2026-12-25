@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>站点登录 · 漫卷</title>
-  <link rel="stylesheet" href="/style.css?v=20261224a">
-  <link rel="stylesheet" href="/dock.css?v=20261224a">
-  <link rel="stylesheet" href="/appearance.css?v=20261224a">
-  <script src="/appearance.js?v=20261224a"></script>
+  <link rel="stylesheet" href="/style.css?v=20261225a">
+  <link rel="stylesheet" href="/dock.css?v=20261225a">
+  <link rel="stylesheet" href="/appearance.css?v=20261225a">
+  <script src="/appearance.js?v=20261225a"></script>
   <style>
     .login-row{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line,#2c2d27);border-radius:10px;margin:8px 0;background:#1c1e22}
     .login-row-top{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -17,6 +17,8 @@
     .login-badge{padding:1px 8px;border-radius:99px;border:1px solid #3d3e36;font-size:9px}
     .login-badge.ok{color:#4ec98c;border-color:#2f5d43;background:#16251b}
     .login-badge.muted{color:#9b9c90}
+    .login-badge.fail{color:#e08a8a;border-color:#5d3333;background:#251616}
+    .login-badge.skip{color:#c9a86a;border-color:#5d4d2f;background:#252016}
     .login-actions{display:flex;flex-wrap:wrap;gap:6px}
     .login-import{margin-top:4px}
     .login-import summary{font-size:10px;color:#8f9184;cursor:pointer}
@@ -25,6 +27,34 @@
     .login-cli-steps{margin:6px 0 0 18px;padding:0;font-size:11px;color:#c9cabd;line-height:1.7}
     .login-cli-steps li{margin:4px 0}
     .login-cli-steps code{font:10px var(--mono,monospace);background:#141619;padding:1px 5px;border-radius:6px}
+    /* ---- alpha.19 自助复测面板 ---- */
+    .selftest-card{margin:12px 0;padding:14px;border:1px solid var(--line,#2c2d27);border-radius:12px;background:#191b1f}
+    .selftest-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+    .selftest-head h2{font-size:14px;margin:0}
+    .seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .seg label{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#c9cabd;border:1px solid #3d3e36;border-radius:99px;padding:4px 10px;cursor:pointer}
+    .seg input{accent-color:#6ef2c4}
+    .selftest-field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+    .selftest-field>span{font-size:11px;color:#b9baad}
+    .selftest-field select,.selftest-field textarea{width:100%;padding:8px;border:1px solid #3d3e36;border-radius:8px;background:#141619;color:#e6e6dc;font-size:12px}
+    .selftest-field textarea{min-height:56px;resize:vertical;font:11px var(--mono,monospace)}
+    .selftest-hint{font-size:10px;color:#8f9184;line-height:1.6}
+    .selftest-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .stage-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .stage{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #33352e;border-radius:10px;background:#141619}
+    .stage-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .stage-name{font-size:12px;font-weight:600;color:#e6e6dc;flex:1 1 auto}
+    .stage-detail{font-size:10px;color:#9b9c90;line-height:1.6}
+    .stage-detail.ok{color:#7fcfa4}
+    .stage-detail.fail{color:#e08a8a}
+    .stage-advice{font-size:10px;color:#c9a86a;line-height:1.6}
+    .chain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:6px}
+    .chain-cell{border:1px solid #33352e;border-radius:8px;padding:7px 9px;font-size:10px}
+    .chain-cell b{display:block;font-size:11px;color:#e6e6dc;margin-bottom:2px}
+    .chain-cell .stage-detail{margin:0}
+    .result-box{margin-top:10px;padding:10px;border:1px dashed #3d3e36;border-radius:10px;background:#101215;font:10px var(--mono,monospace);white-space:pre-wrap;word-break:break-all;color:#b9baad;max-height:220px;overflow:auto}
+    .privacy-note{font-size:10px;color:#8f9184;line-height:1.7;margin:8px 0}
+    .privacy-note b{color:#b9baad}
   </style>
 </head>
 <body>
@@ -39,6 +69,7 @@
   <main class="page-shell inventory">
     <h1>站点登录</h1>
     <p class="intro" id="login-summary" role="status">正在读取站点清单…</p>
+
     <details class="side-card inventory-requested" open>
       <summary>关于本机登录态</summary>
       <p class="inventory-hint">
@@ -50,6 +81,54 @@
         当前环境没有原生登录桥（浏览器内打开）；可手动粘贴 Cookie 导入，内嵌登录页仅在 App 内可用。
       </p>
     </details>
+
+    <!-- alpha.19：自助复测面板（真实站点 / 本地合成桩） -->
+    <section class="selftest-card" id="selftest-panel" aria-labelledby="selftest-title">
+      <div class="selftest-head">
+        <h2 id="selftest-title">登录自助复测</h2>
+        <span class="login-badge muted" id="selftest-mode-badge">未开始</span>
+      </div>
+      <p class="privacy-note">
+        <b>隐私与安全：</b>下面输入的 Cookie / localStorage 只保存在本次浏览器会话内存中，
+        <b>不写日志、不进源码、不明文持久化</b>；点击「清除凭据并退出」或关闭页面后即从内存清除。
+        仅可使用你本人合法持有的账号，不绕过验证码、付费墙或 DRM，不接收 / 记录站点密码。
+      </p>
+
+      <div class="seg" role="radiogroup" aria-label="复测模式">
+        <label><input type="radio" name="selftest-mode" value="real" checked> 真实站点（需本人合法账号）</label>
+        <label><input type="radio" name="selftest-mode" value="stub"> 本地合成站点（非真实站点，仅自测）</label>
+      </div>
+
+      <div class="selftest-field">
+        <span id="selftest-site-label">选择需登录站点</span>
+        <select id="selftest-site" aria-labelledby="selftest-site-label"></select>
+        <p class="selftest-hint" id="selftest-site-hint"></p>
+      </div>
+
+      <div class="selftest-field">
+        <label for="selftest-cookies">站点 Cookie 串（登录后从浏览器开发者工具复制）</label>
+        <textarea id="selftest-cookies" autocomplete="off" spellcheck="false"
+                  aria-label="站点 Cookie 串（仅本次会话内存留，退出即清除）"
+                  placeholder="例如 sid=abc; token=xyz；不要填写站点密码"></textarea>
+      </div>
+      <div class="selftest-field">
+        <label for="selftest-storage">站点 localStorage 快照（可选，JSON 对象）</label>
+        <textarea id="selftest-storage" autocomplete="off" spellcheck="false"
+                  aria-label="站点 localStorage 快照（可选 JSON 对象）"
+                  placeholder='{"key": "value"}；留空即可'></textarea>
+      </div>
+
+      <div class="selftest-actions">
+        <button type="button" class="action-button" id="selftest-run">开始四段复测</button>
+        <button type="button" class="action-button" id="selftest-open" hidden>打开内嵌登录（App 内）</button>
+        <button type="button" class="action-button" id="selftest-clear">清除凭据并退出</button>
+        <button type="button" class="action-button" id="selftest-export" hidden>下载复测结果（脱敏 JSON）</button>
+      </div>
+
+      <ol class="stage-list" id="selftest-stages" aria-live="polite"></ol>
+      <div class="result-box" id="selftest-result" hidden></div>
+    </section>
+
     <details class="side-card inventory-requested">
       <summary>命令行复测（需本人合法账号）</summary>
       <p class="inventory-hint">
@@ -72,6 +151,7 @@
         脚本位于验收证据目录 <code>audit-loop/work-5.0.0-alpha.17/acceptance/evidence/scripts/</code>。
       </p>
     </details>
+
     <div class="inventory-filters" role="search">
       <label class="search-box">
         <input type="search" id="login-query" aria-label="搜索站名或域名" placeholder="搜索站名、域名">
@@ -87,7 +167,7 @@
     <p class="inventory-count" id="login-count" role="status"></p>
     <ul class="source-list" id="login-site-list"></ul>
   </main>
-  <script src="/login.js?v=20261224a" defer></script>
+  <script src="/login.js?v=20261225a" defer></script>
   <script src="/dock.js" defer></script>
 </body>
 </html>

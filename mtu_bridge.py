@@ -137,22 +137,29 @@ def _default_config(
     translator: str,
     target_lang: str,
     source_lang: str,
+    model: Optional[str] = None,
 ) -> dict[str, Any]:
     """上游 Config 结构的最小可用子集。
 
     上游 Config 为 Pydantic 模型，各子配置均有默认值，parse_config /
     Config.parse_raw 接受部分字段；这里只传真正影响翻译结果的必要字段，
     其余由上游服务端默认配置补齐。
+
+    ``model`` 非空时写入 ``user_api_model``，覆盖上游 .env 的默认模型；
+    仅在调用方已确认模型可用时传入，避免把不可用模型透传给上游。
     """
+    translator_cfg: dict[str, Any] = {
+        "translator": translator,
+        "target_lang": target_lang,
+        "source_lang": source_lang,
+        # 关闭流式分块：本地 OpenAI 兼容端点（如 Ollama）对多行批量译文偶尔漏行，
+        # 非流式一次性返回更稳定，也便于在多行数量不匹配时快速失败而不是无限重试。
+        "enable_streaming": False,
+    }
+    if model:
+        translator_cfg["user_api_model"] = model
     return {
-        "translator": {
-            "translator": translator,
-            "target_lang": target_lang,
-            "source_lang": source_lang,
-            # 关闭流式分块：本地 OpenAI 兼容端点（如 Ollama）对多行批量译文偶尔漏行，
-            # 非流式一次性返回更稳定，也便于在多行数量不匹配时快速失败而不是无限重试。
-            "enable_streaming": False,
-        },
+        "translator": translator_cfg,
         # MTU 默认 attempts=-1 会无限重试；sidecar 模式限制为 2 次，失败尽早回报给漫卷。
         "cli": {"attempts": 2},
         "ocr": {"ocr": "48px"},
@@ -455,6 +462,7 @@ def build_request(
     source_lang: str = "ja",
     target_lang: str = "CHS",
     translator: str = "openai",
+    model: Optional[str] = None,
     config: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
     """构造上游 ``POST /translate/json`` 的 JSON 请求体。
@@ -462,11 +470,11 @@ def build_request(
     - ``image`` 为 ``data:image/jpeg;base64,...``；非 JPEG 用 PIL 转 JPEG，
       不修改原始输入字节；
     - ``config`` 采用上游 Config 最小子集，调用方传入的 ``config`` 递归合并
-      覆盖默认字段。
+      覆盖默认字段；``model`` 经默认配置写入 ``user_api_model``，可被传入 config 覆盖。
     """
     data_uri = _encode_jpeg_data_uri(image_bytes)
     merged_config = _deep_merge(
-        _default_config(translator, target_lang, source_lang),
+        _default_config(translator, target_lang, source_lang, model),
         config,
     )
     return {
@@ -601,6 +609,7 @@ def translate_image(
     source_lang: str = "ja",
     target_lang: str = "CHS",
     translator: str = "openai",
+    model: Optional[str] = None,
     config: Optional[dict[str, Any]] = None,
     timeout: Union[int, float] = 300,
     session: Optional[requests.Session] = None,
@@ -612,7 +621,7 @@ def translate_image(
         {
           "lines": [{"jp", "zh", "box"}, ...],
           "meta": {
-            "upstream_base", "translator", "target_lang", "source_lang",
+            "upstream_base", "translator", "model", "target_lang", "source_lang",
             "width", "height", "raw_regions", "elapsed_ms",
           },
         }
@@ -630,6 +639,7 @@ def translate_image(
         source_lang=source_lang,
         target_lang=target_lang,
         translator=translator,
+        model=model,
         config=config,
     )
 
@@ -705,6 +715,7 @@ def translate_image(
     meta: dict[str, Any] = {
         "upstream_base": root,
         "translator": translator,
+        "model": model or "",
         "target_lang": target_lang,
         "source_lang": source_lang,
         "width": payload.get("original_width"),

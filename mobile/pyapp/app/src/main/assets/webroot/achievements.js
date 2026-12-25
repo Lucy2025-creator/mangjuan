@@ -15,8 +15,8 @@
             <h2 id="ach-title">我的勋章</h2>
             <p id="ach-sub">只展示已经获得的隐藏成就</p>
           </div>
-          <div class="ach-grid" id="ach-grid"></div>
-          <div class="ach-empty" id="ach-empty" hidden>还没有解锁成就。去读一章、打个卡，勋章会自己出现。</div>
+          <div class="ach-grid" id="ach-grid" aria-live="polite"></div>
+          <div class="ach-empty" id="ach-empty" hidden role="status">还没有解锁成就。去读一章、打个卡，勋章会自己出现。</div>
         </div>
       </div>
       <div class="ach-toast-layer" id="ach-toast-layer" aria-live="polite"></div>`;

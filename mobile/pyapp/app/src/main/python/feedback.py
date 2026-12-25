@@ -144,9 +144,9 @@ def validate_payload(raw: dict) -> tuple[dict, str | None]:
     message = _clean_text(raw_message, MAX_MESSAGE)
     if not message:
         return {}, "反馈内容不能为空"
-    contact = _clean_text(raw.get("contact"), MAX_CONTACT)
-    page = _clean_text(str(raw.get("page") or ""), MAX_META)
-    version = _clean_text(str(raw.get("version") or ""), MAX_META)
+    contact = redact_text(_clean_text(raw.get("contact"), MAX_CONTACT))
+    page = redact_text(_clean_text(str(raw.get("page") or ""), MAX_META))
+    version = redact_text(_clean_text(str(raw.get("version") or ""), MAX_META))
     clean = {
         "category": category,
         "message": message,
@@ -238,6 +238,62 @@ def _proxies() -> dict | None:
     return None
 
 
+def _classify_exc(exc: Exception) -> tuple[str, str]:
+    """把 requests 异常归为稳定类别，返回 (category, 安全文案)；不泄露 URL/凭据/堆栈。"""
+    if isinstance(exc, requests.Timeout):
+        return "timeout", "公网渠道响应超时"
+    if isinstance(exc, requests.exceptions.SSLError):
+        return "tls", "TLS 握手失败"
+    if isinstance(exc, requests.ConnectionError):
+        return "connection", "公网渠道连接失败（不可达/代理被拒）"
+    if isinstance(exc, requests.exceptions.RequestException):
+        return "http", f"公网渠道请求异常（{type(exc).__name__}）"
+    return "unknown", "公网渠道未知错误"
+
+
+# 敏感信息兜底脱敏：密钥样式串、Bearer/Basic 凭据、IPv4 不出现在上报内容/错误文案中
+_SECRET_RE = re.compile(
+    r"(?i)(bearer\s+[A-Za-z0-9._\-]+|basic\s+[A-Za-z0-9+/=]+|"
+    r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{10,})")
+_IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+
+
+def redact_text(value: str) -> str:
+    """脱敏：移除凭据样式串与 IPv4，避免误上报到公网 topic。"""
+    text = str(value or "")
+    text = _SECRET_RE.sub("[redacted]", text)
+    text = _IP_RE.sub("[ip]", text)
+    return text
+
+
+def read_public(topic: str | None = None, timeout: float | None = None) -> list[dict]:
+    """从公开无登录端点拉取 topic 最近消息（poll=1），返回解析后的记录列表。
+
+    仅用于反馈通路自检 / E2E 回读；不携带任何凭据。解析失败返回空列表，不抛断连。
+    """
+    topic = topic or TOPIC
+    try:
+        resp = requests.get(
+            f"{NTFY_BASE}/{topic}/json?poll=1",
+            proxies=_proxies(), timeout=timeout or TIMEOUT,
+            headers={"Cache-Control": "no-cache"})
+        if resp.status_code != 200:
+            return [{"_error": f"HTTP {resp.status_code}", "_category": "http"}]
+        items: list[dict] = []
+        for line in resp.text.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                items.append(json.loads(line))
+            except ValueError:
+                continue
+        return items
+    except requests.RequestException as exc:
+        cat, _ = _classify_exc(exc)
+        return [{"_error": _classify_exc(exc)[1], "_category": cat}]
+
+
 def _record_payload(record: dict) -> dict:
     return {k: record.get(k) for k in ("category", "message", "contact", "page", "version")}
 
@@ -264,9 +320,10 @@ def send_ntfy(record: dict) -> tuple[bool, str | None, str | None]:
         if resp.status_code in (200, 201, 204):
             external_id = resp.headers.get("ID") or record["id"]
             return True, external_id, None
-        return False, None, f"ntfy HTTP {resp.status_code}"
+        return False, None, f"ntfy http: HTTP {resp.status_code}"
     except requests.RequestException as exc:
-        return False, None, f"ntfy 不可达: {type(exc).__name__}"
+        cat, msg = _classify_exc(exc)
+        return False, None, f"ntfy {cat}: {msg}"
 
 
 def send_github(record: dict) -> tuple[bool, str | None, str | None]:
@@ -299,9 +356,10 @@ def send_github(record: dict) -> tuple[bool, str | None, str | None]:
         if resp.status_code in (200, 201):
             data = resp.json()
             return True, str(data.get("number")), str(data.get("html_url"))
-        return False, None, f"GitHub HTTP {resp.status_code}"
+        return False, None, f"github http: HTTP {resp.status_code}"
     except requests.RequestException as exc:
-        return False, None, f"GitHub 不可达: {type(exc).__name__}"
+        cat, msg = _classify_exc(exc)
+        return False, None, f"github {cat}: {msg}"
 
 
 def _dispatch(channel: str, record: dict) -> tuple[str, bool, str | None, str | None]:

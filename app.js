@@ -1287,6 +1287,7 @@ function watchAppUpdate() {
     } catch {
       installButton.classList.remove('busy');
       installButton.textContent = '重新下载';
+      if (noteNode) noteNode.textContent = '下载未能开始，可点击「重新下载」重试；无代理环境可能无法访问 GitHub。';
     }
   });
 
@@ -1311,6 +1312,7 @@ function watchAppUpdate() {
       panel.classList.add('failed');
       installButton?.classList.remove('busy');
       if (installButton) installButton.textContent = '重新下载';
+      if (noteNode && !detail.message) noteNode.textContent = '下载失败，可点击「重新下载」重试；无代理环境可能无法访问 GitHub，请检查网络或代理。';
     } else if (status === '安装中') {
       panel.classList.remove('downloading');
       installButton?.classList.add('busy');
