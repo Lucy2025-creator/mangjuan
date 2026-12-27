@@ -13,7 +13,11 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import re
+from pathlib import Path
 from typing import Dict, List, Optional
 
 STRATEGIES = ("auto", "device_first", "remote_first", "mtu_first")
@@ -69,6 +73,15 @@ KNOWN_OLLAMA_MODELS: List[Dict[str, str]] = [
         "vram_needed_mb": 8192,
     },
     {
+        "id": "qwen2.5vl:3b",
+        "label": "Qwen2.5-VL 3B（本地轻量视觉模型，读图 OCR + 翻译）",
+        "size_note": "约 3.2 GB，4 GB 显存可跑；速度优先，密集长段识别可能不全",
+        "scenario": "速度优先：显存 / 算力紧张时的本地读图候选",
+        "tier": "speed",
+        "provider": "ollama",
+        "vram_needed_mb": 4096,
+    },
+    {
         "id": "qwen2.5vl:7b",
         "label": "Qwen2.5-VL 7B（上一代旗舰本地版，实测不优先推荐）",
         "size_note": "约 6.0 GB；实测单页最慢约 5.3 s、冷启动约 53 s、驻留显存偏高（约 12.6 GB），长旁白流畅但部分气泡丢框",
@@ -117,6 +130,156 @@ MODEL_FAILURE_COOLDOWN = 3
 #: 单次冷却时长（秒）；冷却结束后重新参与候选。
 MODEL_COOLDOWN_SECONDS = 45.0
 
+# --------------------------------------------------------------------------- #
+# 项目受控离线模型目录（5.0.0-alpha.20）
+#
+# Ollama 模型权重 / 清单落在仓库 ``models/ollama``，可用环境变量
+# ``MANGJUAN_OLLAMA_MODELS`` 覆盖。目录扫描只读本地 manifest / blob，不发请求；
+# 服务不可达或离线时作为可用性检测的兜底来源。
+# --------------------------------------------------------------------------- #
+
+ROOT = Path(__file__).resolve().parent
+
+#: 具备读图能力的视觉模型 id（目录内）。
+VISION_MODEL_IDS = {
+    "qwen3-vl:4b-instruct", "qwen3-vl:4b", "qwen3-vl:8b",
+    "qwen2.5vl:3b", "qwen2.5vl:7b",
+}
+
+#: 纯文本兜底模型（不能读图；仅在视觉模型都不可用时作为本地回退）。
+TEXT_FALLBACK_OLLAMA_MODELS: List[Dict[str, object]] = [
+    {
+        "id": "qwen2.5:7b",
+        "label": "Qwen2.5 7B（纯文本兜底，不接收图片）",
+        "tier": "quality",
+        "provider": "ollama",
+        "capability": "text",
+        "vram_needed_mb": 8192,
+    },
+]
+
+
+def local_model_root() -> Path:
+    """项目受控 Ollama 模型根目录（环境变量 > 仓库 ``models/ollama``）。"""
+    explicit = os.environ.get("MANGJUAN_OLLAMA_MODELS")
+    if explicit:
+        return Path(explicit)
+    return ROOT / "models" / "ollama"
+
+
+def _manifest_dir(root: Path) -> Path:
+    return root / "manifests" / "registry.ollama.ai" / "library"
+
+
+def _blob_path(root: Path, digest: str) -> Path:
+    return root / "blobs" / f"sha256-{digest.split(':', 1)[1]}"
+
+
+def scan_local_models(root: Optional[Path] = None) -> Dict[str, Dict[str, object]]:
+    """扫描本地模型目录，返回 ``{model: 清单记录}``；目录缺失/损坏返回空 dict。
+
+    记录含：name、manifest_path、total_bytes、layers（digest/大小/sha256/类型）、
+    family、parameter_size、quantization、capability。不发网络请求，不抛异常。
+    """
+    root = Path(root) if root else local_model_root()
+    out: Dict[str, Dict[str, object]] = {}
+    manifests = _manifest_dir(root)
+    if not manifests.is_dir():
+        return out
+    try:
+        model_dirs = sorted(p for p in manifests.iterdir() if p.is_dir())
+    except OSError:
+        return out
+    for model_dir in model_dirs:
+        try:
+            tags = sorted(p for p in model_dir.iterdir() if p.is_file())
+        except OSError:
+            continue
+        for tag_file in tags:
+            name = f"{model_dir.name}:{tag_file.name}"
+            try:
+                manifest = json.loads(tag_file.read_text(encoding="utf-8"))
+            except (OSError, ValueError, TypeError):
+                continue
+            layers: List[Dict[str, object]] = []
+            total = 0
+            for layer in manifest.get("layers", []):
+                digest = str(layer.get("digest") or "")
+                if not digest:
+                    continue
+                blob = _blob_path(root, digest)
+                size = blob.stat().st_size if blob.is_file() else int(layer.get("size") or 0)
+                total += size
+                layers.append({
+                    "digest": digest,
+                    "sha256": digest.split(":", 1)[1],
+                    "size_bytes": size,
+                    "mediaType": layer.get("mediaType", ""),
+                    "present": blob.is_file(),
+                })
+            config: Dict[str, object] = {}
+            config_digest = (manifest.get("config") or {}).get("digest")
+            if config_digest:
+                cfg_blob = _blob_path(root, str(config_digest))
+                if cfg_blob.is_file():
+                    try:
+                        config = json.loads(cfg_blob.read_text(encoding="utf-8"))
+                    except (OSError, ValueError, TypeError):
+                        config = {}
+            out[name] = {
+                "name": name,
+                "manifest_path": str(tag_file),
+                "total_bytes": total,
+                "layers": layers,
+                "family": config.get("model_family"),
+                "families": config.get("model_families"),
+                "parameter_size": config.get("model_type"),
+                "quantization": config.get("file_type"),
+                "model_format": config.get("model_format"),
+                "capability": "vision" if name in VISION_MODEL_IDS else "text",
+            }
+    return out
+
+
+def local_installed_set(root: Optional[Path] = None) -> set:
+    """本地目录已安装模型名集合（离线兜底来源）。"""
+    return set(scan_local_models(root).keys())
+
+
+def verify_local_models(root: Optional[Path] = None) -> Dict[str, Dict[str, object]]:
+    """逐 blob 校验本地模型 SHA-256；返回每个模型的校验结果。
+
+    ``ok`` 为 True 仅当所有层 blob 存在且哈希与清单 digest 一致；
+    缺层记入 ``missing``，哈希不符记入 ``mismatch``。
+    """
+    root = Path(root) if root else local_model_root()
+    result: Dict[str, Dict[str, object]] = {}
+    for name, info in scan_local_models(root).items():
+        missing: List[str] = []
+        mismatch: List[str] = []
+        for layer in info.get("layers", []):
+            blob = _blob_path(root, str(layer["digest"]))
+            if not blob.is_file():
+                missing.append(str(layer["digest"]))
+                continue
+            h = hashlib.sha256()
+            try:
+                with blob.open("rb") as fh:
+                    for chunk in iter(lambda: fh.read(1 << 20), b""):
+                        h.update(chunk)
+                if h.hexdigest() != str(layer["sha256"]):
+                    mismatch.append(str(layer["digest"]))
+            except OSError:
+                mismatch.append(str(layer["digest"]))
+        result[name] = {
+            "ok": not missing and not mismatch,
+            "missing": missing,
+            "mismatch": mismatch,
+            "total_bytes": info.get("total_bytes", 0),
+            "layers": len(info.get("layers", [])),
+        }
+    return result
+
 
 def _vram_fits(vram_needed_mb: Optional[int], vram_free_mb: Optional[int]) -> bool:
     """显存门槛判断；未知空闲显存或未知需求时按可容纳处理（不臆测拦截）。"""
@@ -145,13 +308,17 @@ def candidate_models(installed: Optional[set], preference: str = "auto",
     ordered = [item for tier in tier_order for item in KNOWN_OLLAMA_MODELS
                if item.get("tier", "balanced") == tier]
 
-    def _entry(item: Dict[str, str]) -> Dict[str, object]:
+    all_catalog = KNOWN_OLLAMA_MODELS + TEXT_FALLBACK_OLLAMA_MODELS
+
+    def _entry(item: Dict[str, object]) -> Dict[str, object]:
         ident = str(item["id"])
         return {
             "id": ident,
             "label": item.get("label", ident),
             "tier": item.get("tier", "balanced"),
             "provider": item.get("provider", "ollama"),
+            "capability": item.get("capability",
+                                   "vision" if ident in VISION_MODEL_IDS else "text"),
             "installed": ident in installed or ident + ":latest" in installed,
             "fits": _vram_fits(item.get("vram_needed_mb"), vram_free_mb),
             "vram_needed_mb": item.get("vram_needed_mb"),
@@ -162,7 +329,7 @@ def candidate_models(installed: Optional[set], preference: str = "auto",
     seen: set = set()
     configured = str(configured or "").strip()
     if configured:
-        match = next((item for item in KNOWN_OLLAMA_MODELS if item["id"] == configured), None)
+        match = next((item for item in all_catalog if item["id"] == configured), None)
         if match is not None:
             entry = _entry(match)
             entry["reason"] = "配置模型（目录内）"
@@ -186,6 +353,14 @@ def candidate_models(installed: Optional[set], preference: str = "auto",
         if item["id"] in seen:
             continue
         out.append(_entry(item))
+        seen.add(item["id"])
+    # 纯文本兜底模型排在视觉模型之后：仅在视觉候选都不可用时回退。
+    for item in TEXT_FALLBACK_OLLAMA_MODELS:
+        if item["id"] in seen:
+            continue
+        entry = _entry(item)
+        entry["reason"] = "文本兜底候选（不可读图）"
+        out.append(entry)
         seen.add(item["id"])
     return out
 

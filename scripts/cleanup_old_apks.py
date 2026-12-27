@@ -34,11 +34,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-APK_NAME_RE = re.compile(r"^mangjuan-(?P<version>.+)\.apk$", re.IGNORECASE)
+# 同时匹配 alpha 通道 `mangjuan-<version>.apk` 与 prod 审计渠道
+# `mangjuan-<version>.prod.apk`；版本号不含 `.prod` 渠道后缀，确保
+# `--keep-version <当前版本>` 同时保留并存的两个渠道包，而非误删 prod 包。
+APK_NAME_RE = re.compile(r"^mangjuan-(?P<version>.+?)(?:\.prod)?\.apk$", re.IGNORECASE)
 
 
 def parse_version(filename: str) -> str | None:
-    """从 ``mangjuan-<version>.apk`` 文件名提取版本号。"""
+    """从 ``mangjuan-<version>[.prod].apk`` 提取版本号（去掉 .prod 渠道后缀）。"""
     m = APK_NAME_RE.match(filename)
     return m.group("version") if m else None
 
@@ -74,14 +77,23 @@ class CleanupPlan:
 
 def plan_cleanup(mobile_dir: Path, keep_version: str | None = None,
                  keep_file: str | None = None) -> CleanupPlan:
-    """规划清理：不做任何删除。keep_version / keep_file 二选一。"""
+    """规划清理：不做任何删除。keep_version / keep_file 二选一。
+
+    - ``keep_version`` 按版本号保留该版本所有渠道包（alpha 与 .prod）；
+    - ``keep_file`` 精确保留该文件名，并保留同版本的 .prod 兄弟包（若存在），
+      避免发布清理误删当前版本的 prod 调试/审计包。
+    """
     plan = CleanupPlan()
     keep_name = keep_file.lower() if keep_file else None
+    keep_name_version = parse_version(keep_file) if keep_file else None
 
     for apk in candidate_apks(mobile_dir):
         version = parse_version(apk.name)
-        is_keep = (keep_name is not None and apk.name.lower() == keep_name) or \
-                  (keep_version is not None and version == keep_version)
+        is_keep = (
+            (keep_name is not None and apk.name.lower() == keep_name)
+            or (keep_version is not None and version == keep_version)
+            or (keep_name_version is not None and version == keep_name_version)
+        )
         if is_keep:
             plan.keep.append(apk)
         else:

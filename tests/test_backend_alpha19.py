@@ -21,9 +21,13 @@ def _resp(payload: dict):
 class AppUpdateRawFirstTests(unittest.TestCase):
     def setUp(self):
         server.UPDATE_MANIFEST_CACHE.update(at=0.0, data={})
+        # alpha.20：断言跟随当前根清单版本，避免每次发版硬编码旧版本导致 remote_stale。
+        local = json.loads((ROOT / "app-manifest.json").read_text(encoding="utf-8"))
+        self.cur_code = int(local["versionCode"])
+        self.cur_name = local["versionName"]
 
     def test_raw_first_single_fetch_and_rebuild_https_url(self):
-        remote = {"versionCode": 50019, "versionName": "5.0.0-alpha.19",
+        remote = {"versionCode": self.cur_code, "versionName": self.cur_name,
                   "changelog": "raw first", "sha256": "a" * 64, "size": 123}
         calls = []
 
@@ -38,12 +42,12 @@ class AppUpdateRawFirstTests(unittest.TestCase):
         self.assertTrue(out["updateCheck"]["remote"])
         self.assertFalse(out["updateCheck"]["fallback"])
         self.assertEqual(out["updateCheck"]["reason"], "remote_ok")
-        self.assertEqual(out["versionCode"], 50019)
-        self.assertIn("/v5.0.0-alpha.19/mangjuan-5.0.0-alpha.19.apk", out["apkUrl"])
+        self.assertEqual(out["versionCode"], self.cur_code)
+        self.assertIn(f"/v{self.cur_name}/mangjuan-{self.cur_name}.apk", out["apkUrl"])
         self.assertEqual(out["apkUrl"], out["mirrorUrl"])
 
     def test_raw_failure_falls_back_to_contents_api(self):
-        remote = {"versionCode": 50020, "versionName": "5.0.0-alpha.20", "changelog": "api"}
+        remote = {"versionCode": self.cur_code, "versionName": self.cur_name, "changelog": "api"}
         inner = base64.b64encode(json.dumps(remote).encode()).decode()
         calls = []
 
@@ -58,7 +62,7 @@ class AppUpdateRawFirstTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertIn("api.github.com", calls[1])
         self.assertTrue(out["updateCheck"]["remote"])
-        self.assertEqual(out["versionCode"], 50020)
+        self.assertEqual(out["versionCode"], self.cur_code)
 
     def test_transient_failure_negative_cache_is_short(self):
         calls = {"n": 0}

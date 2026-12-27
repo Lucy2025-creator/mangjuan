@@ -396,6 +396,45 @@ python scripts/signing_setup.py restore-drill --backup-dir D:\DSH\mangjuan-secre
      引导迁数据后再下线旧包；需维护两份更新通道；
   4. 未来 beta / stable 统一使用本正式 keystore；旧调试证书保留至旧通道下线用于回滚。
 
+### 5.8 alpha.20 第二处离线备份（USB 介质）与恢复演练（2026-12-27）
+
+- **第二处位置**：`E:\MangjuanSecretsOfflineBackup\mangjuan-production-2026-12-27.mjseal`
+  （E: 为 `ST4000NM 0035-1V4107 USB` 4TB 可移动 USB 磁盘，与第一处
+  `D:\DSH\mangjuan-secrets\backup\` 位于不同物理磁盘）。完成复制后应安全弹出并离线保管。
+- **容器格式 MJSEAL1**：认证加密（AES-256-CBC + HMAC-SHA256 encrypt-then-MAC；
+  PBKDF2-HMAC-SHA256 200,000 次、16B salt；OpenSSL 3.5.9 实现）。容器内为 ZIP：
+  keystore + 口令侧car + 非秘密 manifest。**口令不在容器/清单/日志中**；封口与恢复口令
+  使用现有侧car中的 store password，无需另记新口令（持有人仍应在密码管理器单独保存）。
+- **实测产物**（证据 `audit-loop/work-5.0.0-alpha.20/signing-feedback/evidence/`）：
+  - `offsite-backup-manifest.json`：container size **3,708 B**，SHA-256
+    `7398f41e1739d5966ff6855b5ab0af02571707a8c2310126300178485265fc5b`；
+    明文 keystore 指纹未写入清单，仅记录 pin `49671f06…32d373`。
+  - `offsite-restore-drill.json`：从 E: 加密容器解密到临时目录 → 校验 ZIP 成员哈希 →
+    keytool 读证书指纹 **pin_match=true**、`ok=true`（不写回原位置）。
+  - `primary-restore-drill.json`：第一处 D: 备份恢复演练再次 `pin_match=true`。
+- **命令**：
+
+```powershell
+# 写入第二处加密备份（口令只从既有侧car读取，不打印）
+python scripts/signing_offsite_backup.py seal `
+  --keystore D:\DSH\mangjuan-secrets\mangjuan-production.keystore `
+  --sidecar D:\DSH\mangjuan-secrets\mangjuan-production.password.txt `
+  --out E:\MangjuanSecretsOfflineBackup\mangjuan-production-2026-12-27.mjseal `
+  --manifest-out audit-loop\work-5.0.0-alpha.20\signing-feedback\evidence\offsite-backup-manifest.json `
+  --pin-sha256 49671f067fa97a9e214470696221a49d7514a877e8a3b5a3564c37b1d332d373
+
+# 从第二处介质恢复演练（错误口令/被篡改容器被 HMAC 拒绝；单测 tests/test_signing_alpha20.py）
+python scripts/signing_offsite_backup.py restore-drill `
+  --sealed E:\MangjuanSecretsOfflineBackup\mangjuan-production-2026-12-27.mjseal `
+  --password-file D:\DSH\mangjuan-secrets\mangjuan-production.password.txt `
+  --pin-sha256 49671f067fa97a9e214470696221a49d7514a877e8a3b5a3564c37b1d332d373 `
+  --drill-out audit-loop\work-5.0.0-alpha.20\signing-feedback\evidence\offsite-restore-drill.json
+```
+
+- **残余说明**：E: 当前仍挂载在本机，物理“拔下离线保管”由持有人完成；如后续更换介质，
+  重新运行 `seal` 并重做 `restore-drill` 即可。`tests/test_signing_alpha20.py` 覆盖
+  封口/解封往返、错误口令、密文/头/截断/魔数篡改拒绝、低迭代与空口令拒绝、明文不含口令等。
+
 ## 6. 可复现构建审计（alpha.10 实测）
 
 ### 6.1 检查脚本

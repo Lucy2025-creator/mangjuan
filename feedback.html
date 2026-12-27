@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101819">
-<meta name="mj-version" content="5.0.0-alpha.15">
+<meta name="mj-version" content="5.0.0-alpha.20">
 <title>意见反馈 · 漫卷</title>
 <link rel="stylesheet" href="/style.css?v=20261224a">
 <link rel="stylesheet" href="/dock.css?v=20261224a">
 <link rel="stylesheet" href="/appearance.css?v=20261224a">
-<link rel="stylesheet" href="/feedback.css?v=20261224a">
+<link rel="stylesheet" href="/feedback.css?v=20261227a">
 <script src="/appearance.js?v=20261224a"></script>
 </head>
 <body>
@@ -55,6 +55,10 @@
       <button type="button" id="feedback-retry" class="quiet">重试本地待发送</button>
     </div>
     <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+    <p class="feedback-note feedback-github-fallback">
+      GitHub 备选：<a id="feedback-github-manual" href="https://github.com/Lucy2025-creator/mangjuan/issues/new" target="_blank" rel="noopener">在 GitHub 新建 Issue（预填当前内容）</a>
+      <span id="feedback-github-note">（需登录 GitHub 账号；公网渠道不可用或未配置 GitHub token 时可用）</span>
+    </p>
   </section>
 
   <section class="feedback-card glass-card" aria-labelledby="feedback-history-title">
@@ -64,7 +68,7 @@
   </section>
 </main>
 
-<script src="/feedback.js?v=20261224a"></script>
+<script src="/feedback.js?v=20261227a"></script>
 <script src="/dock.js" defer></script>
 </body>
 </html>

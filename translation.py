@@ -224,19 +224,42 @@ def _resolve_ollama_candidates(installed: set) -> List[str]:
 def _mtu_selected_model() -> str:
     """MTU 链路下可透传给 sidecar 的本机已安装模型 id；探测不到/不可用返回空串。
 
-    只在产品配置的 Ollama 主机上探测；未安装目录外模型也会作为候选。
+    只在产品配置的 Ollama 主机上探测；服务不可达时退回项目本地离线清单。
     探测失败一律返回空串，由 sidecar 使用自身 .env 默认模型，绝不透传不可用模型。
     """
-    try:
-        installed = installed_ollama_models(_ollama_host())
-    except Unavailable:
-        return ""
+    installed, _source, _err = detect_installed_models(_ollama_host())
     candidates = translation_policy.select_model_candidates(
         installed, preference=_model_preference(), vram_free_mb=None,
         configured=_model(), latencies=MODEL_HEALTH.latencies(),
     )
     healthy = MODEL_HEALTH.filter_healthy(candidates)
     return healthy[0] if healthy else ""
+
+
+def ollama_model_chain() -> Dict[str, object]:
+    """结构化回退链诊断：已装集合 / 来源 / 候选顺序 / 健康过滤 / 本地离线清单。
+
+    不发翻译请求、不抛异常；供设置页与故障排查报告读取。
+    """
+    host = _ollama_host()
+    installed, source, probe_error = detect_installed_models(host)
+    candidates = translation_policy.select_model_candidates(
+        installed, preference=_model_preference(), vram_free_mb=free_vram_mb(),
+        configured=_model(), latencies=MODEL_HEALTH.latencies(),
+    )
+    return {
+        "host": host,
+        "installed": sorted(installed),
+        "source": source,
+        "probe_error": probe_error,
+        "configured": _model(),
+        "candidates": candidates,
+        "healthy": MODEL_HEALTH.filter_healthy(candidates),
+        "health": MODEL_HEALTH.snapshot(),
+        "model_root": str(translation_policy.local_model_root()),
+        "local_inventory": translation_policy.scan_local_models(),
+        "verified": translation_policy.verify_local_models(),
+    }
 TRANSLATION_SCHEMA = {
     "type": "object",
     "properties": {
@@ -316,26 +339,43 @@ def model_status():
     return available
 
 
-def installed_ollama_models(host: str) -> set:
-    """探测本机 Ollama 已安装模型名集合；服务不可达抛 Unavailable。"""
+def detect_installed_models(host: str) -> tuple[set, str, str]:
+    """探测本机 Ollama 已安装模型名集合；返回 ``(集合, 来源, 错误)``。
+
+    来源：
+    - ``tags``：HTTP ``/api/tags`` 探测成功；
+    - ``local``：服务不可达，退回项目受控目录 ``models/ollama`` 的离线清单；
+    - ``none``：服务不可达且本地目录无模型。
+
+    离线 / 目录缺失时返回空集合而非抛异常，由调用方按有界失败处理。
+    """
     try:
         response = LOCAL_HTTP.get(host + "/api/tags", timeout=(1, 3))
         response.raise_for_status()
-        return {item["name"] for item in response.json()["models"]}
+        return {item["name"] for item in response.json()["models"]}, "tags", ""
     except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
-        raise Unavailable(f"连不上翻译服务 {host}") from exc
+        local = translation_policy.local_installed_set()
+        if local:
+            return local, "local", f"{type(exc).__name__}: {exc}"
+        return set(), "none", f"{type(exc).__name__}: {exc}"
+
+
+def installed_ollama_models(host: str) -> set:
+    """探测本机 Ollama 已安装模型名集合；服务不可达时退回本地离线清单。"""
+    installed, _source, _err = detect_installed_models(host)
+    return installed
 
 
 def vision_model_catalog() -> Dict[str, object]:
     """供设置页使用的模型目录 + 本机已安装模型探测结果 + 空闲显存与推荐。"""
     provider = _provider()
     installed: set = set()
+    source = "none"
     probe_error = ""
     if provider == "ollama":
-        try:
-            installed = installed_ollama_models(_ollama_host())
-        except Unavailable as exc:
-            probe_error = str(exc)
+        # 保留 installed_ollama_models 作为可被测试桩替换的旧接缝；其内部已含本地清单兜底。
+        installed = installed_ollama_models(_ollama_host())
+        _, source, probe_error = detect_installed_models(_ollama_host())
     free_mb = free_vram_mb()
     resident = ollama_resident_vram_mb()
     preference = str(prefs.load().get("translate", {}).get("model_preference") or "auto").strip().lower()
@@ -344,12 +384,17 @@ def vision_model_catalog() -> Dict[str, object]:
         "provider": provider,
         "models": translation_policy.known_models(provider),
         "installed": sorted(installed),
+        "source": source,
         "configured": _model() if provider in ("ollama", "openai") else "",
         "default": translation_policy.DEFAULT_OLLAMA_MODEL,
         "probe_error": probe_error,
         "vram_free_mb": free_mb,
         "ollama_resident_mb": resident,
         "recommendation": rec,
+        "model_root": str(translation_policy.local_model_root()),
+        "local_inventory": translation_policy.scan_local_models(),
+        "verified": translation_policy.verify_local_models(),
+        "chain": ollama_model_chain(),
     }
 
 

@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-24 00:38:47",
   "query": "auto",
-  "total": 760,
-  "done": 760,
+  "total": 765,
+  "done": 765,
   "reverified": 53,
-  "passed": 354,
+  "passed": 359,
   "failed": 406,
   "duration_ms": 5029125,
   "results": [
@@ -22569,6 +22569,166 @@
       "ms": 0,
       "query": "Re:Zero",
       "alpha19": true
+    },
+    {
+      "ok": true,
+      "source": "ws-bllate-org",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "2 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "首话可读",
+          "detail": "8 页"
+        },
+        {
+          "name": "image",
+          "ok": true,
+          "label": "首图可读",
+          "detail": "2366414+ B"
+        }
+      ],
+      "work": "https://bllate.org/book/22439/2357663/ready?bt_page=home&bt_block=ad",
+      "chapter": "https://bllate.org/book/22439/2357663/ready?bt_page=home&amp;bt_block=ad&amp;ualang=ru",
+      "pages": 8,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha20": true
+    },
+    {
+      "ok": true,
+      "source": "ws-lightnovelvf-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "8 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "31 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://www.lightnovelvf.com/novel/the-sovereigns-ascension",
+      "chapter": "https://www.lightnovelvf.com/novel/the-sovereigns-ascension/1",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha20": true
+    },
+    {
+      "ok": true,
+      "source": "ws-mtl-novel-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "4 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "103 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://mtl-novel.com/novel/rezero-the-tower-of-sages-is-right-outside-the-convenience-store/",
+      "chapter": "https://mtl-novel.com/novel/rezero-the-tower-of-sages-is-right-outside-the-convenience-store/chapter-00-starting-from-zero-with-unfiltered-thoughts/",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha20": true
+    },
+    {
+      "ok": true,
+      "source": "ws-novelringan-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "2 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "51 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://novelringan.com/series/rezero-rute-kemurkaan-emilia-yang-yandere-menyaksikan-proyeksi-tersebut/",
+      "chapter": "https://novelringan.com/rezero-rute-kemurkaan-emilia-yang-yandere-menyaksikan-proyeksi-tersebut-chapter-1/",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha20": true
+    },
+    {
+      "ok": true,
+      "source": "ws-puffinfolio-com",
+      "stages": [
+        {
+          "name": "search",
+          "ok": true,
+          "label": "搜到作品",
+          "detail": "4 条"
+        },
+        {
+          "name": "contents",
+          "ok": true,
+          "label": "目录可读",
+          "detail": "9 章"
+        },
+        {
+          "name": "chapter",
+          "ok": true,
+          "label": "正文可读",
+          "detail": "文字作品 3/3 章"
+        }
+      ],
+      "mode": "text",
+      "work": "https://www.puffinfolio.com/novel/whoever-she-reads-dies",
+      "chapter": "https://www.puffinfolio.com/novel/whoever-she-reads-dies/chapter/1",
+      "pages": 0,
+      "ms": 0,
+      "query": "Re:Zero",
+      "alpha20": true
     }
   ],
   "confirmed_alive": [],
@@ -22656,5 +22816,26 @@
       "novel": 94
     },
     "note": "alpha19 严格四段（搜索→目录→首话→首图/正文）通过且二轮复核通过源；未通过行原样保留。"
+  },
+  "recovery_alpha20": {
+    "at": "2026-12-27 14:49:42",
+    "merged": [
+      "ws-bllate-org",
+      "ws-lightnovelvf-com",
+      "ws-mtl-novel-com",
+      "ws-novelringan-com",
+      "ws-puffinfolio-com"
+    ],
+    "skipped": [],
+    "before": {
+      "registered": 1111,
+      "adapter_registered": 729,
+      "directory_registered": 382,
+      "audited": 760,
+      "searchable": 513,
+      "readable": 354,
+      "novel": 97
+    },
+    "note": "alpha20 严格四段（搜索→目录→首话→首图/正文）通过且二轮复核通过源；未通过行原样保留。"
   }
 }

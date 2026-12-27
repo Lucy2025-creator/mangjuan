@@ -24,6 +24,7 @@ import re
 import secrets
 import threading
 import time
+import urllib.parse
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,7 +51,8 @@ MAX_CONTACT = 200
 MAX_META = 200
 MAX_QUEUE = 500
 TIMEOUT = float(os.environ.get("MJ_FEEDBACK_TIMEOUT", "10"))
-REPO = "Lucy2025-creator/mangjuan"
+DEFAULT_REPO = "Lucy2025-creator/mangjuan"
+REPO = os.environ.get("GH_FEEDBACK_REPO") or DEFAULT_REPO
 NTFY_BASE = os.environ.get("MJ_FEEDBACK_NTFY", "https://ntfy.sh")
 
 _LOCK = threading.RLock()
@@ -108,14 +110,48 @@ def _topic_from_config() -> str:
 TOPIC = os.environ.get("MJ_FEEDBACK_TOPIC") or _topic_from_config()
 
 
+def _github_repo() -> str:
+    """GitHub 反馈仓库：运行时优先 GH_FEEDBACK_REPO，否则模块 REPO（测试可打桩）。"""
+    value = str(os.environ.get("GH_FEEDBACK_REPO") or "").strip()
+    if value and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value):
+        return value
+    return REPO
+
+
+def github_issue_url(record: dict) -> str:
+    """构造免 token 的 GitHub 新建 Issue 预填链接（人工替代通路；需用户本人登录 GitHub）。"""
+    repo = _github_repo()
+    labels = str(os.environ.get("GH_FEEDBACK_LABELS") or "").strip()
+    payload = _record_payload(record)
+    category = CATEGORY_LABELS.get(record.get("category"), record.get("category") or "其他")
+    title = f"[反馈·{category}] {record.get('id') or ''}".strip()
+    body = (
+        f"类别：{category}\n\n"
+        f"页面：{payload.get('page') or '—'}\n版本：{payload.get('version') or '—'}\n\n"
+        f"### 反馈内容\n\n{payload.get('message') or ''}\n\n"
+    )
+    if payload.get("contact"):
+        body += f"### 可选联系方式\n\n{payload['contact']}\n\n"
+    body += f"\n---\n记录 ID：{record.get('id') or '—'}\n"
+    query = {"title": title, "body": body}
+    if labels:
+        query["labels"] = labels
+    return f"https://github.com/{repo}/issues/new?{urllib.parse.urlencode(query)}"
+
+
 def channels_status() -> dict:
     """返回渠道可用性（不暴露任何凭据）。"""
+    repo = _github_repo()
     return {
         "ntfy": True,
         "ntfy_topic": TOPIC,
         "ntfy_base": NTFY_BASE,
         "github": bool(os.environ.get("GH_FEEDBACK_TOKEN")),
-        "repo": REPO,
+        "repo": repo,
+        "github_repo": repo,
+        "github_issue_new_url": f"https://github.com/{repo}/issues/new",
+        "manual_fallback": True,
+        "auto_fallback_to_github": True,
     }
 
 
@@ -327,10 +363,16 @@ def send_ntfy(record: dict) -> tuple[bool, str | None, str | None]:
 
 
 def send_github(record: dict) -> tuple[bool, str | None, str | None]:
-    """可选 GitHub Issues 渠道；token 仅从环境变量运行时读取，不落盘/不打日志。"""
+    """可选 GitHub Issues 渠道；token 仅从环境变量运行时读取，不落盘/不打日志。
+
+    成功时返回 ``(True, issue_number, html_url)``（沿用旧三返回值；html_url 位于第三位）。
+    失败时第三位为安全错误文案。仓库可用 GH_FEEDBACK_REPO 覆盖；标签仅在
+    GH_FEEDBACK_LABELS 显式配置时附带，避免仓库不存在 feedback 标签导致 422。
+    """
     token = os.environ.get("GH_FEEDBACK_TOKEN")
     if not token:
         return False, None, "未配置 GH_FEEDBACK_TOKEN"
+    repo = _github_repo()
     payload = _record_payload(record)
     title = f"[反馈·{CATEGORY_LABELS.get(record['category'], record['category'])}] {record['id']}"
     body = (
@@ -341,10 +383,15 @@ def send_github(record: dict) -> tuple[bool, str | None, str | None]:
     if payload.get("contact"):
         body += f"### 可选联系方式\n\n{payload['contact']}\n\n"
     body += f"\n---\n记录 ID：{record['id']}\n"
+    issue_json: dict = {"title": title, "body": body}
+    labels = [x.strip() for x in str(os.environ.get("GH_FEEDBACK_LABELS") or "").split(",")
+              if x.strip()]
+    if labels:
+        issue_json["labels"] = labels
     try:
         resp = requests.post(
-            f"https://api.github.com/repos/{REPO}/issues",
-            json={"title": title, "body": body, "labels": ["feedback"]},
+            f"https://api.github.com/repos/{repo}/issues",
+            json=issue_json,
             headers={
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
@@ -354,7 +401,10 @@ def send_github(record: dict) -> tuple[bool, str | None, str | None]:
             timeout=TIMEOUT,
         )
         if resp.status_code in (200, 201):
-            data = resp.json()
+            try:
+                data = resp.json()
+            except ValueError:
+                return False, None, "github invalid: 返回非 JSON"
             return True, str(data.get("number")), str(data.get("html_url"))
         return False, None, f"github http: HTTP {resp.status_code}"
     except requests.RequestException as exc:
@@ -363,11 +413,24 @@ def send_github(record: dict) -> tuple[bool, str | None, str | None]:
 
 
 def _dispatch(channel: str, record: dict) -> tuple[str, bool, str | None, str | None]:
-    """按渠道发送；返回 (channel, ok, external, error)。"""
+    """按渠道发送；返回 (channel, ok, external, detail)。
+
+    - ``github``：仅 GitHub Issues（需 token）；
+    - ``ntfy``：仅 ntfy 公共 topic（保持既有确定性）；
+    - ``auto``：先 ntfy，失败且配置了 GH_FEEDBACK_TOKEN 时自动改走 GitHub Issues。
+    """
     if channel == "github":
-        ok, external, error = send_github(record)
-        return "github", ok, external, error
-    # 默认 auto / ntfy：优先 ntfy
+        ok, external, detail = send_github(record)
+        return "github", ok, external, detail
+    if channel == "auto" and os.environ.get("GH_FEEDBACK_TOKEN"):
+        ok, external, detail = send_ntfy(record)
+        if ok:
+            return "ntfy", ok, external, detail
+        gok, gext, gdetail = send_github(record)
+        if gok:
+            return "github", gok, gext, gdetail
+        return "ntfy", False, None, f"{detail}；GitHub 备选也失败：{gdetail}"
+    # 默认 ntfy / 无 token 的 auto：只走 ntfy
     ok, external, error = send_ntfy(record)
     return "ntfy", ok, external, error
 
@@ -377,10 +440,14 @@ def _dispatch(channel: str, record: dict) -> tuple[str, bool, str | None, str | 
 # --------------------------------------------------------------------------- #
 
 def submit(raw: dict, channel: str = "auto") -> dict:
-    """接收一条反馈：先尝试公网渠道，失败则入本地兜底队列。"""
+    """接收一条反馈：先尝试公网渠道，失败则入本地兜底队列。
+
+    返回中的 ``manual_issue_url`` 是无 token/公网失败时的 GitHub 预填 Issue 人工替代链接。
+    """
     clean, error = validate_payload(raw)
     if error:
         return {"ok": False, "error": error, "queued": False}
+    requested_channel = channel if channel in ("auto", "ntfy", "github") else "auto"
 
     record_id = uuid.uuid4().hex[:12]
     record = {
@@ -394,35 +461,40 @@ def submit(raw: dict, channel: str = "auto") -> dict:
         "updated_at": _now_iso(),
         "retries": 0,
         "status": "pending",
-        "channel": channel,
+        "channel": requested_channel,
         "external_id": None,
         "external_url": None,
         "last_error": "",
     }
 
-    channel_name, ok, external, error = _dispatch(channel, record)
-    record["channel"] = channel_name
+    channel_name, ok, external, detail = _dispatch(requested_channel, record)
     record["updated_at"] = _now_iso()
     # 读-改-写全程持锁：并发提交/重试不得相互覆盖丢记录。
     with _LOCK:
         records = _load_queue_locked()
         if ok:
             record["status"] = "sent"
+            record["channel"] = channel_name
             record["external_id"] = external
+            if channel_name == "github" and detail and detail.startswith("https://"):
+                record["external_url"] = detail
+            record["last_error"] = ""
             if len(records) >= MAX_QUEUE:
                 records = records[-(MAX_QUEUE - 1):]
             records.append(record)
             _save_queue_locked(records)
             return {"ok": True, "queued": False, "channel": channel_name, "id": record_id,
                     "external_id": external, "message": "反馈已发送"}
-        # 公网失败：入兜底队列
-        record["last_error"] = error or ""
+        # 公网失败：入兜底队列；auto 保留 auto，便于重试时继续尝试 GitHub 备选。
+        record["channel"] = requested_channel
+        record["last_error"] = detail or ""
         if len(records) >= MAX_QUEUE:
             records.pop(0)
         records.append(record)
         _save_queue_locked(records)
     return {"ok": False, "queued": True, "channel": channel_name, "id": record_id,
-            "error": error or "公网渠道不可用，已保存到本地待重试"}
+            "error": detail or "公网渠道不可用，已保存到本地待重试",
+            "manual_issue_url": github_issue_url(record)}
 
 
 def retry_pending(limit: int = 20) -> dict:
@@ -433,17 +505,20 @@ def retry_pending(limit: int = 20) -> dict:
     with _LOCK:
         records = _load_queue_locked()
         pending = [r for r in records if r.get("status") == "pending"][:max(1, limit)]
-    outcomes: list[tuple[str, str, bool, str | None, str]] = []
+    outcomes: list[tuple[str, str, bool, str | None, str, int]] = []
     sent = failed = 0
     failures: list[dict] = []
     for record in pending:
-        channel_name, ok, external, error = _dispatch(record.get("channel") or "ntfy", record)
-        outcomes.append((record["id"], channel_name, ok, external, error or "",
+        requested = record.get("channel") or "ntfy"
+        if requested not in ("auto", "ntfy", "github"):
+            requested = "ntfy"
+        channel_name, ok, external, detail = _dispatch(requested, record)
+        outcomes.append((record["id"], channel_name, ok, external, detail or "",
                          int(record.get("retries", 0)) + 1))
     with _LOCK:
         records = _load_queue_locked()
         by_id = {row["id"]: row for row in records}
-        for rid, channel_name, ok, external, error, retries in outcomes:
+        for rid, channel_name, ok, external, detail, retries in outcomes:
             row = by_id.get(rid)
             if row is None:
                 continue
@@ -453,12 +528,15 @@ def retry_pending(limit: int = 20) -> dict:
                 row["status"] = "sent"
                 row["channel"] = channel_name
                 row["external_id"] = external
+                if channel_name == "github" and detail.startswith("https://"):
+                    row["external_url"] = detail
                 row["last_error"] = ""
                 sent += 1
             else:
-                row["last_error"] = error
+                row["last_error"] = detail
                 failed += 1
-                failures.append({"id": rid, "error": error})
+                failures.append({"id": rid, "error": detail,
+                                 "manual_issue_url": github_issue_url(row)})
         _save_queue_locked(records)
     return {"ok": True, "sent": sent, "failed": failed, "failures": failures}
 
@@ -481,7 +559,11 @@ def handle_feedback_request(handler, path: str, body=None, *, method: str = "GET
     """
     args = args or {}
     if path == "/api/feedback" and method == "POST":
-        result = submit(body if isinstance(body, dict) else {})
+        body_dict = body if isinstance(body, dict) else {}
+        req_channel = str(body_dict.get("channel") or "auto").strip().lower()
+        if req_channel not in ("auto", "ntfy", "github"):
+            req_channel = "auto"
+        result = submit(body_dict, channel=req_channel)
         handler.json(result, 200 if result.get("ok") else 422)
         return True
     if path == "/api/feedback/outbox" and method == "GET":

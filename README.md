@@ -1,4 +1,4 @@
-## 当前版本：5.0.0-alpha.19（源码包 2026-12-25）
+## 当前版本：5.0.0-alpha.20（源码包 2026-12-27）
 
 # 漫卷 · Mangjuan
 
@@ -18,15 +18,15 @@
 
 ## 下载与快速开始
 
-当前版本：**5.0.0-alpha.19**（2026-12-25）
+当前版本：**5.0.0-alpha.20**（2026-12-27）
 
-- **Android APK（alpha 通道，pinned 调试证书）**：[`mangjuan-5.0.0-alpha.19.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-5.0.0-alpha.19.apk)（versionCode 50019，arm64-v8a / x86_64，可覆盖升级旧 alpha）
-- **Android APK（prod 渠道，正式 keystore 签名）**：[`mangjuan-5.0.0-alpha.19.prod.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-5.0.0-alpha.19.prod.apk)（包名 `com.mangjuan.reader.prod`，与 alpha 包并存；正式密钥仅在仓库外，升级迁移见 [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)）
-- **完整源码包**：[`mangjuan-source-5.0.0-alpha.19.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.19/mangjuan-source-5.0.0-alpha.19.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
-- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.19>
+- **Android APK（alpha 通道，pinned 调试证书）**：[`mangjuan-5.0.0-alpha.20.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.20/mangjuan-5.0.0-alpha.20.apk)（versionCode 50020，arm64-v8a / x86_64，可覆盖升级旧 alpha）
+- **Android APK（prod 渠道，正式 keystore 签名）**：[`mangjuan-5.0.0-alpha.20.prod.apk`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.20/mangjuan-5.0.0-alpha.20.prod.apk)（包名 `com.mangjuan.reader.prod`，与 alpha 包并存；正式密钥仅在仓库外，升级迁移见 [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)）
+- **完整源码包**：[`mangjuan-source-5.0.0-alpha.20.zip`](https://github.com/Lucy2025-creator/mangjuan/releases/download/v5.0.0-alpha.20/mangjuan-source-5.0.0-alpha.20.zip)（每个 Release 同步上传完整源码、LICENSE、BUILDING 与校验清单）
+- **GitHub Release**：<https://github.com/Lucy2025-creator/mangjuan/releases/tag/v5.0.0-alpha.20>
 - **远端更新清单**：<https://raw.githubusercontent.com/Lucy2025-creator/mangjuan/main/app-manifest.json>
 
-本版重点：严格四段来源闸门 **registered 1111 / searchable 513 / readable 354 / novel 97 pass=true**，较 alpha.18 各 +4/+4/+4/+3，**novel ≥97 目标闭合**（新增 3 个英文文字小说 + 1 个条漫，均逐章实测通过，未绕付费墙/DRM/验证码/成人站）；正式发布 keystore 已在仓库外生成并备份/恢复演练，构建链支持 `-ProdChannel` 独立 `.prod` 包名与正式签名、校验拒绝调试证书，并给出 alpha→prod 并存迁移策略，本版同时提供正式签名 `.prod.apk`；反馈公开可读通路（ntfy）完成真实 E2E 回读四字段匹配并加固脱敏/超时/outbox；MTU 翻译新增 auto/quality/speed/balanced 策略、模型健康冷却/延迟排序、术语一致性检查与导入导出，6 页 30/30 区域命中、产品侧假名 0、并发 3/3 成功、15 类故障注入 10/10 符合；登录页新增「登录自助复测」四阶段面板（6 真实站点 + 本地合成桩，临时凭据仅存内存、结果自动脱敏导出），打卡/成就/更新进度补无障碍状态并完善下载失败回退提示；`/api/app-update` 改为 raw-first 拉取清单（避开 GitHub API 匿名限流）并保留 API 回退与 30s 短负缓存。固定 20 部严格验收、全量回归、双模拟器 smoke/登录桥/公网 M8 结果见 Release 说明。无物理真机、无用户真实站点账号、无 `GH_FEEDBACK_TOKEN`、正式密钥仅本机单处备份（缺第二处离线介质），仍按 alpha.19 不宣称 beta.1。
+本版重点：严格四段来源闸门 **registered 1116 / searchable 518 / readable 359 / novel 101 pass=true**（较 alpha.19 各 +5/+5/+5/+4，新增 4 个文字小说 + 1 个漫画，均真实四段通过；readable/novel 拉伸目标 380/110 未达，如实保留差距）；VL 视觉模型落地项目受控目录 `models/ollama/`（`qwen2.5:7b` + `qwen2.5vl:3b/7b`，逐层 SHA-256 校验，`scripts/mtu_model_server.ps1` 支持 `-Offline`），完成 6 样张真实多模型对比与 `/api/tags → 本地清单 → 空集合` 自动回退；正式 keystore 完成 `E:` 第二处 MJSEAL1 认证加密离线备份与恢复演练（证书 pin 一致）；反馈新增免 token GitHub 预填 Issue 人工备选与 auto→GitHub 回退，ntfy 通路真实 E2E 回读四字段匹配；阅读器/前端深链逐项点击 **22/24 PASS**（目录切章、小说正文、断点续读、译文面板、登录自助、搜索状态保留、推荐 tag 快切、打卡持久、更新卡均通过；仅图页按需出页 1/1 定性差异），并修复 ws-im 作品页定位与 `reader.js` provider 回退；固定 20 部验收 **20/20（15 漫画 + 5 文本小说，每部 8 话/章）**；Android `UpdateChecker` 下载后校验 manifest `sha256/size` 并隔离坏包。无物理真机、无用户真实站点账号、无 `GH_FEEDBACK_TOKEN`、`E:` 备份仍挂载待持有人拔下离线保管，仍按 alpha.20 不宣称 beta.1。
 
 ### 桌面端运行
 

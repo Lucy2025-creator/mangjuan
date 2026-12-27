@@ -29,6 +29,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
 /**
  * 应用自更新：启动时按设置的更新地址拉一份版本清单，发现新版就提示下载并安装。
@@ -53,6 +54,9 @@ public final class UpdateChecker {
     private static volatile int lastRemoteCode = 0;
     private static volatile int lastLocalCode = 0;
     private static volatile long lastCheckAt = 0L;
+    // 最近一份清单里的完整性校验值（sha256 十六进制 / 期望字节数）；下载安装前据此校验。
+    private static volatile String lastSha256 = "";
+    private static volatile long lastSize = -1L;
 
     private UpdateChecker() {
     }
@@ -138,6 +142,8 @@ public final class UpdateChecker {
             String remoteName = manifest.optString("versionName", "");
             String apkUrl = manifest.optString("apkUrl", "");
             String changelog = manifest.optString("changelog", "");
+            lastSha256 = normalizeSha256(manifest.optString("sha256", ""));
+            lastSize = manifest.optLong("size", -1);
             if (remoteCode <= 0 || (remoteCode > localCode && apkUrl.isEmpty())) {
                 String reason = remoteCode <= 0 ? "更新清单版本无效" : "新版暂缺下载地址，请稍后重试";
                 recordResult("invalid", reason, remoteCode, localCode);
@@ -309,6 +315,17 @@ public final class UpdateChecker {
                         }
                     });
                 });
+                VerifyResult vr = verifyApk(target, lastSha256, lastSize);
+                if (!vr.ok) {
+                    // 完整性校验失败：隔离坏包，绝不拉起安装器，提示重新下载。
+                    quarantineBad(target);
+                    MAIN.post(() -> {
+                        if (!alive(activity)) return;
+                        dispatchProgress(webView, 0, "失败", "安装包校验失败，请重新下载");
+                        toast(activity, "安装包校验失败，请重新下载");
+                    });
+                    return;
+                }
                 MAIN.post(() -> {
                     if (!alive(activity)) return;
                     dispatchProgress(webView, 100, "安装中", "下载完成，正在打开安装程序…");
@@ -346,6 +363,95 @@ public final class UpdateChecker {
                     null);
         } catch (Exception ignored) {
             // 页面还没加载好就跳过这次进度
+        }
+    }
+
+    /**
+     * 归一化清单里的 sha256：兼容 `sha256:` / `sha256=` 前缀、大小写与空白；
+     * 非法（非 64 位十六进制）返回空串，调用方按“未提供摘要”处理。
+     */
+    static String normalizeSha256(String raw) {
+        if (raw == null) return "";
+        String s = raw.trim().toLowerCase();
+        int key = s.indexOf("sha256");
+        if (key >= 0) {
+            int colon = s.indexOf(':', key);
+            int eq = s.indexOf('=', key);
+            int cut = -1;
+            if (colon >= 0) cut = colon + 1;
+            else if (eq >= 0) cut = eq + 1;
+            if (cut >= 0) s = s.substring(cut).trim();
+        }
+        StringBuilder hex = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) hex.append(c);
+        }
+        return hex.length() == 64 ? hex.toString() : "";
+    }
+
+    /** 计算文件的 SHA-256 十六进制摘要。 */
+    static String sha256Hex(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new FileInputStream(f)) {
+            byte[] buffer = new byte[65536];
+            int read;
+            while ((read = in.read(buffer)) > 0) md.update(buffer, 0, read);
+        }
+        StringBuilder sb = new StringBuilder();
+        for (byte b : md.digest()) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
+    /**
+     * 下载完成后、安装前校验：实际大小与清单 size 一致、SHA-256 与清单 sha256 一致。
+     * 清单未提供 size/sha256 时返回 no-metadata（旧 GitHub Release 资产路径），不阻断安装。
+     */
+    static VerifyResult verifyApk(File f, String expectedSha256, long expectedSize) {
+        if ((expectedSize < 0) && expectedSha256.isEmpty()) {
+            return new VerifyResult("no-metadata", "清单未提供 size/sha256，跳过完整性校验");
+        }
+        if (f == null || !f.isFile()) return new VerifyResult("missing-file", "安装包文件不存在");
+        if (expectedSize >= 0 && f.length() != expectedSize) {
+            return new VerifyResult("size-mismatch",
+                    "大小不一致：实际 " + f.length() + " / 清单 " + expectedSize);
+        }
+        if (!expectedSha256.isEmpty()) {
+            try {
+                String actual = sha256Hex(f);
+                if (!actual.equals(expectedSha256)) {
+                    return new VerifyResult("sha-mismatch", "SHA-256 不一致");
+                }
+            } catch (Exception e) {
+                return new VerifyResult("sha-error", "摘要校验失败：" + e.getMessage());
+            }
+        }
+        return new VerifyResult("ok", "校验通过");
+    }
+
+    /** 校验失败时把坏包移到隔离目录；移不动就直接删除，绝不留在安装缓存里。 */
+    private static void quarantineBad(File apk) {
+        if (apk == null) return;
+        try {
+            File dir = new File(apk.getParentFile(), "mangjuan-update.quarantine");
+            dir.mkdirs();
+            File bad = new File(dir, "mangjuan-update-" + System.currentTimeMillis() + ".apk");
+            if (apk.renameTo(bad)) return;
+        } catch (Exception ignored) {
+            // 落到删除分支
+        }
+        try { apk.delete(); } catch (Exception ignored) { /* 缓存目录可写性问题，忽略 */ }
+    }
+
+    /** 完整性校验结果：ok=true 才允许拉起安装器。 */
+    static final class VerifyResult {
+        final String status;
+        final String detail;
+        final boolean ok;
+
+        VerifyResult(String status, String detail) {
+            this.status = status;
+            this.detail = detail;
+            this.ok = "ok".equals(status);
         }
     }
 

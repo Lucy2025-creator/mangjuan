@@ -2845,6 +2845,9 @@ async function initialize() {
     if (url || localId) {
       showStatus('正在读取章节…');
       const item = await (localId ? getJson('/api/local?id=' + encodeURIComponent(localId)) : openTarget(params.get('source') || '', url));
+      // 目录/作品页接口回包可能不带 provider；回退到 URL 上的 source，否则目录行
+      // 会生成 source=undefined 的链接，章节与目录抽屉（#contents）都拿不到来源。
+      if (item && !item.provider) item.provider = params.get('source') || '';
       await sourceList;
       openChapter(item, params.get('title'));
     } else {

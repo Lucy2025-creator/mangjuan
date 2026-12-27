@@ -505,5 +505,101 @@
     "query": "Re:Zero",
     "verified": true,
     "source": "alpha19-four-stage"
+  },
+  {
+    "id": "ws-bllate-org",
+    "name": "Bllate (API)",
+    "lang": "ru",
+    "home": "https://bllate.org",
+    "host": "bllate.org",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://bllate.org/book/22439/2357663/ready?bt_page=home&bt_block=ad",
+      "chapters": 2,
+      "query": "Re:Zero",
+      "pages": 8,
+      "image_valid": 2,
+      "first_image_bytes": 2366414,
+      "first_image_size": "1024x1536"
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha20-four-stage"
+  },
+  {
+    "id": "ws-lightnovelvf-com",
+    "name": "LightNovelVF",
+    "lang": "fr",
+    "home": "https://www.lightnovelvf.com",
+    "host": "lightnovelvf.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://www.lightnovelvf.com/novel/the-sovereigns-ascension",
+      "chapters": 31,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 5999,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha20-four-stage"
+  },
+  {
+    "id": "ws-mtl-novel-com",
+    "name": "MTL-Novel",
+    "lang": "en",
+    "home": "https://mtl-novel.com",
+    "host": "mtl-novel.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://mtl-novel.com/novel/rezero-the-tower-of-sages-is-right-outside-the-convenience-store/",
+      "chapters": 103,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 4573,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha20-four-stage"
+  },
+  {
+    "id": "ws-novelringan-com",
+    "name": "NovelRingan",
+    "lang": "all",
+    "home": "https://novelringan.com",
+    "host": "novelringan.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://novelringan.com/series/rezero-rute-kemurkaan-emilia-yang-yandere-menyaksikan-proyeksi-tersebut/",
+      "chapters": 51,
+      "query": "Re:Zero",
+      "total_han": 2,
+      "total_word": 6054,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha20-four-stage"
+  },
+  {
+    "id": "ws-puffinfolio-com",
+    "name": "Puffin Folio",
+    "lang": "en",
+    "home": "https://www.puffinfolio.com",
+    "host": "puffinfolio.com",
+    "theme": "wpsites",
+    "evidence": {
+      "work": "https://www.puffinfolio.com/novel/whoever-she-reads-dies",
+      "chapters": 9,
+      "query": "Re:Zero",
+      "total_han": 0,
+      "total_word": 4706,
+      "good_chapters": 3
+    },
+    "query": "Re:Zero",
+    "verified": true,
+    "source": "alpha20-four-stage"
   }
 ]

@@ -13,8 +13,8 @@ android {
         applicationId "com.mangjuan.reader"
         minSdk 24
         targetSdk 34
-        versionCode 50019
-        versionName "5.0.0-alpha.19"
+        versionCode 50020
+        versionName "5.0.0-alpha.20"
 
         // prod 渠道（MANGJUAN_PROD_CHANNEL 非空）：独立 applicationId 后缀，
         // 与 alpha 旧包并存，避免同包名换证书导致无法覆盖升级；仅签名/渠道相关改动。
